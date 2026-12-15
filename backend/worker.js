@@ -3,6 +3,8 @@
    GET  /books                         list of books with pair counts
    GET  /search?q=&lang=&mode=&morph=&x=&books=&dir=&page=
         dir: ar = Arabic books in European languages, xx = European books in Arabic, empty = both
+        q syntax: "exact phrase"  +required  -excluded  (any of these)  prefix*
+        the answer carries facets: pair counts per book for the same query
         lang: both|ar|en   mode: all|any|phrase   morph: 1 = by root (Arabic) / stem (English)
         x: words to exclude   books: source names joined by "|"
    GET  /read?source=&from=&n=          consecutive pairs of one book (reader, context)
@@ -29,14 +31,19 @@ function arCandidates(w) {               // the word, then the word stripped of 
   return [...new Set(out)];
 }
 
-/* ── query parsing ── */
+/* ── query parsing ──
+   "phrase"  exact phrase · +word required · -word excluded · (a b c) any one of them · word* prefix */
 function parseQuery(raw) {
-  // "quoted phrases" stay together; a trailing * means prefix
-  const parts = []; const re = /"([^"]+)"|(\S+)/g; let m;
-  while ((m = re.exec(raw))) parts.push(m[1] ? { phrase: m[1] } : { word: m[2] });
-  return parts;
+  const items = []; const re = /([+-]?)(?:"([^"]+)"|\(([^)]*)\)|(\S+))/g; let m;
+  while ((m = re.exec(raw))) {
+    const sign = m[1];
+    if (m[2]) items.push({ kind: 'phrase', text: m[2], sign });
+    else if (m[3] !== undefined) { const ws = m[3].split(/\s+/).filter(Boolean); if (ws.length) items.push({ kind: 'group', words: ws, sign }); }
+    else if (m[4]) items.push({ kind: 'word', text: m[4], sign });
+  }
+  return items;
 }
-const isAr = s => /[؀-ۿ]/.test(s);
+const isAr = s => /[\u0600-\u06FF]/.test(s);
 const ftsStr = s => '"' + s.replace(/"/g, '') + '"';
 
 async function analyseArabic(db, words) {
@@ -59,65 +66,68 @@ async function analyseArabic(db, words) {
 
 /* Builds the FTS5 MATCH expression and the per-language "marker" sets used for highlighting */
 async function buildMatch(db, { q, lang, mode, morph, x }) {
-  const parts = parseQuery(q), excl = parseQuery(x || '');
+  const items = parseQuery(q).concat(parseQuery(x || '').map(i => ({ ...i, sign: '-' })));
+  const texts = items.flatMap(i => i.kind === 'group' ? i.words : [i.text]);
   const arWords = [];
-  for (const p of [...parts, ...excl]) {
-    const text = p.phrase || p.word;
-    for (const t of text.split(/\s+/)) if (isAr(t)) { const n = arNorm(t.replace(NON_AR, '').trim()); if (n) arWords.push(n); }
-  }
+  for (const text of texts) for (const t of text.split(/\s+/)) if (isAr(t)) { const n = arNorm(t.replace(NON_AR, '').trim()); if (n) arWords.push(n); }
   const ana = await analyseArabic(db, [...new Set(arWords)]);
-  const mark = { ar: [], en: [] };          // [{col, val, prefix, phrase:[...]}]
+  const mark = { ar: [], en: [] };
+  let marking = true;                               // excluded words are never highlighted
+  const push = (l, m) => { if (marking) mark[l].push(m); };
 
-  function termExpr(text, forcePhrase) {
-    const toks = text.split(/\s+/).filter(Boolean);
-    const ar = isAr(text);
+  function wordExpr(t) {                            // one word → FTS expression, or null
+    const pre = t.endsWith('*'), ar = isAr(t);
     if ((lang === 'ar' && !ar) || (lang === 'en' && ar)) return null;
     if (ar) {
-      const ws = toks.map(t => ({ n: arNorm(t.replace(/\*$/, '').replace(NON_AR, '')), pre: t.endsWith('*') })).filter(w => w.n);
-      if (!ws.length) return null;
-      if (forcePhrase || ws.length > 1 && mode === 'phrase') {
-        mark.ar.push({ col: 'norm', phrase: ws.map(w => w.n) });
-        return `ar_norm : ${ftsStr(ws.map(w => w.n).join(' '))}`;
-      }
-      return ws.map(w => {
-        if (w.pre) { mark.ar.push({ col: 'norm', val: w.n, prefix: true }); return `ar_norm : ${ftsStr(w.n)}*`; }
-        const a = ana.get(w.n);
-        if (morph) { mark.ar.push({ col: 'root', val: a.root }); return `ar_root : ${ftsStr(a.root)}`; }
-        mark.ar.push({ col: 'lex', val: a.lex }); return `ar_lex : ${ftsStr(a.lex)}`;
-      }).join(mode === 'any' ? ' OR ' : ' AND ');
+      const n = arNorm(t.replace(/\*$/, '').replace(NON_AR, '')); if (!n) return null;
+      if (pre) { push('ar', { col: 'norm', val: n, prefix: true }); return `ar_norm : ${ftsStr(n)}*`; }
+      const a = ana.get(n);
+      if (morph) { push('ar', { col: 'root', val: a.root }); return `ar_root : ${ftsStr(a.root)}`; }
+      push('ar', { col: 'lex', val: a.lex }); return `ar_lex : ${ftsStr(a.lex)}`;
     }
-    const ws = toks.map(t => ({ n: enTokens(t.replace(/\*$/, ''))[0], pre: t.endsWith('*') })).filter(w => w.n && w.n !== '_');
-    if (!ws.length) return null;
-    if (forcePhrase || ws.length > 1 && mode === 'phrase') {
-      mark.en.push({ col: 'norm', phrase: ws.map(w => w.n) });
-      return `en_norm : ${ftsStr(ws.map(w => w.n).join(' '))}`;
+    const n = enTokens(t.replace(/\*$/, ''))[0]; if (!n || n === '_') return null;
+    if (pre) { push('en', { col: 'norm', val: n, prefix: true }); return `en_norm : ${ftsStr(n)}*`; }
+    if (morph) {   // English: Porter stem; other European languages: the word as a prefix (écrivain → écrivains)
+      const s = enStem(n); push('en', { col: 'stem', val: s });
+      if (n.length >= 4) { push('en', { col: 'norm', val: n, prefix: true }); return `(en_stem : ${ftsStr(s)} OR en_norm : ${ftsStr(n)}*)`; }
+      return `en_stem : ${ftsStr(s)}`;
     }
-    return ws.map(w => {
-      if (w.pre) { mark.en.push({ col: 'norm', val: w.n, prefix: true }); return `en_norm : ${ftsStr(w.n)}*`; }
-      if (morph) {   // English: Porter stem; other European languages: the word as a prefix (écrivain → écrivains)
-        const s = enStem(w.n); mark.en.push({ col: 'stem', val: s });
-        if (w.n.length >= 4) { mark.en.push({ col: 'norm', val: w.n, prefix: true }); return `(en_stem : ${ftsStr(s)} OR en_norm : ${ftsStr(w.n)}*)`; }
-        return `en_stem : ${ftsStr(s)}`;
-      }
-      mark.en.push({ col: 'norm', val: w.n }); return `en_norm : ${ftsStr(w.n)}`;
-    }).join(mode === 'any' ? ' OR ' : ' AND ');
+    push('en', { col: 'norm', val: n }); return `en_norm : ${ftsStr(n)}`;
+  }
+  function phraseExpr(text) {
+    const toks = text.split(/\s+/).filter(Boolean); const ar = isAr(text);
+    if ((lang === 'ar' && !ar) || (lang === 'en' && ar)) return null;
+    if (ar) { const ws = toks.map(t => arNorm(t.replace(NON_AR, ''))).filter(Boolean); if (!ws.length) return null;
+      push('ar', { col: 'norm', phrase: ws }); return `ar_norm : ${ftsStr(ws.join(' '))}`; }
+    const ws = toks.map(t => enTokens(t)[0]).filter(w => w && w !== '_'); if (!ws.length) return null;
+    push('en', { col: 'norm', phrase: ws }); return `en_norm : ${ftsStr(ws.join(' '))}`;
+  }
+  function itemExpr(i) {
+    if (i.kind === 'phrase') return phraseExpr(i.text);
+    if (i.kind === 'group') { const es = i.words.map(wordExpr).filter(Boolean); return es.length ? `(${es.join(' OR ')})` : null; }
+    return wordExpr(i.text);
   }
 
-  let pos;
+  const pos = items.filter(i => i.sign !== '-'), neg = items.filter(i => i.sign === '-');
+  let posExpr = [];
   if (mode === 'phrase') {
-    // the whole query is one phrase per script
-    const arText = parts.map(p => p.phrase || p.word).filter(isAr).join(' ');
-    const enText = parts.map(p => p.phrase || p.word).filter(t => !isAr(t)).join(' ');
-    pos = [arText && termExpr(arText, true), enText && termExpr(enText, true)].filter(Boolean);
+    // the whole query (bar exclusions) is one phrase per script
+    const plain = pos.flatMap(i => i.kind === 'group' ? i.words : [i.text]);
+    posExpr = [phraseExpr(plain.filter(isAr).join(' ')), phraseExpr(plain.filter(t => !isAr(t)).join(' '))].filter(Boolean);
+    posExpr = posExpr.length ? [posExpr.join(' AND ')] : [];
   } else {
-    pos = parts.map(p => p.phrase ? termExpr(p.phrase, true) : termExpr(p.word, false)).filter(Boolean);
+    const req = pos.filter(i => i.sign === '+' || mode !== 'any').map(itemExpr).filter(Boolean);
+    const opt = pos.filter(i => i.sign !== '+' && mode === 'any').map(itemExpr).filter(Boolean);
+    // with a required word present, the optional words only colour the results, they do not narrow them
+    posExpr = req.length ? req.map(e => `(${e})`) : (opt.length ? [`(${opt.join(' OR ')})`] : []);
   }
-  if (!pos.length) return null;
+  if (!posExpr.length) return null;
   const savedMark = JSON.parse(JSON.stringify(mark));
-  const neg = excl.map(p => p.phrase ? termExpr(p.phrase, true) : termExpr(p.word, false)).filter(Boolean);
-  let expr = pos.map(e => `(${e})`).join(mode === 'any' ? ' OR ' : ' AND ');
-  if (neg.length) expr = `(${expr}) NOT (${neg.join(' OR ')})`;
-  return { expr, mark: savedMark };       // excluded words are never highlighted
+  marking = false;
+  const negExpr = neg.map(itemExpr).filter(Boolean);
+  let expr = posExpr.join(' AND ');
+  if (negExpr.length) expr = `(${expr}) NOT (${negExpr.join(' OR ')})`;
+  return { expr, mark: savedMark };
 }
 
 /* marks token indices in one language of a row */
@@ -208,8 +218,8 @@ export default {
 
         const where = 'fts MATCH ?' + (books.length ? ` AND p.source IN (${books.map(() => '?').join(',')})` : '');
         const args = [built.expr, ...books];
-        const [count, rows] = await db.batch([
-          db.prepare(`SELECT count(*) AS c FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where}`).bind(...args),
+        const [facet, rows] = await db.batch([
+          db.prepare(`SELECT p.source AS s, count(*) AS c FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where} GROUP BY p.source`).bind(...args),
           db.prepare(`SELECT p.id, p.source, p.seq, p.ar, p.en, p.ar_norm, p.ar_lex, p.ar_root, p.en_norm, p.en_stem
                       FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where}
                       ORDER BY bm25(fts) LIMIT ${PER_PAGE} OFFSET ${(page - 1) * PER_PAGE}`).bind(...args)
@@ -218,7 +228,9 @@ export default {
           id: r.id, source: r.source, seq: r.seq, ar: r.ar, en: r.en,
           markAr: markTokens(r, built.mark.ar, 'ar'), markEn: markTokens(r, built.mark.en, 'en')
         }));
-        const res = cors(JSON.stringify({ found: count.results[0].c, page, per_page: PER_PAGE, hits: hitsOut }), 200, origin, 300);
+        const facets = facet.results.map(r => ({ source: r.s, n: r.c }));
+        const found = facets.reduce((a, f) => a + f.n, 0);
+        const res = cors(JSON.stringify({ found, page, per_page: PER_PAGE, facets, hits: hitsOut }), 200, origin, 300);
         ctx.waitUntil(cache.put(ckey, res.clone()));
         return res;
       }
