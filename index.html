@@ -33,7 +33,8 @@ html.night .pair footer{background:#161B23}
 html.night .chip[aria-pressed=true]{background:#B8862B;color:#12161C;border-color:#B8862B} html.night .chip[aria-pressed=true] b{color:#12161C}
 html.night .stone.en{color:#D5D9E0}
 html.night .book:hover{background:#1F2732}
-html.night .kwic td.kw{background:#2A2618}
+html.night .kwic tr{cursor:pointer} .kwic tr:hover td{background:rgba(184,134,43,.08)}
+.kwic td.kw{background:#2A2618}
 html.night .row::after{background:linear-gradient(#3A3328,#2B261E)}
 html.night .pair footer .src,html.night .shelf-tools button,html.night .library h2.lh{color:#9FB6D6}
 </style>
@@ -217,6 +218,14 @@ mark{background:linear-gradient(transparent 58%,var(--gold-soft) 58%);color:inhe
 .pair footer .arrows{margin-inline-start:auto;display:flex;gap:4px}
 .pair footer .arrows button{width:30px;height:28px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink-2)}
 .pair footer .arrows button:hover{border-color:var(--lapis);color:var(--lapis)}
+.pair footer .arrows .ctxb{width:auto;padding:0 10px;font-size:12.5px}
+.pair footer .arrows .ctxb[aria-expanded=true]{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.more-ctx{display:block;width:100%;padding:6px;font-size:12.5px;color:var(--lapis);background:transparent;border-bottom:1px dashed var(--line)}
+.more-ctx:last-of-type{border-bottom:0;border-top:1px dashed var(--line)}
+.more-ctx:hover{background:rgba(30,58,95,.05)} .more-ctx:disabled{opacity:.35;cursor:default}
+.ctxrow{position:relative;background:rgba(0,0,0,.015)}
+.ctxrow .cn{position:absolute;top:3px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink-3);background:var(--slab);padding:0 4px;z-index:1;font-family:var(--ui)}
+html.night .ctxrow{background:rgba(255,255,255,.02)}
 .kwic{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px;table-layout:fixed}
 .kwic td{padding:7px 10px;border-bottom:1px solid #EDEFF2;white-space:nowrap;overflow:hidden}
 .kwic td.kw{text-align:center;font-weight:600;color:var(--lapis);width:14%;background:#FBF6EA;text-overflow:ellipsis}
@@ -263,7 +272,19 @@ body.en .library h2.lh{font-family:var(--en)}
 body:not(.en) .cover{border-radius:6px 2px 2px 6px;
   background-image:linear-gradient(270deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.08) 7%,rgba(255,255,255,.07) 9%,transparent 14%),
     radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.08),transparent 60%)}
-.cover:hover,.cover:focus-visible{transform:translateY(-8px);box-shadow:0 18px 22px -10px rgba(0,0,0,.5)}
+.bk{display:flex;flex-direction:column;align-items:center;gap:8px;width:auto;min-width:128px}
+.flip{width:128px;height:190px;perspective:900px;padding:0;background:none;display:block}
+.card3d{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bk:hover .card3d,.flip:focus-visible .card3d,.bk.turned .card3d{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.cover .bt{font-family:var(--en);font-style:italic;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cover .ba{font-family:var(--en);font-size:11px;opacity:.85;line-height:1.3}
+.cover .by{position:absolute;bottom:14px;font-size:10.5px;opacity:.7;font-family:var(--en)}
+.bacts{display:flex;gap:2px;font-size:12px;white-space:nowrap}
+.bacts button{color:var(--lapis);padding:2px 5px;border-radius:2px}
+.bacts button:hover{background:rgba(30,58,95,.07);text-decoration:underline;text-decoration-color:var(--gold)}
+html.night .bacts button{color:#9FB6D6}
 .cover::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,178,94,.55);border-radius:2px;pointer-events:none}
 .cover .orn{width:30px;height:30px;color:#D6B25E;flex:none}
 .cover .ct{font-family:var(--ar);font-size:15px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -277,7 +298,7 @@ body.en .cover .ct{font-family:var(--en);font-size:14px}
 .cover.xx .orn{display:none}
 .cover.xx .ct{font-family:var(--ar);font-size:16px}
 .cover.xx .lg{font-family:var(--en);font-style:italic;font-size:12px;color:#D6B25E}
-@media (max-width:760px){.cover{width:104px;height:156px;padding:12px 9px}.cover .ct{font-size:13px}.cover .orn{width:22px;height:22px}.books{gap:16px 12px}}
+@media (max-width:760px){.bk,.flip{width:104px}.flip{height:156px}.cover{width:104px;height:156px;padding:12px 9px}.cover .ct{font-size:13px}.cover .orn{width:22px;height:22px}.books{gap:16px 12px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 40 40">
   <g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/>
@@ -307,6 +328,12 @@ body.en .sheet header .t{font-family:var(--en)}
 .sheet header .tools{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
 .sheet header input{width:110px;padding:6px 10px;border-radius:2px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:14px}
 .sheet header input::placeholder{color:#93A2B8}
+.sheet header #rq{width:240px;font-size:15px}
+.rhits{max-height:34vh;overflow:auto;border-bottom:1px solid var(--line);background:var(--slab);padding:6px 0}
+.rhits .rh{display:block;width:100%;text-align:start;padding:7px 20px;font-size:14px;line-height:1.7;border-bottom:1px solid var(--line);font-family:var(--ar)}
+.rhits .rh:hover{background:rgba(184,134,43,.08)}
+.rhits .rh .n{font-family:var(--ui);font-size:11px;color:var(--ink-3);margin-inline-end:8px}
+.rhits .rc{padding:4px 20px 8px;font-size:12.5px;color:var(--ink-3)}
 .sheet header .x{font-size:26px;line-height:1;width:40px;height:40px;border-radius:2px}
 .sheet header .x:hover{background:rgba(255,255,255,.1)}
 .prog{height:3px;background:rgba(255,255,255,.12)} .prog i{display:block;height:100%;background:var(--gold);width:0}
@@ -317,16 +344,36 @@ body.en .sheet header .t{font-family:var(--en)}
 .rbody .more{display:block;margin:10px auto;color:var(--ink-3);font-size:20px}
 @media (max-width:760px){.sheet{inset:0;border-radius:0}.sheet header .t{font-size:18px}}
 </style>
+<style>
+.about{position:fixed;inset:0;z-index:55;display:none;background:rgba(21,42,70,.55);align-items:center;justify-content:center;padding:16px}
+.about.open{display:flex}
+.about .box{background:var(--slab);max-width:620px;width:100%;max-height:90vh;overflow:auto;border-radius:4px;border-top:4px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.35);padding:26px 30px 22px;position:relative}
+.about .x{position:absolute;top:10px;inset-inline-end:12px;font-size:26px;width:40px;height:40px;color:var(--ink-3)}
+.about h2{font-family:var(--ar);font-size:28px;line-height:1.4;font-weight:600;color:var(--lapis)}
+html.night .about h2{color:#9FB6D6}
+.about .te{font-family:var(--en);font-style:italic;color:var(--ink-2);margin:2px 0 14px;direction:ltr;text-align:left}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px;margin-bottom:14px}
+.about dt{color:var(--ink-3)}
+.about p{font-family:var(--ar);font-size:18px;line-height:2;color:var(--ink)}
+body.en .about p{font-family:var(--en);font-size:16.5px;line-height:1.75}
+.about .go{margin-top:16px}
+</style>
+<div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="box"><button class="x" id="aClose" aria-label="×">×</button><div id="aBody"></div></div>
+</div>
+
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
   <div class="sheet">
     <header>
       <div><div class="t" id="rTitle"></div><div class="m" id="rMeta"></div></div>
       <div class="tools">
+        <form id="rForm" role="search"><input id="rq" type="search" dir="auto" data-tp="x_inbook" aria-label="search"></form>
         <input id="rJump" type="number" min="1" inputmode="numeric" placeholder="#" aria-label="#">
         <button class="x" id="rClose" aria-label="×">×</button>
       </div>
     </header>
     <div class="prog"><i id="rProg"></i></div>
+    <div class="rhits" id="rHits" hidden></div>
     <div class="rbody" id="rBody"></div>
   </div>
 </div>
@@ -431,33 +478,41 @@ const UI_NEW = {
   en: { site_subtitle:'A Corpus of Translations', nav_cite:'How to Cite',
         lang_both:'Both languages', lang_ar:'Arabic', lang_en:'European language',
         output_parallel:'Parallel pairs', output_kwic:'Keyword in context',
-        match_order:'All words, any order', match_morph:'Search by derivation', excl_placeholder:'word to exclude…',
-        search_prompt:'Type a word or phrase to search the corpus.', no_results:'Nothing matches your search.',
-        no_results_hint:'Try “All words, any order”, or search by derivation.',
-        x_error:'The corpus could not be reached.', x_retry:'Try again',
-        x_rate:'You have reached this hour’s search limit. Please try again later.',
+        match_order:'All words, any order', match_morph:'Search by derivation', excl_placeholder:'word to leave out…',
+        search_prompt:'Type a word or phrase to search the corpus.',
+        no_results:'We found nothing like what you sought.', no_results_hint:'Loosen the conditions, or search by derivation.',
+        x_error:'The connection to the corpus was lost.', x_retry:'Try again',
+        x_rate:'You have used this hour’s share of searches; wait a little, then return.',
         x_dir_ar:'English translations of Arabic books', x_dir_xx:'Arabic translations from European languages',
-        x_help:'Search syntax', x_narrow:'Narrow results', x_centuries:'Centuries', x_night:'Night reading', x_cite:'Copy citation', x_csv:'Download results (CSV)',
-        x_h1:'A phrase in quotation marks is matched exactly, in order.',
-        x_h2:'A minus sign before a word leaves out every pair that contains it.',
-        x_h3:'A plus sign makes a word required; of the words in parentheses, any one suffices.',
-        x_h4:'An asterisk at the end of a word matches every word that begins with it.',
-        x_h5:'“Search by derivation” matches the root: كاتب finds كتب, مكتوب and كتاب; in English, ran finds run.' },
+        x_help:'On the craft of searching', x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
+        x_cite:'Copy with its citation', x_csv:'Take the results as a table (CSV)',
+        x_h1:'Words between quotation marks are sought as written and in their order, nothing moved forward or back.',
+        x_h2:'A word preceded by the minus sign is excluded: no pair containing it will appear.',
+        x_h3:'A word preceded by the plus sign is required; of the words within parentheses, any one suffices.',
+        x_h4:'End a word with an asterisk and every word that begins with it is found.',
+        x_h5:'Search by derivation returns a word to its root: كاتب brings كتب, مكتوب and كتاب; likewise ran is returned to run.',
+        x_ctx:'Context', x_more_before:'More of what precedes', x_more_after:'More of what follows',
+        x_about:'About the book', x_read:'Read the book', x_inbook:'Search within this book…',
+        x_trby:(n,y)=>`Translated by ${n}${y?', '+y:''}`, x_found:n=>`${n} pairs in this book` },
   ar: { site_subtitle:'خزانةُ التراجم', nav_cite:'الاستشهادُ والعزو',
         lang_both:'اللغتان', lang_ar:'العربيّة', lang_en:'لغةُ الفرنج',
         output_parallel:'الرصائفُ المتقابلة', output_kwic:'اللفظُ في سياقه',
         match_order:'الألفاظُ كلُّها بأيِّ ترتيب', match_morph:'التفتيشُ بالاشتقاق', excl_placeholder:'لفظٌ تريد إقصاءه…',
-        search_prompt:'اكتب لفظًا أو عبارةً تفتِّش بها في الخزانة.', no_results:'لم يُعثَر على ما يطابق بحثك.',
-        no_results_hint:'جرِّب «الألفاظُ كلُّها بأيِّ ترتيب»، أو التفتيشَ بالاشتقاق.',
-        x_error:'تعذَّر الوصولُ إلى الخزانة.', x_retry:'أعِد المحاولة',
-        x_rate:'بلغتَ حدَّ التفتيش في هذه الساعة، فأعِد المحاولة بعد حين.',
+        search_prompt:'اكتب لفظًا أو عبارةً تفتِّش بها في الخزانة.',
+        no_results:'لم نُصِب لما طلبتَ نظيرًا.', no_results_hint:'فخفِّف من القيود، أو خُذ بالاشتقاق.',
+        x_error:'انقطع ما بيننا وبين الخزانة.', x_retry:'أعِد الطلب',
+        x_rate:'قد استوفيتَ حظَّك من التفتيش في هذه الساعة، فأمهِل قليلًا ثم عُد.',
         x_dir_ar:'تراجمُ الإنجليز لكتب العرب', x_dir_xx:'تراجمُ العرب للغات الفرنج',
-        x_help:'طرائقُ التفتيش', x_narrow:'حصرُ النتائج', x_centuries:'القرون', x_night:'القراءةُ الليلية', x_cite:'انسخ العزو', x_csv:'نزِّل النتائج (CSV)',
-        x_h1:'العبارةُ بين علامتي التنصيص تُطلَب بحروفها وعلى ترتيبها.',
-        x_h2:'والعلامةُ - قبل اللفظ تُقصي كلَّ رصيفةٍ هو فيها.',
-        x_h3:'والعلامةُ + تجعل اللفظ شرطًا لازمًا، وما بين القوسين يكفي منه لفظٌ واحد.',
-        x_h4:'والنجمةُ في آخر اللفظ تطلب كلَّ لفظٍ يبتدئ به.',
-        x_h5:'و«التفتيشُ بالاشتقاق» يطلب الجذر: فـ«كاتب» يأتي بـ«كتب» و«مكتوب» و«كتاب»، وفي الإنجليزية يأتي ran بـ run.' }
+        x_help:'بابٌ في صَنعة التفتيش', x_narrow:'اقصُرِ الحاصلَ على', x_centuries:'القرون', x_night:'سِراجُ الليل',
+        x_cite:'انسخها بعزوها', x_csv:'احمِلِ الحاصلَ جدولًا (CSV)',
+        x_h1:'ما جعلتَه بين علامتَي التنصيص طُلِب بلفظه ونَظْمه، لا يُقدَّم منه شيءٌ ولا يُؤخَّر.',
+        x_h2:'وما قدَّمتَ عليه علامةَ النقص (-) نُفِي، فلا تَرى رصيفةً هو فيها.',
+        x_h3:'وما قدَّمتَ عليه علامةَ الزيادة (+) لزِم، وما ضمَّه القوسان كفاك منه واحد.',
+        x_h4:'وإذا ختمتَ اللفظَ بنجمةٍ (*) جاءك كلُّ لفظٍ يبتدئ به.',
+        x_h5:'وإذا أخذتَ بالاشتقاق رُدَّ اللفظ إلى أصله، فجاءك «كاتب» بـ«كتب» و«مكتوب» و«كتاب»؛ وكذلك يُردّ ran في الإنجليزية إلى run.',
+        x_ctx:'سِياقُها', x_more_before:'زِدني مما قبلها', x_more_after:'زِدني مما بعدها',
+        x_about:'خبرُ الكتاب', x_read:'اقرأ الكتاب', x_inbook:'فتِّش في هذا الكتاب…',
+        x_trby:(n,y)=>`ترجمه ${n}${y?'، سنة '+y:''}`, x_found:n=>`${n} رصيفةً في هذا الكتاب` }
 };
 /* ألفاظ مأخوذة من index.html وanalysis.html في الموقع */
 const UI_SITE = {
@@ -877,6 +932,126 @@ const GENRES = {
 }
 };
 
+/* ── خبر الكتب: المترجم وسنة الترجمة، وخبر كل كتاب بالعربية والإنجليزية ── */
+const BOOK_INFO = {
+'Al-Asnam - Ibn al-Kalbi': { tr_en:'Nabih Amin Faris', tr_ar:'نبيه أمين فارس', year:'1952',
+  ar:'كتابٌ صغيرُ الحجم عظيمُ الخطر، أحصى فيه هشامُ بن الكلبي أصنامَ العرب في جاهليتها: أسماءَها ومواضعَها ومن كان يعبدها من القبائل، وما قيل فيها من شعر. وهو من أقدم ما بقي لنا في أخبار الجاهلية.',
+  en:'A short work of great consequence in which Hishām ibn al-Kalbī records the idols of pre-Islamic Arabia: their names, their sites, the tribes that worshipped them, and the verse composed about them. It is among the oldest surviving sources on the Jāhiliyya.' },
+'Risala - Al-Shafii': { tr_en:'Joseph E. Lowry', tr_ar:'جوزف لوري', year:'2013',
+  ar:'رسالةُ الإمام الشافعي التي يُعدّ بها أوّلَ من صنّف في أصول الفقه؛ بيّن فيها منزلةَ القرآن والسنّة، ووجوهَ البيان، والإجماعَ والقياس، فوضع للاستنباط قانونًا يُرجَع إليه.',
+  en:'The treatise by which al-Shāfiʿī is counted the first author on the principles of jurisprudence. It sets out the standing of the Qurʾan and the Sunna, the modes of divine communication, consensus and analogy, giving legal reasoning a method to which later scholars returned.' },
+'Al-Amwal - Ibn Sallam': { tr_en:'Imran Ahsan Khan Nyazee', tr_ar:'عمران أحسن خان نيازي', year:'2002',
+  ar:'جمع فيه أبو عُبيد القاسم بن سلّام ما رُوي في أموال المسلمين العامّة: الفيءَ والخَراجَ والجزيةَ والصدقات، وأحكامَ الأرضين، وما يجب للإمام على الرعية وللرعية على الإمام، يسوق في ذلك الأحاديث والآثار بأسانيدها.',
+  en:'Abū ʿUbayd al-Qāsim ibn Sallām gathers the reports on the public revenues of the Muslim state: spoils, land tax, poll tax and alms, the law of lands, and the duties of ruler and ruled to each other, citing the traditions with their chains of transmission.' },
+'Al-Bukhala - Al-Jahiz': { tr_en:'Jim Colville', tr_ar:'جيم كولفيل', year:'1999', title_tr:'Avarice and the Avaricious',
+  ar:'كتابُ الجاحظ في أخبار البخلاء ونوادرهم وحِيَلهم واحتجاجهم للبخل، من أهل البصرة وخراسان وغيرهم؛ يسخر فيه ولا يُفحِش، ويصوّر به أخلاقَ عصره تصويرًا لا يكاد يُجارى. وهذه ترجمةُ كولفيل، يجري فيها على لغة العامّة في الإنجليزية.',
+  en:'Al-Jāḥiẓ’s book of misers — their anecdotes, ruses and arguments for thrift — drawn from Basra, Khurasan and beyond: satire without coarseness, and a portrait of an age with few rivals. This is Colville’s translation, which renders it in colloquial English.' },
+'Al-Bukhala (Part Two) - Al-Jahiz': { tr_en:'R. B. Serjeant', tr_ar:'روبرت سارجنت', year:'1997', title_tr:'The Book of Misers',
+  ar:'الجزء الثاني من «البخلاء» في ترجمةٍ ثانيةٍ غير ترجمة كولفيل، وهي ترجمةُ سارجنت، يبتدئ بقصة ابن العقدي. وفي المقابلة بين الترجمتين بابٌ واسعٌ لمن ينظر في صنعة الترجمة.',
+  en:'The second part of al-Bukhalāʾ in Serjeant’s translation, a second rendering beside Colville’s, opening with the Tale of Ibn al-ʿUqadī. Setting the two translations side by side opens a wide field for the study of translation.' },
+'Kitab al-Qiyan - Al-Jahiz': { tr_en:'A. F. L. Beeston', tr_ar:'ألفريد بيستون', year:'1980',
+  ar:'رسالةٌ للجاحظ في القِيان، يحكي فيها حجّةَ أصحاب القِيان على من عابهم، ثم يصف فتنتهنّ وحيلهنّ؛ وهي من ألطف رسائله وأدلّها على مجالس الغناء في عصره.',
+  en:'An epistle of al-Jāḥiẓ on singing-girls, presenting the case their owners made against their critics and then describing the girls’ allure and wiles; among the most delicate of his epistles and a witness to the musical salons of his age.' },
+"Rasa'il al-Jahiz - Al-Jahiz": { tr_en:'Jim Colville', tr_ar:'جيم كولفيل', year:'2002', title_tr:'Sobriety and Mirth',
+  ar:'منتخباتٌ من رسائل الجاحظ القصار، منها رسالةُ المعاش والمعاد، ورسالةُ الحسد، وفخرُ السودان على البيضان، ورسالةُ التربيع والتدوير؛ يجمع فيها بين الجِدّ والهزل على عادته.',
+  en:'A selection of al-Jāḥiẓ’s shorter epistles, among them This Life and the Life to Come, Envy, and The Superiority of Blacks to Whites, mixing earnest and jest in his customary manner.' },
+'The Excellence of the Arabs - Ibn Qutaybah': { tr_en:'Sarah Bowen Savant & Peter Webb', tr_ar:'سارة بوين سافانت وبيتر وِب', year:'2017',
+  ar:'كتب ابنُ قتيبة «فضل العرب» يردّ به على الشعوبية، فذكر فضائل العرب في أنسابهم وأخلاقهم، ثم أتبعه بباب في علوم العرب من الأنواء والنجوم والقيافة وغيرها.',
+  en:'Ibn Qutayba wrote The Excellence of the Arabs in answer to the Shuʿūbiyya, setting out the merits of the Arabs in lineage and character, and adding a book on the learning of the Arabs: star-lore, weather signs, physiognomy and more.' },
+'Tarikh al-Tabari - Al-Tabari': { tr_en:'Various translators (SUNY Press)', tr_ar:'جماعةٌ من المترجمين (مطبعة جامعة ولاية نيويورك)', year:'1985–2007',
+  ar:'تاريخُ الرسل والملوك لأبي جعفر الطبري، أجمعُ كتب التاريخ الأولى؛ يسوق الأخبار بأسانيدها من بدء الخلق إلى عصره. والذي في الخزانة منه المجلداتُ الستة والعشرون الأولى من ترجمته الإنجليزية.',
+  en:'Al-Ṭabarī’s History of Prophets and Kings, the most comprehensive of early Arabic histories, relating events with their chains of transmission from Creation to the author’s own time. The corpus holds the first twenty-six volumes of the English translation.' },
+'Al-Iqd al-Farid - Ibn Abd Rabbih': { tr_en:'Issa J. Boullata', tr_ar:'عيسى بلّاطة', year:'2006–2011',
+  ar:'موسوعةٌ أدبية أندلسية جعلها ابنُ عبد ربّه كتبًا سمّاها بأسماء جواهر العِقد، جمع فيها من الأخبار والأمثال والشعر والحِكم ما يحتاج إليه الأديب.',
+  en:'An Andalusian literary encyclopaedia arranged by Ibn ʿAbd Rabbih in books named after the gems of a necklace, gathering the reports, proverbs, poetry and wisdom that a man of letters needs.' },
+'Akhbar Abi Tammam - Al-Suli': { tr_en:'Beatrice Gruendler', tr_ar:'بياتريس غروندلر', year:'2015',
+  ar:'كتب فيه أبو بكر الصولي أخبارَ أبي تمّام ومنزلتَه من الشعر، وانتصر لمذهبه المحدَث على من عابه، فهو من أوائل ما كُتب في النقد الأدبي عند العرب.',
+  en:'Al-Ṣūlī records the life of Abū Tammām and his standing among poets, defending his innovative style against its critics: one of the earliest works of Arabic literary criticism.' },
+'Adab al-Ghuraba - Al-Isfahani': { tr_en:'Patricia Crone & Shmuel Moreh', tr_ar:'باتريشيا كرون وشموئيل موريه', year:'2000', title_tr:'The Book of Strangers',
+  ar:'كتابٌ يُنسب إلى أبي الفرج الأصفهاني، وفي نسبته خلاف، جمع فيه أخبارَ الغرباء وما كتبوه على الجدران والأبواب من شكوى الغربة والحنين إلى الأوطان.',
+  en:'A book attributed, though not without dispute, to Abū al-Faraj al-Iṣfahānī, collecting accounts of strangers and the verses they wrote on walls and doors lamenting exile and longing for home.' },
+'Nishwar al-Muhadara - al-Tanukhi': { tr_en:'D. S. Margoliouth', tr_ar:'ديفيد صموئيل مرجليوث', year:'1922',
+  ar:'جمع فيه القاضي التنوخي ما سمعه في المجالس من أخبار الوزراء والقضاة والكتّاب وعامّة الناس في عصر بني العباس، فهو مرآةٌ لحياة بغداد والبصرة في القرن الرابع.',
+  en:'The judge al-Tanūkhī collects what he heard in company about viziers, judges, secretaries and common folk under the Abbasids: a mirror of life in Baghdad and Basra in the fourth Islamic century.' },
+'Tasrif - Al-Zahrawi': { tr_en:'M. S. Spink & G. L. Lewis', tr_ar:'سبينك ولويس', year:'1973',
+  ar:'«التصريف لمن عجز عن التأليف» موسوعةٌ طبية في ثلاثين مقالة لأبي القاسم الزهراوي القرطبي، والمترجَم منها مقالتُه الأخيرة في الجراحة وآلاتها، وفيها صورُ الآلات التي ابتكرها.',
+  en:'Al-Zahrāwī’s medical encyclopaedia in thirty treatises. What is translated here is its last treatise, on surgery and its instruments, with drawings of the tools he devised.' },
+'Nahj al-Balagha - ash-Sharif ar-Radi': { tr_en:'Sayed Ali Reza', tr_ar:'السيد علي رضا', year:'',
+  ar:'جمع فيه الشريفُ الرضي ما اختاره من خطب الإمام علي بن أبي طالب ورسائله وحِكَمه، وجعله في ثلاثة أبواب، وعُني فيه بالبلاغة والبيان.',
+  en:'Al-Sharīf al-Raḍī’s selection of the sermons, letters and sayings attributed to ʿAlī ibn Abī Ṭālib, arranged in three parts and chosen for their eloquence.' },
+'Al-Futuwwa - Al-Sulami': { tr_en:'Tosun Bayrak al-Jerrahi', tr_ar:'توسون بيرق الجراحي', year:'1983', title_tr:'The Book of Sufi Chivalry',
+  ar:'كتابُ الفتوّة لأبي عبد الرحمن السُّلَمي، شيخ الصوفية بنيسابور؛ يذكر فيه خصال الفتى من الإيثار والوفاء وكرم الخلق، يسوقها أقوالًا وأخبارًا.',
+  en:'The Book of Futuwwa by Abū ʿAbd al-Raḥmān al-Sulamī, the Sufi master of Nishapur, setting out the virtues of the spiritual knight — self-denial, faithfulness, nobility of character — through sayings and anecdotes.' },
+'Canon - Ibn Sina': { tr_en:'O. C. Gruner & M. H. Shah, ed. Laleh Bakhtiar', tr_ar:'غرونر وشاه، بتهذيب لاله بختيار', year:'1999',
+  ar:'«القانون في الطب» لابن سينا، أشهرُ كتب الطب عند العرب، ظلّ قرونًا عُمدةَ التعليم في المشرق والمغرب. والذي في الخزانة كتابُه الأول في الأمور الكلية.',
+  en:'Ibn Sīnā’s Canon of Medicine, the most celebrated Arabic medical work, which for centuries stood at the centre of medical teaching in East and West. The corpus holds its first book, on general principles.' },
+'Al-Farq bayn al-Firaq - Al-Baghdadi': { tr_en:'Kate Chambers Seelye', tr_ar:'كيت تشيمبرز سيلي', year:'1920',
+  ar:'كتابٌ في الفِرَق لعبد القاهر البغدادي، بناه على حديث افتراق الأمة على ثلاث وسبعين فرقة، فذكر مقالاتِها وردَّ عليها على مذهب أهل السنة.',
+  en:'Al-Baghdādī’s book of the sects, built on the tradition that the community would divide into seventy-three sects; he describes their doctrines and refutes them from the Sunni standpoint.' },
+'Optics - Ibn al-Haytham': { tr_en:'A. I. Sabra', tr_ar:'عبد الحميد صبرة', year:'1989',
+  ar:'«كتاب المناظر» للحسن بن الهيثم، قلب فيه نظريةَ الإبصار، فجعل الرؤية بأشعةٍ تأتي من المرئي إلى العين، وبنى قوله على الاعتبار والتجربة. والمترجَم منه مقالاته الثلاث الأولى.',
+  en:'Ibn al-Haytham’s Book of Optics, which overturned the theory of vision by holding that sight comes from rays passing from the object to the eye, and founded its claims on controlled experiment. The first three books are translated here.' },
+'Al-Akhlaq wa al-Siyar - Ibn Hazm': { tr_en:'Muhammad Abu Laylah', tr_ar:'محمد أبو ليلة', year:'1990',
+  ar:'خواطرُ ابن حزم في مداواة النفوس، كتبها من تجربته في الناس على تقلّب الأيام؛ في العلم والعقل والصداقة والمحبة وعيوب النفس وعلاجها.',
+  en:'Ibn Ḥazm’s reflections on the healing of souls, written from long experience of people and changing fortune: on knowledge, reason, friendship, love, and the faults of the soul and their cure.' },
+'Tawq al-Hamama - Ibn Hazm': { tr_en:'A. J. Arberry', tr_ar:'آرثر آربري', year:'1953',
+  ar:'رسالةُ ابن حزم في الحبّ وأعراضه وأسبابه، يسوق فيها ما رأى وما سمع من أخبار المحبين في الأندلس، ويمزجها بشعره.',
+  en:'Ibn Ḥazm’s treatise on love, its signs and its causes, recounting what he saw and heard of lovers in al-Andalus and weaving in his own verse.' },
+'Al-Ahkam al-Sultaniyya (Laws of Islamic Governance) - Al-Mawardi': { tr_en:'Asadullah Yate', tr_ar:'أسد الله ييت', year:'1996',
+  ar:'كتابُ الماوردي في أحكام الولايات: الإمامة والوزارة والإمارة والقضاء والحسبة والخراج وغيرها، جمع فيه ما يلزم السلطان وما يلزم له. وهذه ترجمة ييت، وفي الخزانة ترجمةٌ ثانية للكتاب نفسه.',
+  en:'Al-Māwardī’s book on the offices of government — the imamate, the vizierate, governorships, the judiciary, the market inspectorate, land tax and more — setting out what the ruler owes and is owed. This is Yate’s translation; the corpus holds a second translation of the same work.' },
+'Al-Ahkam al-Sultaniyya (Ordinances of Government) - Al-Mawardi': { tr_en:'Wafaa H. Wahba', tr_ar:'وفاء وهبة', year:'1996',
+  ar:'«الأحكام السلطانية» للماوردي في ترجمة وفاء وهبة، تقابل ترجمةَ ييت في الخزانة؛ فمن نظر فيهما رأى كيف تختلف الترجمتان في أداء ألفاظ الفقه والسياسة.',
+  en:'Al-Māwardī’s Ordinances of Government in Wahba’s translation, beside Yate’s in the corpus; reading the two shows how translators differ in rendering the vocabulary of law and statecraft.' },
+"Luma' al-Adilla - Al-Juwayni": { tr_en:'Amjad M. Hussain & Mosa Alblezi', tr_ar:'أمجد حسين وموسى البليزي', year:'2021',
+  ar:'مختصرٌ لإمام الحرمين الجويني في قواعد عقائد أهل السنة، كتبه لطلابه، يسوق فيه الأدلة على حدوث العالم ووجود الصانع وصفاته والنبوة.',
+  en:'A compendium by Imām al-Ḥaramayn al-Juwaynī of the tenets of Sunni creed, written for his students, presenting the proofs for the world’s origination, the existence and attributes of its Maker, and prophecy.' },
+"al-Dhari'a ila Makarim al-Shari'a - al-Raghib al-Isfahani": { tr_en:'Yasien Mohamed', tr_ar:'ياسين محمد', year:'2006',
+  ar:'كتابُ الراغب الأصفهاني في الأخلاق، جمع فيه بين حكمة الفلاسفة ونصوص الشريعة، فجعل مكارم الأخلاق ذريعةً إلى مكارم الشريعة؛ وقد قيل إن الغزالي كان يصحبه.',
+  en:'Al-Rāghib al-Iṣfahānī’s book of ethics, joining the wisdom of the philosophers to the texts of revelation and making noble character the means to the noble qualities of the Law; al-Ghazālī is said to have kept it close.' },
+'Hayy ibn Yaqzan - Ibn Tufayl': { tr_en:'Lenn Evan Goodman', tr_ar:'لين إيفان غودمان', year:'1972',
+  ar:'قصةٌ فلسفية لابن طفيل عن طفلٍ نشأ في جزيرة منقطعة، فبلغ بعقله وتأمّله معرفةَ الطبيعة ثم معرفةَ الخالق، ثم لقي أهل الشريعة فوجد ما وصل إليه يوافق ما جاءت به.',
+  en:'Ibn Ṭufayl’s philosophical tale of a child raised alone on an island who by reason and contemplation reaches knowledge of nature and then of its Creator, and on meeting people of revealed religion finds that his conclusions accord with theirs.' },
+'Al-Itibar - Ibn Munqidh': { tr_en:'Paul M. Cobb', tr_ar:'بول كوب', year:'2008',
+  ar:'سيرةُ أسامة بن منقذ، الأمير الفارس الشاعر، كتبها في شيخوخته؛ فيها أخبارُ حروبه مع الإفرنج وصيده ومن عرف من الناس، يجعل ذلك كله عبرةً في تقلّب الأقدار.',
+  en:'The memoirs of Usāma ibn Munqidh, emir, knight and poet, written in old age: his wars with the Franks, his hunts and the people he knew, all offered as lessons in the turns of fate.' },
+'Tahrim al-Nazar fi Kutub al-Kalam - Ibn Qudama': { tr_en:'George Makdisi', tr_ar:'جورج مقدسي', year:'1962',
+  ar:'رسالةٌ لموفق الدين ابن قدامة المقدسي ردّ فيها على ابن عقيل، ونهى عن النظر في كتب الكلام، على مذهب الحنابلة في التسليم للنصوص.',
+  en:'A treatise by Ibn Qudāma replying to Ibn ʿAqīl and forbidding the study of speculative theology, in keeping with the Ḥanbalī principle of submitting to the revealed texts.' },
+'Al-Nawadir al-Sultaniyya - Ibn Shaddad': { tr_en:'D. S. Richards', tr_ar:'دونالد ريتشاردز', year:'2001',
+  ar:'سيرةُ صلاح الدين كتبها بهاء الدين ابن شداد، قاضي عسكره وصاحبه، فوصف شمائله وحروبه مع الإفرنج شاهدَ عيان.',
+  en:'The life of Saladin by Bahāʾ al-Dīn Ibn Shaddād, the judge of his army and his companion, describing his character and his wars with the Franks as an eyewitness.' },
+'Wafayat al-Ayan - Ibn Khallikan': { tr_en:'Baron Mac Guckin de Slane', tr_ar:'البارون دي سلان', year:'1842–1871',
+  ar:'معجمُ ابن خلّكان في تراجم الأعيان، رتّبه على حروف المعجم، وضبط فيه الأسماء والأنساب والمواليد والوفيات، فصار عمدةً في التراجم.',
+  en:'Ibn Khallikān’s biographical dictionary of eminent men, arranged alphabetically, with careful attention to names, lineages and dates of birth and death; it became a standard reference for biography.' },
+'Tafrij al-Kurub - Ibn Abi al-Rabi': { tr_en:'George T. Scanlon', tr_ar:'جورج سكانلون', year:'1961',
+  ar:'كتابٌ في تدبير الحروب: في صفة الجيوش وتعبئتها والسلاح والحِيَل والحصار، كُتب في عصر المماليك.',
+  en:'A manual on the conduct of war — the ordering of armies, weapons, stratagems and sieges — written in the Mamluk period.' },
+'Madarij al-Salikin (Volume Two) - Ibn Qayyim al-Jawziyya': { tr_en:'Ovamir Anjum', tr_ar:'عويمر أنجم', year:'2020',
+  ar:'شرحُ ابن قيم الجوزية لـ«منازل السائرين» لأبي إسماعيل الهروي، تتبّع فيه منازل السالكين إلى الله، وردّها إلى أصولها من الكتاب والسنة. والذي في الخزانة مجلدُه الثاني.',
+  en:'Ibn Qayyim al-Jawziyya’s commentary on al-Harawī’s Stations of the Wayfarers, tracing the stations of those travelling to God and grounding them in the Qurʾan and Sunna. The corpus holds the second volume.' },
+'Rihla - Ibn Battuta': { tr_en:'H. A. R. Gibb', tr_ar:'هاملتون جب', year:'1958',
+  ar:'رحلةُ ابن بطوطة التي أملاها على ابن جُزيّ، طاف فيها من طنجة إلى الهند والصين، ووصف البلاد وأهلها وملوكها وعجائبها.',
+  en:'The travels of Ibn Baṭṭūṭa, dictated to Ibn Juzayy, ranging from Tangier to India and China and describing lands, peoples, rulers and marvels.' },
+'Muqaddima - Ibn Khaldun': { tr_en:'Franz Rosenthal', tr_ar:'فرانز روزنتال', year:'1958',
+  ar:'مقدمةُ ابن خلدون لكتاب العِبَر، نظر فيها في طبائع العمران والعصبية والدول وأطوارها والعلوم والصنائع، فأسّس علمًا لم يُسبق إليه.',
+  en:'Ibn Khaldūn’s introduction to his universal history, examining the nature of civilisation, group solidarity, the rise and decline of states, and the sciences and crafts — founding a discipline without precedent.' },
+'Futuh ash-Sham - Pseudo-Waqidi': { tr_en:'Mawlana Sulayman al-Kindi', tr_ar:'سليمان الكندي', year:'2005', title_tr:'The Islamic Conquest of Syria',
+  ar:'كتابٌ في فتوح الشام يُنسب إلى الواقدي ولا يصحّ له، يحكي وقائع الفتح وأيامَه حكايةً قصصية فيها البطولة والخطابة.',
+  en:'An account of the conquest of Syria ascribed to al-Wāqidī though not his, narrating the battles and days of the conquest in a heroic, storytelling manner.' },
+"Khatm al-Awliya' - Al-Hakim al-Tirmidhi": { tr_en:'Bernd Radtke & John O’Kane', tr_ar:'بيرند رادتكه وجون أوكين', year:'1996',
+  ar:'كتابٌ للحكيم الترمذي في الولاية، ويُعرف أيضًا بسيرة الأولياء؛ فرّق فيه بين أولياء حقّ الله وأولياء الله، وتكلّم في ختم الأولياء.',
+  en:'Al-Ḥakīm al-Tirmidhī’s work on sainthood, also known as The Life of the Friends of God; he distinguishes the Friends of what is due to God from the Friends of God, and speaks of the Seal of the Friends.' },
+'Bab al-Imala - Sibawayh': { tr_en:'Solomon I. Sara', tr_ar:'سولومون سارة', year:'2007',
+  ar:'أبوابُ الإمالة من «الكتاب» لسيبويه، وصف فيها إمالةَ الألف نحو الياء، وشروطَها وموانعها، واختلافَ العرب فيها.',
+  en:'The chapters on inclination (imāla) from Sībawayh’s Kitāb, describing how the alif inclines towards yāʾ, the conditions that bring it about and prevent it, and how the Arabs differ in it.' },
+"Sharh Taba'i al-Hayawan - al-Shidyaq": { tr_en:'Aḥmad Fāris al-Shidyāq', tr_ar:'أحمد فارس الشدياق', year:'1841',
+  ar:'نقل فيه أحمد فارس الشدياق إلى العربية كتابَ وليم مافور في طبائع الحيوان، وطُبع في مالطة؛ وهو من أوائل ما تُرجم إلى العربية في علم الحيوان على طريقة الإفرنج.',
+  en:'Aḥmad Fāris al-Shidyāq’s Arabic rendering of William Mavor’s Elements of Natural History, printed in Malta; among the earliest Arabic translations of European natural history.' },
+'al-Tuhfa al-Bustaniyya - al-Bustani': { tr_en:'Buṭrus al-Bustānī', tr_ar:'بطرس البستاني', year:'1861',
+  ar:'ترجمةُ المعلم بطرس البستاني لقصة روبنصن كروزي لدانيال ديفو، طُبعت في بيروت؛ وهي من أوائل ما نُقل إلى العربية من القصص الإفرنجية.',
+  en:'Buṭrus al-Bustānī’s translation of Daniel Defoe’s Robinson Crusoe, printed in Beirut; among the first European novels rendered into Arabic.' }
+};
 
 
 const S = { lang: (()=>{try{return localStorage.getItem('rasaif_lang')||'ar'}catch(e){return 'ar'}})(),
@@ -982,13 +1157,17 @@ function renderLibrary(){
       const list = rows.get(k); if (k === -1) list.sort((a,b)=>(a[0].m.year_ce||0)-(b[0].m.year_ce||0));
       return `<div class="row"><div class="books">${list.map(([b,i]) => {
         const m = b.m;
-        if (d === 'xx') return `<button class="cover xx" style="--c:${tone(b, xi++)}" data-open="${i}" data-i="${i}">
-            <span class="ct" lang="ar">${esc(m.title_ar)}</span>${m.author_ar?`<span class="ca" lang="ar">${esc(m.author_ar.replace(/ عن .*$/,''))}</span>`:''}
-            <span class="lg">${esc(m.orig_author||LANGNAME[b.lang]||'')}</span><span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span></button>`;
-        return `<button class="cover" style="--c:${tone(b,i)}" data-open="${i}" data-i="${i}">
-            <svg class="orn" aria-hidden="true"><use href="#star"/></svg>
-            <span class="ct">${esc(ar?m.title_ar:m.title_en)}</span><span class="ca">${esc(ar?m.author_ar:m.author_en)}</span>
-            <span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span></button>`;
+        const I = BOOK_INFO[b.name] || {}, back = d === 'xx'
+          ? `<span class="bt" lang="${b.lang}">${esc(m.title_en)}</span><span class="ba">${esc(m.orig_author||'')}</span><span class="by">${esc(LANGNAME[b.lang]||'')}</span>`
+          : `<span class="bt" lang="en">${esc(I.title_tr || m.title_en)}</span><span class="ba">${esc(I.tr_en ? 'tr. ' + I.tr_en : '')}</span><span class="by">${esc(I.year||'')}</span>`;
+        const front = d === 'xx'
+          ? `<span class="ct" lang="ar">${esc(m.title_ar)}</span>${m.author_ar?`<span class="ca" lang="ar">${esc(m.author_ar)}</span>`:''}<span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span>`
+          : `<svg class="orn" aria-hidden="true"><use href="#star"/></svg><span class="ct" lang="ar">${esc(m.title_ar)}</span><span class="ca" lang="ar">${esc(m.author_ar)}</span><span class="cd">${esc(m.death_label_ar)}</span>`;
+        return `<div class="bk" data-i="${i}">
+          <button class="flip" data-about="${i}" aria-label="${esc((ar?m.title_ar:m.title_en)+' — '+t('x_about'))}">
+            <span class="card3d"><span class="face cover ${d==='xx'?'xx':''}" style="--c:${tone(b, d==='xx'?xi++:i)}">${front}</span>
+            <span class="face back cover ${d==='xx'?'xx':''}" style="--c:${tone(b, d==='xx'?xi-1:i)}">${back}</span></span></button>
+          <div class="bacts"><button data-about="${i}">${esc(t('x_about'))}</button><button data-open="${i}">${esc(t('x_read'))}</button></div></div>`;
       }).join('')}</div>${k===-1?'':`<span class="rl">${esc(k ? t('century')(k) : t('unknown'))}</span>`}</div>`;
     }).join('');
   }).join('');
@@ -1099,14 +1278,16 @@ function renderResults(){
   $('results').innerHTML = S.hits.map((h,i) => {
     const m = meta(h.source);
     return `<article class="pair">
-      ${h.up.map(c=>stones(esc(c.ar),esc(c.en),'ctx')).join('')}
+      ${h.open ? `<button class="more-ctx" data-ctx="up" data-i="${i}" ${h.up.length && h.up[0].seq<=1?'disabled':''}>↑ ${esc(t('x_more_before'))}</button>` : ''}
+      ${h.up.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(esc(c.ar),esc(c.en),'ctx',langOf(h.source))}</div>`).join('')}
       ${stones(marked(h.ar,h.markAr), marked(h.en,h.markEn), '', langOf(h.source))}
-      ${h.down.map(c=>stones(esc(c.ar),esc(c.en),'ctx')).join('')}
+      ${h.down.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(esc(c.ar),esc(c.en),'ctx',langOf(h.source))}</div>`).join('')}
+      ${h.open ? `<button class="more-ctx" data-ctx="down" data-i="${i}">↓ ${esc(t('x_more_after'))}</button>` : ''}
       <footer>
         <button class="src" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${esc(ar?m.title_ar:m.title_en)}</button>
         <span>${esc((ar?m.author_ar:m.author_en) || LANGNAME[langOf(h.source)] || '')}</span>
         <button class="num" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${h.seq}</button>
-        <span class="arrows"><button data-cite="${i}" title="${esc(t('x_cite'))}" aria-label="${esc(t('x_cite'))}">❝</button><button data-ctx="up" data-i="${i}" aria-label="↑">↑</button><button data-ctx="down" data-i="${i}" aria-label="↓">↓</button></span>
+        <span class="arrows"><button data-cite="${i}" title="${esc(t('x_cite'))}" aria-label="${esc(t('x_cite'))}">❝</button><button class="ctxb" data-ctx="toggle" data-i="${i}" aria-expanded="${h.open?'true':'false'}">${esc(t('x_ctx'))}</button></span>
       </footer></article>`;
   }).join('');
   pager();
@@ -1116,7 +1297,7 @@ function kwic(){
   S.hits.forEach(h => [['ar',h.ar,h.markAr],['en',h.en,h.markEn]].forEach(([l,txt,idx]) => {
     if (lang!=='both' && lang!==l) return;
     const tk = String(txt||'').split(/\s+/).filter(Boolean);
-    (idx||[]).forEach(i => rows.push(`<tr class="${l}"><td class="pre">${esc(tk.slice(Math.max(0,i-8),i).join(' '))}</td><td class="kw">${esc(tk[i])}</td><td class="post">${esc(tk.slice(i+1,i+9).join(' '))}</td><td class="src">${esc(ar?meta(h.source).title_ar:meta(h.source).title_en)} ${h.seq}</td></tr>`));
+    (idx||[]).forEach(i => rows.push(`<tr class="${l}" data-read="${esc(h.source)}" data-at="${h.seq}" tabindex="0"><td class="pre">${esc(tk.slice(Math.max(0,i-8),i).join(' '))}</td><td class="kw">${esc(tk[i])}</td><td class="post">${esc(tk.slice(i+1,i+9).join(' '))}</td><td class="src">${esc(ar?meta(h.source).title_ar:meta(h.source).title_en)} ${h.seq}</td></tr>`));
   }));
   return `<table class="kwic"><tbody>${rows.join('')}</tbody></table>`;
 }
@@ -1130,29 +1311,62 @@ function pager(){
   $('pager').innerHTML=h;
 }
 async function context(i, dir){
-  const h = S.hits[i]; const list = h[dir];
-  const at = dir==='up' ? (list.length ? list[0].seq : h.seq) - 1 : (list.length ? list[list.length-1].seq : h.seq) + 1;
-  if (at < 1) return;
-  try { const d = await api('/read', { source:h.source, from:String(at), n:'1' });
-    if (!d.rows.length || d.rows[0].seq !== at) return;
-    dir==='up' ? list.unshift(d.rows[0]) : list.push(d.rows[0]); renderResults();
-  } catch(e){}
+  const h = S.hits[i];
+  if (dir === 'toggle') {
+    if (h.open) { h.open = false; h.up = []; h.down = []; return renderResults(); }
+    h.open = true;
+    const from = Math.max(1, h.seq - 3);
+    try { const d = await api('/read', { source:h.source, from:String(from), n:String(h.seq - from + 4) });
+      h.up = d.rows.filter(r => r.seq < h.seq); h.down = d.rows.filter(r => r.seq > h.seq);
+    } catch(e) {}
+    return renderResults();
+  }
+  if (dir === 'up') {
+    const first = h.up.length ? h.up[0].seq : h.seq; if (first <= 1) return;
+    const from = Math.max(1, first - 5);
+    try { const d = await api('/read', { source:h.source, from:String(from), n:String(first - from) }); h.up = d.rows.concat(h.up); } catch(e) {}
+  } else {
+    const last = h.down.length ? h.down[h.down.length-1].seq : h.seq;
+    try { const d = await api('/read', { source:h.source, from:String(last + 1), n:'5' }); h.down = h.down.concat(d.rows); } catch(e) {}
+  }
+  renderResults();
 }
+
+/* ── «خبر الكتاب» ── */
+function openAbout(i){
+  const b = S.books[i]; if (!b) return; const m = b.m, I = BOOK_INFO[b.name] || {}, ar = S.lang==='ar', g = genre(b.name);
+  const tr = b.dir==='xx' ? '' : (I.tr_en ? t('x_trby')(ar ? I.tr_ar : I.tr_en, I.year) : '');
+  $('aBody').innerHTML = `<h2 id="aTitle" lang="ar">${esc(m.title_ar)}</h2>
+    <div class="te" lang="${b.lang}">${esc(b.dir==='xx' ? [m.title_en, m.orig_author].filter(Boolean).join(' — ') : (I.title_tr || m.title_en))}</div>
+    <dl>${b.dir==='xx'
+      ? `<dt>${esc(t('author'))}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd><dt></dt><dd>${esc(ar?m.death_label_ar:m.death_label_en)}</dd>`
+      : `<dt>${esc(t('author'))}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd><dt>${esc(t('death'))}</dt><dd>${esc(ar?m.death_label_ar:m.death_label_en)||esc(t('unknown'))}</dd>
+         ${tr?`<dt></dt><dd>${esc(tr)}</dd>`:''}${g?`<dt>${esc(t('genre'))}</dt><dd>${esc(ar?g.ar:g.en)}</dd>`:''}`}
+      <dt>${esc(t('pairs'))}</dt><dd>${fmt(b.n)}</dd></dl>
+    ${I.ar ? `<p>${esc(ar ? I.ar : I.en)}</p>` : ''}
+    <button class="btn go" data-open="${i}">${esc(t('x_read'))}</button>`;
+  $('about').classList.add('open'); $('aClose').focus();
+}
+const closeAbout = () => $('about').classList.remove('open');
+$('aClose').addEventListener('click', closeAbout);
+$('about').addEventListener('click', e => { if (e.target === $('about')) closeAbout();
+  const o = e.target.closest('[data-open]'); if (o) { closeAbout(); openReader(S.books[o.dataset.open].name, 1); } });
 
 /* ── reader: the whole book, pair by pair ── */
 const R = { source:null, first:0, last:0, total:0, busy:false, at:0 };
-async function openReader(source, at=1){
+async function openReader(source, at=1, keepHits=false){
   const b = S.books.find(x=>x.name===source); const m = meta(source), ar = S.lang==='ar', g = genre(source);
   Object.assign(R, { source, first:at, last:at-1, total:b?b.n:0, at });
   $('rTitle').textContent = ar ? m.title_ar : m.title_en;
   $('rMeta').textContent = [ar?m.author_ar:m.author_en, ar?m.death_label_ar:m.death_label_en, b&&b.dir==='xx'&&LANGNAME[b.lang], g&&(ar?g.ar:g.en), R.total&&`${t('pairs')}: ${fmt(R.total)}`].filter(Boolean).join(' — ');
   $('rJump').max = R.total || ''; $('rJump').value = '';
   $('rBody').innerHTML = ''; $('reader').classList.add('open'); document.body.style.overflow='hidden';
+  if (!keepHits) { $('rHits').hidden = true; $('rq').value = ''; }
   hideCard(); syncURL();
   if (at > 1) await loadPrev(30);
   await loadNext(60);
   const here = $('rBody').querySelector('.here'); if (here) here.scrollIntoView({block:'center'});
-  $('rClose').focus();
+  if (!keepHits) $('rClose').focus();
 }
 function readerRows(rows){
   return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(esc(r.ar),esc(r.en),'',langOf(R.source))}</article>`).join('');
@@ -1208,13 +1422,16 @@ $('books').addEventListener('mouseover', e => { const row=e.target.closest('.boo
 $('books').addEventListener('mouseleave', hideCard);
 $('books').addEventListener('focusin', e => { const row=e.target.closest('.book'); if(row) showCard(+row.dataset.i, row); });
 $('books').addEventListener('focusout', hideCard);
-$('library').addEventListener('click', e => { const b=e.target.closest('[data-open]'); if(b) openReader(S.books[b.dataset.open].name, 1); });
-$('library').addEventListener('mouseover', e => { const c=e.target.closest('.cover'); if(c) showCard(+c.dataset.i, c); });
-$('library').addEventListener('mouseleave', hideCard);
-$('library').addEventListener('focusin', e => { const c=e.target.closest('.cover'); if(c) showCard(+c.dataset.i, c); });
-$('library').addEventListener('focusout', hideCard);
+$('library').addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) return openReader(S.books[o.dataset.open].name, 1);
+  const f = e.target.closest('.flip');
+  // on touch screens the first tap turns the cover, the second opens its account
+  if (f && matchMedia('(hover: none)').matches && !f.parentElement.classList.contains('turned')) { f.parentElement.classList.add('turned'); return; }
+  const a = e.target.closest('[data-about]'); if (a) openAbout(+a.dataset.about);
+});
 $('allBtn').addEventListener('click', () => { S.books.forEach(b=>b.on=true); renderBooks(); if($('q').value.trim()) search(1); });
 $('noneBtn').addEventListener('click', () => { S.books.forEach(b=>b.on=false); renderBooks(); if($('q').value.trim()) search(1); });
+$('results').addEventListener('keydown', e => { if (e.key==='Enter') { const r = e.target.closest('tr[data-read]'); if (r) openReader(r.dataset.read, +r.dataset.at); } });
 $('pager').addEventListener('click', e => { const p=+e.target.dataset.pg; if(p) search(p); });
 $('results').addEventListener('click', e => {
   const r = e.target.closest('[data-read]'); if (r) return openReader(r.dataset.read, +r.dataset.at);
@@ -1250,12 +1467,24 @@ $('csvBtn').addEventListener('click', () => {
 function setNight(on){ document.documentElement.classList.toggle('night', on); $('nightBtn').setAttribute('aria-pressed', on); try{localStorage.setItem('rasaif_night', on?'1':'')}catch(e){} }
 $('nightBtn').addEventListener('click', () => setNight(!document.documentElement.classList.contains('night')));
 try { if (localStorage.getItem('rasaif_night')) setNight(true); } catch(e) {}
+$('rForm').addEventListener('submit', async e => {
+  e.preventDefault(); const q = $('rq').value.trim(), box = $('rHits');
+  if (!q) { box.hidden = true; return; }
+  try {
+    const d = await api('/search', { q, books: R.source, morph: $('morph').checked ? '1' : '', page: '1' });
+    box.hidden = false;
+    box.innerHTML = `<div class="rc">${esc(t('x_found')(fmt(d.found)))}</div>` + d.hits.map(h =>
+      `<button class="rh" data-at="${h.seq}"><span class="n">${h.seq}</span>${marked(h.ar, h.markAr)}${h.markEn.length && !h.markAr.length ? ' — <span lang="en">' + marked(h.en, h.markEn) + '</span>' : ''}</button>`).join('');
+  } catch(err) { box.hidden = false; box.innerHTML = `<div class="rc">${esc(err.message==='rate' ? t('x_rate') : t('x_error'))}</div>`; }
+});
+$('rHits').addEventListener('click', e => { const b = e.target.closest('[data-at]'); if (b) openReader(R.source, +b.dataset.at, true); });
 $('rClose').addEventListener('click', closeReader);
 $('reader').addEventListener('click', e => { if (e.target === $('reader')) closeReader(); });
 $('rBody').addEventListener('scroll', () => { const b=$('rBody');
   if (b.scrollTop + b.clientHeight > b.scrollHeight - 600) loadNext(); if (b.scrollTop < 300) loadPrev(); progress(); }, {passive:true});
 $('rJump').addEventListener('keydown', e => { if (e.key!=='Enter') return; const n=Math.max(1, Math.min(R.total||1e9, +e.target.value||1)); openReader(R.source, n); });
 document.addEventListener('keydown', e => {
+  if (e.key==='Escape' && $('about').classList.contains('open')) return closeAbout();
   if (e.key==='Escape' && R.source) closeReader();
   if (e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
 });
