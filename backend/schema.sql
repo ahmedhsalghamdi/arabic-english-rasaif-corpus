@@ -3,6 +3,7 @@ DROP TABLE IF EXISTS fts;
 DROP TABLE IF EXISTS pairs;
 DROP TABLE IF EXISTS words;
 DROP TABLE IF EXISTS books;
+DROP TABLE IF EXISTS hits;
 -- dir: 'ar' = Arabic original translated into a European language; 'xx' = European original translated into Arabic
 -- lang: language of the non-Arabic side (en, fr, de …)
 CREATE TABLE books (source TEXT PRIMARY KEY, n INTEGER NOT NULL, dir TEXT NOT NULL DEFAULT 'ar', lang TEXT NOT NULL DEFAULT 'en');
@@ -19,3 +20,6 @@ CREATE VIRTUAL TABLE fts USING fts5(
   content='pairs', content_rowid='id', tokenize='unicode61 remove_diacritics 0'
 );
 CREATE TABLE words (form TEXT PRIMARY KEY, lex TEXT, root TEXT) WITHOUT ROWID;
+
+-- searches per visitor per hour (key = ip|hour)
+CREATE TABLE hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID;

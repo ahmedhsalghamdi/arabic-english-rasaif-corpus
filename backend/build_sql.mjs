@@ -5,12 +5,12 @@ import { enTokens, enStem } from './porter.js';
 const [,, inDir, outDir] = process.argv;
 fs.mkdirSync(outDir, { recursive: true });
 const q = s => "'" + String(s ?? '').replace(/'/g, "''") + "'";
-const MAX_STMT = 90_000, MAX_FILE = 4_000_000;
+const MAX_STMT = 80_000, MAX_FILE = 1_000_000;
 let fileNo = 0, buf = '', stmtRows = [], stmtLen = 0, stmtHead = '';
 const files = [];
 function flushFile(){ if(!buf) return; const f = path.join(outDir, String(++fileNo).padStart(4,'0') + '.sql'); fs.writeFileSync(f, buf); files.push(f); buf=''; }
 function flushStmt(){ if(!stmtRows.length) return; buf += stmtHead + stmtRows.join(',\n') + ';\n'; stmtRows=[]; stmtLen=0; if (buf.length > MAX_FILE) flushFile(); }
-function add(head, row){ if (head !== stmtHead || stmtLen + row.length > MAX_STMT) { flushStmt(); stmtHead = head; } stmtRows.push(row); stmtLen += row.length; }
+function add(head, row){ if (head !== stmtHead || stmtLen + Buffer.byteLength(row) > MAX_STMT) { flushStmt(); stmtHead = head; } stmtRows.push(row); stmtLen += Buffer.byteLength(row); }
 
 const counts = {}; let id = 0;
 // optional manifest next to the CSVs: {"Book name": {"dir": "xx", "lang": "fr"}} — default is an Arabic book in English

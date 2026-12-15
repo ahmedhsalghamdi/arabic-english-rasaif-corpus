@@ -140,7 +140,16 @@ function markTokens(row, marks, l) {
   return [...hit].sort((a, b) => a - b);
 }
 
-/* ── per-isolate rate limit (no KV writes: that is what broke the old worker) ── */
+/* ── searches allowed per visitor per hour (env.SEARCH_PER_HOUR, default 300) ──
+   kept in D1 so the count is exact across all of Cloudflare's machines; no KV writes,
+   which is what exhausted the old worker's quota */
+async function overHourly(db, env, ip, ctx) {
+  const limit = parseInt(env.SEARCH_PER_HOUR || '300'), hour = Math.floor(Date.now() / 3_600_000);
+  const n = await db.prepare('INSERT INTO hits (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n').bind(`${ip}|${hour}`).first('n');
+  if (Math.random() < 0.01) ctx.waitUntil(db.prepare('DELETE FROM hits WHERE k NOT LIKE ?').bind(`%|${hour}`).run());
+  return n > limit ? 3600 - Math.floor((Date.now() / 1000) % 3600) : 0;
+}
+/* ── per-isolate burst guard ── */
 const hits = new Map();
 function limited(ip) {
   const now = Date.now(), w = hits.get(ip) || [];
@@ -175,6 +184,12 @@ export default {
 
       if (path === '/search' || path === '/') {
         const q = (url.searchParams.get('q') || '').trim().slice(0, 300);
+        // identical searches are answered from Cloudflare's cache and are not counted
+        const cache = caches.default, ckey = new Request(url.toString());
+        const hit = await cache.match(ckey);
+        if (hit) { const r = new Response(hit.body, hit); r.headers.set('Access-Control-Allow-Origin', ALLOWED.includes(origin) ? origin : ALLOWED[0]); return r; }
+        if (q) { const wait = await overHourly(db, env, request.headers.get('CF-Connecting-IP') || '', ctx);
+          if (wait) return cors(JSON.stringify({ error: 'rate', retry_after: wait }), 429, origin); }
         if (!q) return cors(JSON.stringify({ found: 0, page: 1, hits: [] }), 200, origin);
         const lang = ['ar', 'en'].includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'both';
         const mode = ['any', 'phrase'].includes(url.searchParams.get('mode')) ? url.searchParams.get('mode') : 'all';
@@ -203,7 +218,9 @@ export default {
           id: r.id, source: r.source, seq: r.seq, ar: r.ar, en: r.en,
           markAr: markTokens(r, built.mark.ar, 'ar'), markEn: markTokens(r, built.mark.en, 'en')
         }));
-        return cors(JSON.stringify({ found: count.results[0].c, page, per_page: PER_PAGE, hits: hitsOut }), 200, origin, 300);
+        const res = cors(JSON.stringify({ found: count.results[0].c, page, per_page: PER_PAGE, hits: hitsOut }), 200, origin, 300);
+        ctx.waitUntil(cache.put(ckey, res.clone()));
+        return res;
       }
       return cors(JSON.stringify({ error: 'not found' }), 404, origin);
     } catch (e) {

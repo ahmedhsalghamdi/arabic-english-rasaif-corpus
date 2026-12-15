@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الرَّصائف — خزانةُ تراجمِ الإنجليز لكتب العرب</title>
-<meta name="claude:search" content="Search page of a corpus of translations between Arabic and European languages: choose the translation direction, expand a shelf of books grouped by Hijri century, see an info card on hover, read any book pair by pair, and search with Arabic and the other language side by side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -99,7 +98,7 @@ body.en .searchform input{font-family:var(--en)}
         <button type="button" data-v="phrase" aria-pressed="false" data-t="match_phrase"></button>
         <button type="button" data-v="any" aria-pressed="false" data-t="match_any"></button>
       </div>
-      <label class="chk" id="morphLbl"><input type="checkbox" id="morph" checked> <span data-t="match_morph"></span></label>
+      <label class="chk" id="morphLbl"><input type="checkbox" id="morph"> <span data-t="match_morph"></span></label>
       <label><span data-t="exclude_label"></span>: <input type="text" id="excl" dir="auto" data-tp="excl_placeholder"></label>
     </div>
   </section>
@@ -205,6 +204,45 @@ body.en .msg{font-family:var(--en)}
   .kwic td.src{display:none}
 }
 </style>
+
+<style>
+.library{max-width:1180px;margin:auto;padding:10px 24px 60px}
+.library h2.lh{font-family:var(--ar);font-weight:600;font-size:24px;color:var(--lapis);margin:28px 0 4px}
+body.en .library h2.lh{font-family:var(--en)}
+.row{position:relative;padding:22px 6px 0;margin-bottom:26px}
+.row .rl{position:absolute;bottom:-22px;inset-inline-start:6px;font-size:12px;color:var(--gold)}
+.books{display:flex;flex-wrap:wrap;gap:20px 16px;align-items:flex-end;position:relative;z-index:1}
+.row::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:9px;border-radius:2px;
+  background:linear-gradient(#cfc7b8,#b9b0a0);box-shadow:0 6px 10px -4px rgba(40,30,10,.35)}
+.cover{--c:#1E3A5F;width:128px;height:190px;border-radius:2px 6px 6px 2px;position:relative;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding:16px 12px;text-align:center;color:#F4E9CF;background:var(--c);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.08) 7%,rgba(255,255,255,.07) 9%,transparent 14%),
+    radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.08),transparent 60%);
+  box-shadow:inset -2px 0 0 rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.25),0 10px 16px -8px rgba(0,0,0,.45);
+  transition:transform .18s ease,box-shadow .18s ease}
+body:not(.en) .cover{border-radius:6px 2px 2px 6px;
+  background-image:linear-gradient(270deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.08) 7%,rgba(255,255,255,.07) 9%,transparent 14%),
+    radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.08),transparent 60%)}
+.cover:hover,.cover:focus-visible{transform:translateY(-8px);box-shadow:0 18px 22px -10px rgba(0,0,0,.5)}
+.cover::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,178,94,.55);border-radius:2px;pointer-events:none}
+.cover .orn{width:30px;height:30px;color:#D6B25E;flex:none}
+.cover .ct{font-family:var(--ar);font-size:15px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cover .ca{font-size:11px;opacity:.8;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+.cover .cd{position:absolute;bottom:14px;font-size:10px;opacity:.65;letter-spacing:.02em}
+body.en .cover .ct{font-family:var(--en);font-size:14px}
+/* European cloth bindings for the second direction */
+.cover.xx{border-radius:2px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px),
+  linear-gradient(90deg,rgba(0,0,0,.28) 0,transparent 10%)}
+.cover.xx::before{inset:9px;border:3px double rgba(214,178,94,.7)}
+.cover.xx .orn{display:none}
+.cover.xx .ct{font-family:var(--ar);font-size:16px}
+.cover.xx .lg{font-family:var(--en);font-style:italic;font-size:12px;color:#D6B25E}
+@media (max-width:760px){.cover{width:104px;height:156px;padding:12px 9px}.cover .ct{font-size:13px}.cover .orn{width:22px;height:22px}.books{gap:16px 12px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 40 40">
+  <g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/>
+  <circle cx="20" cy="20" r="4.5"/></g></symbol></svg>
+<section class="library" id="library" aria-label="library"></section>
 <main class="wrap" aria-live="polite">
   <div class="status"><span class="count" id="count"></span>
     <div class="view" id="viewSeg" role="group">
@@ -348,12 +386,24 @@ const UI = {
 
 /* ══ عبارات لم ترد في ألفاظ الموقع — تحتاج إقرارك أو تبديلها ══ */
 const UI_NEW = {
-  en: { x_error: 'The corpus could not be reached.', x_retry: 'Try again',
-        site_subtitle: 'A Corpus of Translations',
-        x_dir_ar: 'English translations of Arabic books', x_dir_xx: 'Arabic translations from European languages' },
-  ar: { x_error: 'تعذَّر الوصولُ إلى الخزانة.',        x_retry: 'أعِد الطلب',
-        site_subtitle: 'خزانةُ التراجم',                       /* بأمر صاحب الخزانة */
-        x_dir_ar: 'تراجمُ الإنجليز لكتب العرب', x_dir_xx: 'تراجمُ العرب للغات الفرنج' }   /* بلفظ صاحب الخزانة */
+  en: { site_subtitle:'A Corpus of Translations', nav_cite:'How to Cite',
+        lang_both:'Both languages', lang_ar:'Arabic', lang_en:'European language',
+        output_parallel:'Parallel pairs', output_kwic:'Keyword in context',
+        match_order:'All words, any order', match_morph:'Search by derivation', excl_placeholder:'word to exclude…',
+        search_prompt:'Type a word or phrase to search the corpus.', no_results:'Nothing matches your search.',
+        no_results_hint:'Try “All words, any order”, or search by derivation.',
+        x_error:'The corpus could not be reached.', x_retry:'Try again',
+        x_rate:'You have reached this hour’s search limit. Please try again later.',
+        x_dir_ar:'English translations of Arabic books', x_dir_xx:'Arabic translations from European languages' },
+  ar: { site_subtitle:'خزانةُ التراجم', nav_cite:'الاستشهادُ والعزو',
+        lang_both:'اللغتان', lang_ar:'العربيّة', lang_en:'لغةُ الفرنج',
+        output_parallel:'الرصائفُ المتقابلة', output_kwic:'اللفظُ في سياقه',
+        match_order:'الألفاظُ كلُّها بأيِّ ترتيب', match_morph:'التفتيشُ بالاشتقاق', excl_placeholder:'لفظٌ تريد إقصاءه…',
+        search_prompt:'اكتب لفظًا أو عبارةً تفتِّش بها في الخزانة.', no_results:'لم يُعثَر على ما يطابق بحثك.',
+        no_results_hint:'جرِّب «الألفاظُ كلُّها بأيِّ ترتيب»، أو التفتيشَ بالاشتقاق.',
+        x_error:'تعذَّر الوصولُ إلى الخزانة.', x_retry:'أعِد المحاولة',
+        x_rate:'بلغتَ حدَّ التفتيش في هذه الساعة، فأعِد المحاولة بعد حين.',
+        x_dir_ar:'تراجمُ الإنجليز لكتب العرب', x_dir_xx:'تراجمُ العرب للغات الفرنج' }
 };
 /* ألفاظ مأخوذة من index.html وanalysis.html في الموقع */
 const UI_SITE = {
@@ -657,9 +707,19 @@ const BOOK_META = {
     death_ah: 255,
     death_label_en: 'd. 255 AH / 869 CE',
     death_label_ar: 'ت. 255 هـ'
-  }
-
+  },
+  /* ── كتب «جديد» — العناوين والأسماء من رؤوس ملفاتها ── */
+  'Al-Bukhala (Part Two) - Al-Jahiz': { title_en: 'The Book of Misers (Part Two)', title_ar: 'البخلاء (الجزء الثاني)', author_en: 'Al-Jāḥiẓ', author_ar: 'الجاحظ', death_ah: 255, death_label_en: 'd. 255 AH / 869 CE', death_label_ar: 'ت. 255 هـ' },
+  'Al-Ahkam al-Sultaniyya (Laws of Islamic Governance) - Al-Mawardi': { title_en: 'The Laws of Islamic Governance', title_ar: 'الأحكام السلطانية', author_en: 'Al-Māwardī', author_ar: 'الماوردي', death_ah: 450, death_label_en: 'd. 450 AH / 1058 CE', death_label_ar: 'ت. 450 هـ' },
+  'Al-Ahkam al-Sultaniyya (Ordinances of Government) - Al-Mawardi': { title_en: 'The Ordinances of Government', title_ar: 'الأحكام السلطانية', author_en: 'Al-Māwardī', author_ar: 'الماوردي', death_ah: 450, death_label_en: 'd. 450 AH / 1058 CE', death_label_ar: 'ت. 450 هـ' },
+  "Luma' al-Adilla - Al-Juwayni": { title_en: "Lumaʿ al-Adilla", title_ar: 'لمع الأدلة في قواعد عقائد أهل السنة والجماعة', author_en: 'Al-Juwaynī', author_ar: 'الجويني', death_ah: 478, death_label_en: 'd. 478 AH / 1085 CE', death_label_ar: 'ت. 478 هـ' },
+  'Madarij al-Salikin (Volume Two) - Ibn Qayyim al-Jawziyya': { title_en: 'Ranks of the Divine Seekers (Volume 2)', title_ar: 'مدارج السالكين في منازل السائرين (المجلد الثاني)', author_en: 'Ibn Qayyim al-Jawziyya', author_ar: 'ابن قيم الجوزية', death_ah: 751, death_label_en: 'd. 751 AH / 1350 CE', death_label_ar: 'ت. 751 هـ' },
+  'Bab al-Imala - Sibawayh': { title_en: 'Sībawayh on Imālah (Inclination)', title_ar: 'باب الإمالة من الكتاب', author_en: 'Sībawayh', author_ar: 'سيبويه', death_ah: 180, death_label_en: 'd. c. 180 AH / 796 CE', death_label_ar: 'ت. نحو 180 هـ' },
+  'Tahrim al-Nazar fi Kutub al-Kalam - Ibn Qudama': { title_en: 'Censure of Speculative Theology', title_ar: 'تحريم النظر في كتب الكلام', author_en: 'Ibn Qudāma', author_ar: 'ابن قدامة المقدسي', death_ah: 620, death_label_en: 'd. 620 AH / 1223 CE', death_label_ar: 'ت. 620 هـ' },
+  "Khatm al-Awliya' - Al-Hakim al-Tirmidhi": { title_en: "Khatm al-Awliyāʾ", title_ar: 'ختم الأولياء', author_en: 'Al-Ḥakīm al-Tirmidhī', author_ar: 'الحكيم الترمذي', death_ah: 9999, death_label_en: '', death_label_ar: '' },
 };
+Object.assign(BOOK_META, {"١٨٣٧. مختصر ترجمات مشاهير قدماء الفلاسفة - تعريب عبد الله بن حسين عن الفرنسية - عربي وفرنسي متقابلان": {"title_ar": "مختصر ترجمات مشاهير قدماء الفلاسفة", "title_en": "مختصر ترجمات مشاهير قدماء الفلاسفة", "author_ar": "تعريب عبد الله بن حسين عن الفرنسية", "author_en": "تعريب عبد الله بن حسين عن الفرنسية", "year_ce": 1837, "lang": "fr", "death_ah": 9999, "death_label_ar": "1837م", "death_label_en": "1837 CE"}, "١٨٤٠. ضياء النيرين - عربي وإنجليزي متقابلان": {"title_ar": "ضياء النيرين", "title_en": "ضياء النيرين", "author_ar": "", "author_en": "", "year_ce": 1840, "lang": "en", "death_ah": 9999, "death_label_ar": "1840م", "death_label_en": "1840 CE"}, "١٨٤٠. ضياء النيرين - عربي وفرنسي متقابلان": {"title_ar": "ضياء النيرين", "title_en": "ضياء النيرين", "author_ar": "", "author_en": "", "year_ce": 1840, "lang": "fr", "death_ah": 9999, "death_label_ar": "1840م", "death_label_en": "1840 CE"}, "١٨٤١. شرح طبايع الحيوان - عربي وإنجليزي متقابلان": {"title_ar": "شرح طبايع الحيوان", "title_en": "شرح طبايع الحيوان", "author_ar": "", "author_en": "", "year_ce": 1841, "lang": "en", "death_ah": 9999, "death_label_ar": "1841م", "death_label_en": "1841 CE"}, "١٨٤٦. قرة النفوس والعيون - ترجمة مصطفى سيد أحمد الزرابي عن الفرنسية - عربي وفرنسي متقابلان": {"title_ar": "قرة النفوس والعيون", "title_en": "قرة النفوس والعيون", "author_ar": "ترجمة مصطفى سيد أحمد الزرابي عن الفرنسية", "author_en": "ترجمة مصطفى سيد أحمد الزرابي عن الفرنسية", "year_ce": 1846, "lang": "fr", "death_ah": 9999, "death_label_ar": "1846م", "death_label_en": "1846 CE"}, "١٨٦١. التحفة البستانية - عربي وإنجليزي متقابلان": {"title_ar": "التحفة البستانية", "title_en": "التحفة البستانية", "author_ar": "", "author_en": "", "year_ce": 1861, "lang": "en", "death_ah": 9999, "death_label_ar": "1861م", "death_label_en": "1861 CE"}, "١٨٨٥. الرحلة العلمية في قلب الكرة الأرضية - تعريب إسكندر أنطون عمون عن الفرنسية - عربي وفرنسي متقابلان": {"title_ar": "الرحلة العلمية في قلب الكرة الأرضية", "title_en": "الرحلة العلمية في قلب الكرة الأرضية", "author_ar": "تعريب إسكندر أنطون عمون عن الفرنسية", "author_en": "تعريب إسكندر أنطون عمون عن الفرنسية", "year_ce": 1885, "lang": "fr", "death_ah": 9999, "death_label_ar": "1885م", "death_label_en": "1885 CE"}});
+
 const GENRES = {
 "Risala - Al-Shafii": {
 "en": "Legal theory",
@@ -764,6 +824,7 @@ const GENRES = {
 };
 
 
+
 const S = { lang: (()=>{try{return localStorage.getItem('rasaif_lang')||'ar'}catch(e){return 'ar'}})(),
   mode:'all', dirs:new Set(['ar','xx']), view:'pairs', page:1, books:[], hits:[], total:0, state:'idle' };
 const $ = id => document.getElementById(id);
@@ -779,6 +840,7 @@ function meta(name){
   return {title_en:name,title_ar:name,author_en:'',author_ar:'',death_ah:9999,death_label_en:'',death_label_ar:''};
 }
 const genre = name => GENRES[name] || null;
+const LANGNAME = { en:'English', fr:'Français', de:'Deutsch', it:'Italiano', es:'Español', la:'Latina' };
 
 async function api(path, params={}){
   const u = new URL(API + path);
@@ -821,23 +883,70 @@ function renderBooks(){
   const dirs = ['ar','xx'].filter(d => S.books.some(b => b.dir === d));
   $('books').innerHTML = dirs.map(d => {
     const groups = new Map();
-    S.books.forEach((b,i) => { if (b.dir !== d) return; const c = b.m.death_ah >= 9000 ? 0 : Math.ceil(b.m.death_ah/100); if(!groups.has(c)) groups.set(c,[]); groups.get(c).push([b,i]); });
+    S.books.forEach((b,i) => { if (b.dir !== d) return; const c = d === 'xx' ? -1 : (b.m.death_ah >= 9000 ? 0 : Math.ceil(b.m.death_ah/100)); if(!groups.has(c)) groups.set(c,[]); groups.get(c).push([b,i]); });
+    if (groups.has(-1)) groups.get(-1).sort((a,b) => (a[0].m.year_ce||0) - (b[0].m.year_ce||0));
     return (dirs.length > 1 ? `<h2 class="dirh">${esc(t('x_dir_'+d))}</h2>` : '') +
-      [...groups.keys()].sort((a,b)=>(a||99)-(b||99)).map(c => `<div class="century"><h3>${esc(c ? t('century')(c) : t('unknown'))}</h3>${
+      [...groups.keys()].sort((a,b)=>(a||99)-(b||99)).map(c => `<div class="century">${c === -1 ? '' : `<h3>${esc(c ? t('century')(c) : t('unknown'))}</h3>`}${
       groups.get(c).map(([b,i]) => `<div class="book" data-i="${i}">
         <input type="checkbox" data-i="${i}" ${b.on?'checked':''} aria-label="${esc(ar?b.m.title_ar:b.m.title_en)}">
         <button type="button" class="open" data-open="${i}">${esc(ar?b.m.title_ar:b.m.title_en)}</button>
-        <span class="au">${esc(ar?b.m.author_ar:b.m.author_en)}</span></div>`).join('')}</div>`).join('');
+        <span class="au">${esc(b.dir==='xx' ? [b.m.death_label_ar && (ar?b.m.death_label_ar:b.m.death_label_en), LANGNAME[b.lang]].filter(Boolean).join(' · ') : (ar?b.m.author_ar:b.m.author_en))}</span></div>`).join('')}</div>`).join('');
   }).join('');
   const on = S.books.filter(b=>b.on).length;
   $('shelfCount').textContent = S.books.length ? `${fmt(on)} ${t('of')} ${fmt(S.books.length)}` : '';
   // the direction choice only shows once books of both directions exist
   $('dirSeg').hidden = dirs.length < 2;
+  renderLibrary();
 }
+
+/* ── the library: every book as a bound cover on its shelf ── */
+const LEATHER = { 'Adab':'#6B1F2A','Adab anthology':'#6B1F2A','Belles-lettres':'#7A2E3A','Anecdotes':'#5A2A1E',
+  'Medicine':'#1F4A3A','Science':'#1E4A50','History':'#1E3A5F','Biography':'#2E3A5A','Travel':'#24505A','Memoir':'#3A3A5A',
+  'Legal theory':'#4A3418','Finance & law':'#4A3418','Theology':'#3A2E44','Sufism':'#4A2A4A','Rhetoric':'#5A3B1E',
+  'Ethics':'#3E3022','Philology':'#2E4430','Philosophy of history':'#2A2E4A','Philosophical tale':'#2A2E4A','Military science':'#3A4022' };
+const CLOTH = ['#2F4A3A','#5A1E28','#1E3550','#4A3A22','#3A2A44','#24464A'];
+function tone(b, i){
+  if (b.dir === 'xx') return CLOTH[i % CLOTH.length];
+  const g = genre(b.name); if (g && LEATHER[g.en]) return LEATHER[g.en];
+  let h = 0; for (const ch of b.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return Object.values(LEATHER)[h % Object.values(LEATHER).length];
+}
+function renderLibrary(){
+  const L = $('library'); if (!L) return;
+  if (!S.books.length) { L.innerHTML = ''; return; }
+  const ar = S.lang === 'ar';
+  const dirs = ['ar','xx'].filter(d => S.books.some(b => b.dir === d));
+  L.innerHTML = dirs.map(d => {
+    const rows = new Map();
+    S.books.forEach((b,i) => { if (b.dir !== d) return;
+      const k = d === 'xx' ? -1 : (b.m.death_ah >= 9000 ? 0 : Math.ceil(b.m.death_ah/100));
+      if (!rows.has(k)) rows.set(k, []); rows.get(k).push([b,i]); });
+    const keys = [...rows.keys()].sort((a,b)=>(a||99)-(b||99));
+    let xi = 0;
+    return `<h2 class="lh">${esc(t('x_dir_'+d))}</h2>` + keys.map(k => {
+      const list = rows.get(k); if (k === -1) list.sort((a,b)=>(a[0].m.year_ce||0)-(b[0].m.year_ce||0));
+      return `<div class="row"><div class="books">${list.map(([b,i]) => {
+        const m = b.m;
+        if (d === 'xx') return `<button class="cover xx" style="--c:${tone(b, xi++)}" data-open="${i}" data-i="${i}">
+            <span class="ct" lang="ar">${esc(m.title_ar)}</span>${m.author_ar?`<span class="ca" lang="ar">${esc(m.author_ar.replace(/ عن .*$/,''))}</span>`:''}
+            <span class="lg">${esc(LANGNAME[b.lang]||'')}</span><span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span></button>`;
+        return `<button class="cover" style="--c:${tone(b,i)}" data-open="${i}" data-i="${i}">
+            <svg class="orn" aria-hidden="true"><use href="#star"/></svg>
+            <span class="ct">${esc(ar?m.title_ar:m.title_en)}</span><span class="ca">${esc(ar?m.author_ar:m.author_en)}</span>
+            <span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span></button>`;
+      }).join('')}</div>${k===-1?'':`<span class="rl">${esc(k ? t('century')(k) : t('unknown'))}</span>`}</div>`;
+    }).join('');
+  }).join('');
+}
+
 /* hover card */
 function showCard(i, anchor){
   const b = S.books[i]; if(!b) return; const ar = S.lang === 'ar', g = genre(b.name), m = b.m;
   const c = $('card');
+  if (b.dir === 'xx') {
+    c.innerHTML = `<div class="t" lang="ar">${esc(m.title_ar)}</div><div class="te">${esc([LANGNAME[b.lang], ar?m.death_label_ar:m.death_label_en].filter(Boolean).join(' · '))}</div><dl>
+      ${m.author_ar?`<dt></dt><dd>${esc(m.author_ar)}</dd>`:''}<dt>${t('pairs')}</dt><dd>${fmt(b.n)}</dd></dl>`;
+  } else
   c.innerHTML = `<div class="t" lang="ar">${esc(m.title_ar)}</div><div class="te" lang="en">${esc(m.title_en)}</div><dl>
     <dt>${t('author')}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd>
     <dt>${t('death')}</dt><dd>${esc(m.death_ah<9000 ? (ar?m.death_label_ar:m.death_label_en) : (ar?m.death_label_ar:m.death_label_en)||t('unknown'))}</dd>
@@ -870,7 +979,7 @@ async function search(page=1){
     if (q !== $('q').value.trim()) return;      // a newer query is on its way
     S.hits = d.hits.map(h => ({...h, up:[], down:[]})); S.total = d.found; S.q = q;
     S.state = S.total ? 'results' : 'empty';
-  } catch(e) { S.state = 'error'; }
+  } catch(e) { S.state = e.message === 'rate' ? 'rate' : 'error'; }
   render();
   if (page > 1) $('results').scrollIntoView({block:'start'});
 }
@@ -881,16 +990,20 @@ function marked(text, idx){
   let k = -1;
   return String(text||'').split(/(\s+)/).map(p => { if (!p.trim()) return p; k++; return set.has(k) ? `<mark>${esc(p)}</mark>` : esc(p); }).join('');
 }
-const stones = (ar, en, cls='') => `<div class="stones ${cls}"><div class="stone ar" lang="ar">${ar}</div><div class="seam" aria-hidden="true"></div><div class="stone en" lang="en">${en}</div></div>`;
+const langOf = src => (S.books.find(b => b.name === src) || {}).lang || 'en';
+const stones = (ar, en, cls='', l='en') => `<div class="stones ${cls}"><div class="stone ar" lang="ar">${ar}</div><div class="seam" aria-hidden="true"></div><div class="stone en" lang="${l}">${en}</div></div>`;
 
 function render(){
   const R = $('results'), st = S.state;
+  $('library').hidden = !(st==='idle' && !S.offline);
+  document.querySelector('.status').hidden = st==='idle';
   $('pager').innerHTML = ''; $('count').textContent = '';
   $('stResults').textContent = st==='results' ? fmt(S.total) : '—';
   if (st==='idle') R.innerHTML = `<div class="msg">${esc(S.offline===undefined ? t('loading') : t('search_prompt'))}</div>`;
   else if (st==='loading') R.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
   else if (st==='nobooks') R.innerHTML = `<div class="msg">${esc(t('no_texts'))}</div>`;
   else if (st==='empty') R.innerHTML = `<div class="msg">${esc(t('no_results'))}<small>${esc(t('no_results_hint'))}</small></div>`;
+  else if (st==='rate') R.innerHTML = `<div class="msg">${esc(t('x_rate'))}</div>`;
   else if (st==='error') R.innerHTML = `<div class="msg">${esc(t('x_error'))}<br><button class="btn" data-act="retry">${esc(t('x_retry'))}</button></div>`;
   else renderResults();
 }
@@ -903,11 +1016,11 @@ function renderResults(){
     const m = meta(h.source);
     return `<article class="pair">
       ${h.up.map(c=>stones(esc(c.ar),esc(c.en),'ctx')).join('')}
-      ${stones(marked(h.ar,h.markAr), marked(h.en,h.markEn))}
+      ${stones(marked(h.ar,h.markAr), marked(h.en,h.markEn), '', langOf(h.source))}
       ${h.down.map(c=>stones(esc(c.ar),esc(c.en),'ctx')).join('')}
       <footer>
         <button class="src" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${esc(ar?m.title_ar:m.title_en)}</button>
-        <span>${esc(ar?m.author_ar:m.author_en)}</span>
+        <span>${esc((ar?m.author_ar:m.author_en) || LANGNAME[langOf(h.source)] || '')}</span>
         <button class="num" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${h.seq}</button>
         <span class="arrows"><button data-ctx="up" data-i="${i}" aria-label="↑">↑</button><button data-ctx="down" data-i="${i}" aria-label="↓">↓</button></span>
       </footer></article>`;
@@ -948,7 +1061,7 @@ async function openReader(source, at=1){
   const b = S.books.find(x=>x.name===source); const m = meta(source), ar = S.lang==='ar', g = genre(source);
   Object.assign(R, { source, first:at, last:at-1, total:b?b.n:0, at });
   $('rTitle').textContent = ar ? m.title_ar : m.title_en;
-  $('rMeta').textContent = [ar?m.author_ar:m.author_en, ar?m.death_label_ar:m.death_label_en, g&&(ar?g.ar:g.en), R.total&&`${t('pairs')}: ${fmt(R.total)}`].filter(Boolean).join(' — ');
+  $('rMeta').textContent = [ar?m.author_ar:m.author_en, ar?m.death_label_ar:m.death_label_en, b&&b.dir==='xx'&&LANGNAME[b.lang], g&&(ar?g.ar:g.en), R.total&&`${t('pairs')}: ${fmt(R.total)}`].filter(Boolean).join(' — ');
   $('rJump').max = R.total || ''; $('rJump').value = '';
   $('rBody').innerHTML = ''; $('reader').classList.add('open'); document.body.style.overflow='hidden';
   hideCard(); syncURL();
@@ -958,7 +1071,7 @@ async function openReader(source, at=1){
   $('rClose').focus();
 }
 function readerRows(rows){
-  return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(esc(r.ar),esc(r.en))}</article>`).join('');
+  return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(esc(r.ar),esc(r.en),'',langOf(R.source))}</article>`).join('');
 }
 async function loadNext(n=60){
   if (R.busy || (R.total && R.last >= R.total)) return; R.busy = true;
@@ -1011,6 +1124,11 @@ $('books').addEventListener('mouseover', e => { const row=e.target.closest('.boo
 $('books').addEventListener('mouseleave', hideCard);
 $('books').addEventListener('focusin', e => { const row=e.target.closest('.book'); if(row) showCard(+row.dataset.i, row); });
 $('books').addEventListener('focusout', hideCard);
+$('library').addEventListener('click', e => { const b=e.target.closest('[data-open]'); if(b) openReader(S.books[b.dataset.open].name, 1); });
+$('library').addEventListener('mouseover', e => { const c=e.target.closest('.cover'); if(c) showCard(+c.dataset.i, c); });
+$('library').addEventListener('mouseleave', hideCard);
+$('library').addEventListener('focusin', e => { const c=e.target.closest('.cover'); if(c) showCard(+c.dataset.i, c); });
+$('library').addEventListener('focusout', hideCard);
 $('allBtn').addEventListener('click', () => { S.books.forEach(b=>b.on=true); renderBooks(); if($('q').value.trim()) search(1); });
 $('noneBtn').addEventListener('click', () => { S.books.forEach(b=>b.on=false); renderBooks(); if($('q').value.trim()) search(1); });
 $('pager').addEventListener('click', e => { const p=+e.target.dataset.pg; if(p) search(p); });

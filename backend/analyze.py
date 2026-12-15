@@ -87,11 +87,11 @@ def main(folder, outdir):
                 if idx:
                     words = [cores[i] for i in idx]
                     key = ' '.join(words)
-                    d = cache.get(key) if len(cache) < 400000 else None
+                    d = cache.get(key) if len(cache) < 20000 else None
                     if d is None:
                         d = mle.disambiguate(words)
                         d = [(x.analyses[0].analysis if x.analyses else {}) for x in d]
-                        if len(cache) < 400000: cache[key] = d
+                        if len(cache) < 20000: cache[key] = d
                     for j, i in enumerate(idx):
                         a = d[j]; n = norm(cores[i])
                         lx = norm(a.get('lex', '')) if a else ''
