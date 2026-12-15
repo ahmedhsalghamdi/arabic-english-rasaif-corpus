@@ -7,13 +7,17 @@
 <meta name="claude:search" content="Search page of a corpus of translations between Arabic and European languages: a library of bound covers on shelves, search with phrase, required, excluded and grouped words, results narrowed by book and century, night reading, and a reader for each book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --lapis:#1E3A5F;--lapis-deep:#152A46;--gold:#B8862B;--gold-soft:#F1E3BF;
   --stone:#F2F3F0;--slab:#fff;--ink:#1C2430;--ink-2:#4A5566;--ink-3:#7B8594;--line:#D9DDE2;
-  --ui:'IBM Plex Sans Arabic',system-ui,sans-serif;--ar:'Noto Naskh Arabic','Amiri',serif;
-  --en:'Spectral',Georgia,serif;--brand:'Aref Ruqaa',serif;
+  --ui:'IBM Plex Sans Arabic',system-ui,sans-serif;--ar:'Amiri','Noto Naskh Arabic','Amiri',serif;
+  --en:'Spectral',Georgia,serif;--brand:'Amiri','Aref Ruqaa',serif;--disp:'Amiri','Noto Naskh Arabic',serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{font-family:var(--ui);background:var(--stone);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
@@ -23,6 +27,33 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the Arabic face of the site, throughout: the owner's Naskh, set a step larger because it runs small */
+body:not(.en){--ui:'Amiri','IBM Plex Sans Arabic',sans-serif;font-size:17px}
+body:not(.en) .nav a{font-size:17px}
+body:not(.en) .lang,body:not(.en) .seg button,body:not(.en) .view button,body:not(.en) .opts,body:not(.en) .opts select,body:not(.en) .opts input[type=text]{font-size:15.5px}
+body:not(.en) .stats span{font-size:14.5px}
+body:not(.en) .searchform input{font-size:23px}
+body:not(.en) .help{font-size:16.5px} body:not(.en) .help dt button{font-size:17px}
+body:not(.en) .shelf-toggle{font-size:19px} body:not(.en) .shelf-count,body:not(.en) .shelf-tools button{font-size:15px}
+body:not(.en) .book .open{font-size:18px} body:not(.en) .book .au{font-size:14px}
+body:not(.en) .century h3{font-size:15px} body:not(.en) .row .rl{font-size:14px}
+body:not(.en) .card{font-size:15px} body:not(.en) .card .t{font-size:22px}
+body:not(.en) .status .count{font-size:15.5px}
+body:not(.en) .chip{font-size:15px} body:not(.en) .facets .fl{font-size:15px}
+body:not(.en) .csv{font-size:14.5px}
+body:not(.en) .pair footer{font-size:15px} body:not(.en) .pair footer .arrows .ctxb{font-size:14.5px}
+body:not(.en) .more-ctx{font-size:15px}
+body:not(.en) .bacts{font-size:14.5px}
+body:not(.en) .msg{font-size:22px} body:not(.en) .msg small{font-size:16px}
+body:not(.en) .about p{font-size:22px;line-height:2} body:not(.en) .about dl{font-size:16px}
+body:not(.en) .sheet header .m{font-size:15px} body:not(.en) .sheet header #rq{font-size:17px}
+body:not(.en) .rhits .rh{font-size:18px} body:not(.en) .rhits .rc{font-size:15px}
+body:not(.en) .pager button{font-size:15px}
+.stone.ar{font-size:23px!important;line-height:2.05!important}
+.ctx .stone.ar{font-size:20px!important}
+.kwic tr.ar td{font-size:19px}
+.book .open{font-family:var(--ar)}
 html.night{--stone:#12161C;--slab:#1A2029;--ink:#E4E6EA;--ink-2:#B9C0CB;--ink-3:#8A93A0;--line:#2B3340;--gold-soft:#5B4A22;--lapis:#2A4A75}
 html.night body{background:var(--stone);color:var(--ink)}
 html.night .band{background:#18263B}
@@ -51,9 +82,9 @@ html.night .pair footer .src,html.night .shelf-tools button,html.night .library 
 .nav a[aria-current]{color:#fff;box-shadow:inset 0 -2px var(--gold)}
 .lang{border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:2px;font-size:13px;color:#fff}
 .hero{max-width:1180px;margin:auto;padding:22px 24px 30px}
-.hero h1{font-family:var(--brand);font-weight:400;font-size:clamp(46px,7vw,82px);line-height:1.05}
+.hero h1{font-family:var(--brand);font-weight:700;font-size:clamp(50px,7.5vw,90px);line-height:1.25}
 body.en .hero h1{font-family:var(--en);font-style:italic;font-size:clamp(40px,6vw,66px)}
-.hero .sub{color:#C9D3E1;font-family:var(--ar);font-size:19px;margin-top:4px}
+.hero .sub{color:#C9D3E1;font-family:var(--disp);font-size:30px;margin-top:0}
 body.en .hero .sub{font-family:var(--en);font-size:17px}
 .stats{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:18px}
 .stats div{display:flex;flex-direction:column}
@@ -81,6 +112,7 @@ body.en .searchform input{font-family:var(--en)}
 </style>
 <div class="band">
   <div class="topbar">
+    <a class="mark" id="mark" href="./" lang="ar"></a>
     <nav class="nav" aria-label="nav">
       <a href="index.html" aria-current="page" data-t="nav_search"></a>
       <a href="analysis.html" data-t="nav_analysis"></a>
@@ -105,23 +137,26 @@ body.en .searchform input{font-family:var(--en)}
       <input id="q" type="search" autocomplete="off" dir="auto" data-tp="search_placeholder">
     </form>
     <div class="opts">
-      <select id="langSel" aria-label="lang">
-        <option value="both" data-t="lang_both"></option>
-        <option value="ar" data-t="lang_ar"></option>
-        <option value="en" data-t="lang_en"></option>
-      </select>
-      <div class="seg" id="dirSeg" role="group">
-        <button type="button" data-v="ar" aria-pressed="true" data-t="x_dir_ar"></button>
-        <button type="button" data-v="xx" aria-pressed="true" data-t="x_dir_xx"></button>
-      </div>
-      <span><span data-t="match_label"></span>:</span>
-      <div class="seg" id="modeSeg" role="group">
-        <button type="button" data-v="all" aria-pressed="true" data-t="match_order"></button>
-        <button type="button" data-v="phrase" aria-pressed="false" data-t="match_phrase"></button>
-        <button type="button" data-v="any" aria-pressed="false" data-t="match_any"></button>
-      </div>
-      <label class="chk" id="morphLbl"><input type="checkbox" id="morph"> <span data-t="match_morph"></span></label>
-      <label><span data-t="exclude_label"></span>: <input type="text" id="excl" dir="auto" data-tp="excl_placeholder"></label>
+      <div class="og og-dir"><span class="ol" data-t="x_o_dir"></span>
+        <div class="seg" id="dirSeg" role="group">
+          <button type="button" data-v="ar" aria-pressed="true" data-t="x_dir_ar"></button>
+          <button type="button" data-v="xx" aria-pressed="true" data-t="x_dir_xx"></button>
+        </div></div>
+      <div class="og"><label class="ol" for="langSel" data-t="x_o_lang"></label>
+        <select id="langSel">
+          <option value="both" data-t="lang_both"></option>
+          <option value="ar" data-t="lang_ar"></option>
+          <option value="en" data-t="lang_en"></option>
+        </select></div>
+      <div class="og"><span class="ol" data-t="match_label"></span>
+        <div class="seg" id="modeSeg" role="group">
+          <button type="button" data-v="all" aria-pressed="true" data-t="match_order"></button>
+          <button type="button" data-v="phrase" aria-pressed="false" data-t="match_phrase"></button>
+          <button type="button" data-v="any" aria-pressed="false" data-t="match_any"></button>
+        </div></div>
+      <div class="og"><label class="ol" for="excl" data-t="exclude_label"></label>
+        <input type="text" id="excl" dir="auto" data-tp="excl_placeholder"></div>
+      <div class="og og-chk"><label class="chk" id="morphLbl"><input type="checkbox" id="morph"> <span data-t="match_morph"></span></label></div>
     </div>
     <details class="help"><summary data-t="x_help"></summary>
       <dl>
@@ -256,7 +291,7 @@ body.en .msg{font-family:var(--en)}
 
 <style>
 .library{max-width:1180px;margin:auto;padding:10px 24px 60px}
-.library h2.lh{font-family:var(--ar);font-weight:600;font-size:24px;color:var(--lapis);margin:28px 0 4px}
+.library h2.lh{font-family:var(--disp);font-weight:700;font-size:34px;color:var(--lapis);margin:28px 0 4px}
 body.en .library h2.lh{font-family:var(--en)}
 .row{position:relative;padding:22px 6px 0;margin-bottom:26px}
 .row .rl{position:absolute;bottom:-22px;inset-inline-start:6px;font-size:12px;color:var(--gold)}
@@ -286,23 +321,35 @@ body:not(.en) .cover{border-radius:6px 2px 2px 6px;
 .bacts button:hover{background:rgba(30,58,95,.07);text-decoration:underline;text-decoration-color:var(--gold)}
 html.night .bacts button{color:#9FB6D6}
 .cover::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,178,94,.55);border-radius:2px;pointer-events:none}
-.cover .orn{width:30px;height:30px;color:#D6B25E;flex:none}
-.cover .ct{font-family:var(--ar);font-size:15px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cover .ca{font-size:11px;opacity:.8;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
-.cover .cd{position:absolute;bottom:14px;font-size:10px;opacity:.65;letter-spacing:.02em}
+.cover{justify-content:flex-start;padding-top:22px}
+.cover .cart{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:86px;padding:10px 8px;margin-bottom:6px;
+  --g:rgba(214,178,94,.85);
+  background:
+    radial-gradient(circle at 0 0,transparent 9px,var(--g) 9px,var(--g) 10px,transparent 10px) top left/12px 12px no-repeat,
+    radial-gradient(circle at 100% 0,transparent 9px,var(--g) 9px,var(--g) 10px,transparent 10px) top right/12px 12px no-repeat,
+    radial-gradient(circle at 0 100%,transparent 9px,var(--g) 9px,var(--g) 10px,transparent 10px) bottom left/12px 12px no-repeat,
+    radial-gradient(circle at 100% 100%,transparent 9px,var(--g) 9px,var(--g) 10px,transparent 10px) bottom right/12px 12px no-repeat,
+    linear-gradient(var(--g),var(--g)) top/calc(100% - 20px) 1px no-repeat,
+    linear-gradient(var(--g),var(--g)) bottom/calc(100% - 20px) 1px no-repeat,
+    linear-gradient(var(--g),var(--g)) left/1px calc(100% - 20px) no-repeat,
+    linear-gradient(var(--g),var(--g)) right/1px calc(100% - 20px) no-repeat}
+.cover .ta{font-family:var(--disp);font-size:11px;opacity:.7;line-height:1}
+.cover .imp{position:absolute;bottom:12px;inset-inline-start:14px;font-family:var(--disp);font-size:11px;color:#D6B25E;opacity:.85;letter-spacing:0}
+.cover .cd{inset-inline-end:14px;bottom:12px}
+.cover .ct{font-family:var(--disp);font-size:21px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cover .ca{font-family:var(--disp);font-size:15px;opacity:.85;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+.cover .cd{position:absolute;font-size:10px;opacity:.65;letter-spacing:.02em}
 body.en .cover .ct{font-family:var(--en);font-size:14px}
 /* European cloth bindings for the second direction */
 .cover.xx{border-radius:2px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px),
   linear-gradient(90deg,rgba(0,0,0,.28) 0,transparent 10%)}
 .cover.xx::before{inset:9px;border:3px double rgba(214,178,94,.7)}
-.cover.xx .orn{display:none}
-.cover.xx .ct{font-family:var(--ar);font-size:16px}
+.cover.xx .cart{--g:rgba(214,178,94,.6)}
+.cover.xx .ct{font-family:var(--disp);font-size:20px}
 .cover.xx .lg{font-family:var(--en);font-style:italic;font-size:12px;color:#D6B25E}
-@media (max-width:760px){.bk,.flip{width:104px}.flip{height:156px}.cover{width:104px;height:156px;padding:12px 9px}.cover .ct{font-size:13px}.cover .orn{width:22px;height:22px}.books{gap:16px 12px}}
+@media (max-width:760px){.bk,.flip{width:104px}.flip{height:156px}.cover{width:104px;height:156px;padding:14px 8px}.cover .ct{font-size:16px}.cover .cart{min-height:64px}.books{gap:16px 12px}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 40 40">
-  <g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/>
-  <circle cx="20" cy="20" r="4.5"/></g></symbol></svg>
+
 <section class="library" id="library" aria-label="library"></section>
 <main class="wrap" aria-live="polite">
   <div class="facets" id="facets" hidden></div>
@@ -322,7 +369,7 @@ body.en .cover .ct{font-family:var(--en);font-size:14px}
 .reader.open{display:block}
 .sheet{position:absolute;inset:3vh 3vw;background:var(--stone);border-radius:4px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .sheet header{background:var(--lapis);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
-.sheet header .t{font-family:var(--ar);font-size:22px;font-weight:600;line-height:1.4}
+.sheet header .t{font-family:var(--disp);font-size:30px;font-weight:700;line-height:1.4}
 body.en .sheet header .t{font-family:var(--en)}
 .sheet header .m{font-size:13px;color:#C9D3E1}
 .sheet header .tools{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
@@ -349,7 +396,7 @@ body.en .sheet header .t{font-family:var(--en)}
 .about.open{display:flex}
 .about .box{background:var(--slab);max-width:620px;width:100%;max-height:90vh;overflow:auto;border-radius:4px;border-top:4px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.35);padding:26px 30px 22px;position:relative}
 .about .x{position:absolute;top:10px;inset-inline-end:12px;font-size:26px;width:40px;height:40px;color:var(--ink-3)}
-.about h2{font-family:var(--ar);font-size:28px;line-height:1.4;font-weight:600;color:var(--lapis)}
+.about h2{font-family:var(--disp);font-size:40px;line-height:1.45;font-weight:700;color:var(--lapis)}
 html.night .about h2{color:#9FB6D6}
 .about .te{font-family:var(--en);font-style:italic;color:var(--ink-2);margin:2px 0 14px;direction:ltr;text-align:left}
 .about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px;margin-bottom:14px}
@@ -362,22 +409,158 @@ body.en .about p{font-family:var(--en);font-size:16.5px;line-height:1.75}
   <div class="box"><button class="x" id="aClose" aria-label="×">×</button><div id="aBody"></div></div>
 </div>
 
-<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+<div class="reader" id="reader" role="region" aria-labelledby="rTitle">
   <div class="sheet">
     <header>
-      <div><div class="t" id="rTitle"></div><div class="m" id="rMeta"></div></div>
-      <div class="tools">
-        <form id="rForm" role="search"><input id="rq" type="search" dir="auto" data-tp="x_inbook" aria-label="search"></form>
-        <input id="rJump" type="number" min="1" inputmode="numeric" placeholder="#" aria-label="#">
-        <button class="x" id="rClose" aria-label="×">×</button>
+      <div class="rin">
+        <button type="button" class="back" id="rClose"><span class="ar-arrow" aria-hidden="true">→</span> <span data-t="x_back"></span></button>
+        <div class="rhead">
+          <div class="rtt"><div class="t" id="rTitle"></div><div class="m" id="rMeta"></div></div>
+          <div class="tools">
+            <form id="rForm" role="search"><input id="rq" type="search" dir="auto" data-tp="x_inbook" aria-label="search"></form>
+            <label class="jump"><span data-t="x_goto"></span> <input id="rJump" type="number" min="1" inputmode="numeric" placeholder="#"></label>
+          </div>
+        </div>
+        <div class="scrub">
+          <input type="range" id="rScrub" min="1" max="1" value="1" aria-label="position">
+          <output id="rPos"></output>
+        </div>
       </div>
     </header>
-    <div class="prog"><i id="rProg"></i></div>
     <div class="rhits" id="rHits" hidden></div>
     <div class="rbody" id="rBody"></div>
   </div>
 </div>
 
+<style>
+/* long titles set smaller so they show in full */
+.cover .ca{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;line-height:1.85;padding:0 2px;margin-bottom:16px}
+body:not(.en) .cover .ca{font-size:14px}
+.cover .ct.long{font-size:16px;line-height:1.45;-webkit-line-clamp:4}
+/* breathing room: a typographer's spacing, nothing pressed against anything */
+.library{padding:24px 24px 90px}
+.library h2.lh{margin:56px 0 26px}
+.row{padding:0 8px 26px;margin-bottom:78px}
+.row::after{bottom:0;height:10px}
+.row .rl{bottom:-38px;inset-inline-start:10px}
+.books{gap:46px 38px}
+.bk{gap:16px}
+.bacts{gap:6px}
+.bacts button{padding:3px 10px}
+.hero{padding:30px 24px 44px}
+.searchform{margin-top:30px}
+.opts{gap:16px 28px;margin-top:22px}
+.help{margin-top:22px} .help dl{gap:12px 20px;margin-top:16px}
+.stats{gap:10px 44px;margin-top:24px}
+.shelf{margin-top:36px} .shelf-head{padding-bottom:14px;gap:18px} .centuries{gap:10px 34px;padding:22px 0 10px}
+.book{padding:8px 8px}
+.wrap{padding:30px 24px 90px}
+.status{gap:16px;padding-bottom:16px;margin-bottom:26px}
+.facets{gap:14px;margin-bottom:26px} .facets .fr{gap:9px} .chip{padding:5px 14px}
+.pair{margin-bottom:24px}
+.stone{padding:22px 28px}
+.pair footer{padding:11px 18px;gap:8px 18px}
+.pair footer .arrows{gap:8px}
+.more-ctx{padding:10px}
+.about .box{padding:34px 40px 30px} .about dl{gap:8px 18px;margin-bottom:20px} .about .go{margin-top:22px}
+.rbody{padding:24px 28px 50px} .rbody .pair{margin-bottom:16px}
+.pager{gap:8px;margin-top:34px}
+@media (max-width:760px){.books{gap:34px 22px}.row{margin-bottom:66px}.stone{padding:16px 18px}.about .box{padding:26px 22px}}
+.cover .cart{flex-direction:column;gap:2px}
+.cover .ctr{display:block;font-family:var(--disp);font-size:11.5px;line-height:1.5;color:#E2C77E;opacity:.95;margin-top:3px}
+/* خيارات التفتيش: لكل أداةٍ عنوانُها فوقها، وبين الجماعات فُسحة */
+.opts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 30px;margin-top:24px}
+.opts .og{display:flex;flex-direction:column;gap:7px;min-width:0}
+.opts .ol{font-size:12.5px;color:#9FB0C7;letter-spacing:0;line-height:1.3}
+body:not(.en) .opts .ol{font-size:14.5px}
+.opts .og-chk{padding-bottom:7px}
+.opts select{min-width:150px}
+.opts #excl{width:220px}
+.searchform{max-width:none}
+.status{gap:14px 20px;min-height:46px;padding-bottom:14px;margin-bottom:28px}
+.status .count{font-size:14.5px;color:var(--ink-2);line-height:1.8}
+body:not(.en) .status .count{font-size:16.5px}
+.pager{gap:8px;margin-top:40px;align-items:center}
+.pager button{min-width:42px;min-height:40px;border-radius:3px;font-size:14px}
+.pager button:not(:disabled):not([aria-current]):hover{border-color:var(--gold);color:var(--lapis)}
+@media (max-width:760px){.opts{gap:16px 18px}.opts .og,.opts .og-dir{width:100%}.opts .seg{display:flex;width:100%}.opts .seg button{flex:1}.opts select,.opts #excl{width:100%}}
+html.night .rbody .pair .n{background:var(--slab);border-color:var(--line);color:var(--ink-3)}
+body.en .opts{gap:18px 24px}
+/* حين يحضر الحاصل تنقبض الترويسة ليعلو الحاصلُ إلى العين */
+body.searched .hero h1,body.searched .hero .sub{display:none}
+body.searched .hero{padding-top:6px;padding-bottom:30px}
+body.searched .stats{margin-top:4px}
+/* ── القارئ: الكتاب تحت الترويسة، لا فوقها ── */
+.mark{display:none;text-decoration:none;color:#fff;font-family:var(--brand);font-weight:700;font-size:30px;line-height:1.2;
+  ;padding-inline-end:10px;margin-inline-end:6px}
+body.en .mark{font-family:var(--en);font-style:italic;font-size:22px}
+body.reading .mark,body.searched .mark{display:inline-block}
+body.reading .hero{display:none}
+body.reading .band{position:fixed;top:0;inset-inline:0;z-index:60}
+.reader{position:fixed;inset:var(--bandH,64px) 0 0 0;z-index:50;display:none;background:var(--stone)}
+.reader.open{display:block}
+.reader .sheet{position:absolute;inset:0;border-radius:0;box-shadow:none;background:var(--stone)}
+.reader .sheet header{background:var(--slab);color:var(--ink);border-bottom:1px solid var(--line);padding:0;display:block}
+.reader .rin{max-width:1180px;margin:auto;padding:16px 24px 18px}
+.reader .back{color:var(--ink-3);font-size:14px;padding:4px 0;display:inline-flex;gap:8px;align-items:center}
+.reader .back:hover{color:var(--lapis)}
+body.en .reader .back .ar-arrow{transform:scaleX(-1);display:inline-block}
+.reader .rhead{display:flex;align-items:flex-end;gap:18px 32px;flex-wrap:wrap;margin-top:8px}
+.reader .rtt{flex:1 1 360px;min-width:0}
+.reader .sheet header .t{color:var(--lapis);font-size:40px;line-height:1.5;font-weight:700}
+html.night .reader .sheet header .t{color:#C9D8EE}
+.reader .sheet header .m{color:var(--ink-3);font-size:14px;margin-top:2px}
+body:not(.en) .reader .sheet header .m{font-size:15.5px}
+.reader .tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0}
+.reader .sheet header input{background:var(--stone);border:1px solid var(--line);color:var(--ink);border-radius:3px;padding:9px 14px;font:inherit;font-size:15px}
+.reader .sheet header input::placeholder{color:var(--ink-3)}
+.reader .sheet header input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.reader .sheet header #rq{width:280px}
+.reader .jump{display:inline-flex;gap:10px;align-items:center;color:var(--ink-3);font-size:14px}
+.reader .sheet header #rJump{width:96px}
+.reader .scrub{display:flex;align-items:center;gap:18px;margin-top:16px}
+.reader .scrub input[type=range]{flex:1;accent-color:var(--gold);height:4px;cursor:pointer;padding:0;border:0;background:transparent}
+.reader .scrub output{font-size:13.5px;color:var(--ink-3);white-space:nowrap;min-width:150px;text-align:end;font-variant-numeric:tabular-nums}
+.reader .rhits{max-height:36vh;background:var(--slab);border-bottom:1px solid var(--line);padding:10px max(24px,calc((100% - 1132px)/2))}
+.reader .rhits .rh{padding:10px 4px;font-size:17px;line-height:1.9}
+.reader .rhits .rc{padding:6px 4px 10px}
+.reader .rbody{padding:30px max(24px,calc((100% - 1132px)/2)) 70px}
+.reader .rbody .pair{margin-bottom:18px;position:relative}
+@media (max-width:760px){
+  body.reading .nav{display:none}
+  body.reading .topbar{padding:10px 16px;gap:10px}
+  .reader .rin{padding:12px 16px 14px}
+  .reader .sheet header .t{font-size:27px}
+  .reader .sheet header #rq{width:100%} .reader .tools{width:100%} .reader #rForm{flex:1}
+  .reader .scrub output{min-width:0}
+  .reader .rbody{padding:18px 12px 50px}
+}
+.row .rl{position:static;display:block;margin:0 0 22px;font-family:var(--disp);font-weight:700;font-size:20px;color:var(--gold);line-height:1.6}
+body.en .row .rl{font-family:var(--en);font-style:italic;font-size:16px}
+body:not(.en) .row .rl{font-size:21px}
+.opts select,.opts input[type=text]{height:40px;line-height:1.2;box-sizing:border-box} .opts .seg button{min-height:40px;line-height:1.3}
+/* ── الرسوم: عناوين مرسومة بخطّ البازي، والحركات بالذهب ── */
+.art{display:inline-block;vertical-align:middle;fill:currentColor;max-width:100%;height:auto;overflow:visible}
+.art .hk{fill:var(--gold)}
+.band .art .hk{fill:#E3C77F}
+.cover .art .hk{fill:#E8CF8C}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
+.hero h1 .art{height:auto;width:auto}
+.cover .ct.drawn{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:21px;line-height:1;width:100%}
+.cover .ct.drawn .art{display:block;margin:auto}
+.cover .ca .art{display:block;margin:auto;font-size:15px}
+.cover .ta .art{font-size:12px}
+.cover .imp .art{font-size:10px;display:block}
+body.en .cover .ct.drawn{font-size:21px;font-family:inherit}
+.cover .cd{max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover .ctr .art{font-size:12.5px;display:block;margin:2px auto 0}
+.bacts .art{font-size:16px}
+.library h2.lh .art{font-size:36px}
+.row .rl .art{font-size:21px}
+.reader .sheet header .t .art{font-size:40px}
+.about h2 .art{font-size:38px}
+@media (max-width:760px){.cover .imp .art{font-size:8.5px}.cover .cd{font-size:9.5px}.cover .ct.drawn{font-size:17px}.reader .sheet header .t .art{font-size:28px}}
+</style>
 <script>
 {
 /* ── API ── */
@@ -483,8 +666,8 @@ const UI_NEW = {
         no_results:'We found nothing like what you sought.', no_results_hint:'Loosen the conditions, or search by derivation.',
         x_error:'The connection to the corpus was lost.', x_retry:'Try again',
         x_rate:'You have used this hour’s share of searches; wait a little, then return.',
-        x_dir_ar:'English translations of Arabic books', x_dir_xx:'Arabic translations from European languages',
-        x_help:'On the craft of searching', x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
+        x_dir_ar:'English translations of Arabic books', x_dir_xx:'Arabic translations of European books', x_back:'Back to the library', x_o_dir:'Translations', x_o_lang:'Search in', x_goto:'Go to pair', x_pos:(n,t)=>`Pair ${n} of ${t}`,
+        x_help:'Tricks of the searching craft', x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
         x_cite:'Copy with its citation', x_csv:'Take the results as a table (CSV)',
         x_h1:'Words between quotation marks are sought as written and in their order, nothing moved forward or back.',
         x_h2:'A word preceded by the minus sign is excluded: no pair containing it will appear.',
@@ -502,8 +685,8 @@ const UI_NEW = {
         no_results:'لم نُصِب لما طلبتَ نظيرًا.', no_results_hint:'فخفِّف من القيود، أو خُذ بالاشتقاق.',
         x_error:'انقطع ما بيننا وبين الخزانة.', x_retry:'أعِد الطلب',
         x_rate:'قد استوفيتَ حظَّك من التفتيش في هذه الساعة، فأمهِل قليلًا ثم عُد.',
-        x_dir_ar:'تراجمُ الإنجليز لكتب العرب', x_dir_xx:'تراجمُ العرب للغات الفرنج',
-        x_help:'بابٌ في صَنعة التفتيش', x_narrow:'اقصُرِ الحاصلَ على', x_centuries:'القرون', x_night:'سِراجُ الليل',
+        x_dir_ar:'تراجمُ الإنجليز لكتب العرب', x_dir_xx:'تراجمُ العرب لكتب الإفرنج', x_back:'ارجِع إلى الخزانة', x_o_dir:'التراجم', x_o_lang:'التفتيشُ في', x_goto:'اذهب إلى الرصيفة', x_pos:(n,t)=>`الرصيفةُ ${n} من ${t}`,
+        x_help:'حِيَلٌ في صَنعة التفتيش', x_narrow:'اقصُرِ الحاصلَ على', x_centuries:'القرون', x_night:'سِراجُ الليل',
         x_cite:'انسخها بعزوها', x_csv:'احمِلِ الحاصلَ جدولًا (CSV)',
         x_h1:'ما جعلتَه بين علامتَي التنصيص طُلِب بلفظه ونَظْمه، لا يُقدَّم منه شيءٌ ولا يُؤخَّر.',
         x_h2:'وما قدَّمتَ عليه علامةَ النقص (-) نُفِي، فلا تَرى رصيفةً هو فيها.',
@@ -818,7 +1001,7 @@ const BOOK_META = {
     death_label_ar: 'ت. 255 هـ'
   },
   /* ── كتب «جديد» — العناوين والأسماء من رؤوس ملفاتها ── */
-  'Al-Bukhala (Part Two) - Al-Jahiz': { title_en: 'The Book of Misers (Part Two)', title_ar: 'البخلاء (الجزء الثاني)', author_en: 'Al-Jāḥiẓ', author_ar: 'الجاحظ', death_ah: 255, death_label_en: 'd. 255 AH / 869 CE', death_label_ar: 'ت. 255 هـ' },
+  'Al-Bukhala (Part Two) - Al-Jahiz': { title_en: 'The Book of Misers', title_ar: 'البخلاء', author_en: 'Al-Jāḥiẓ', author_ar: 'الجاحظ', death_ah: 255, death_label_en: 'd. 255 AH / 869 CE', death_label_ar: 'ت. 255 هـ' },
   'Al-Ahkam al-Sultaniyya (Laws of Islamic Governance) - Al-Mawardi': { title_en: 'The Laws of Islamic Governance', title_ar: 'الأحكام السلطانية', author_en: 'Al-Māwardī', author_ar: 'الماوردي', death_ah: 450, death_label_en: 'd. 450 AH / 1058 CE', death_label_ar: 'ت. 450 هـ' },
   'Al-Ahkam al-Sultaniyya (Ordinances of Government) - Al-Mawardi': { title_en: 'The Ordinances of Government', title_ar: 'الأحكام السلطانية', author_en: 'Al-Māwardī', author_ar: 'الماوردي', death_ah: 450, death_label_en: 'd. 450 AH / 1058 CE', death_label_ar: 'ت. 450 هـ' },
   "Luma' al-Adilla - Al-Juwayni": { title_en: "Lumaʿ al-Adillah: The Luminous Proofs", title_ar: 'لمع الأدلة في قواعد عقائد أهل السنة والجماعة', author_en: 'Al-Juwaynī', author_ar: 'الجويني', death_ah: 478, death_label_en: 'd. 478 AH / 1085 CE', death_label_ar: 'ت. 478 هـ' },
@@ -826,6 +1009,7 @@ const BOOK_META = {
   'Bab al-Imala - Sibawayh': { title_en: 'Sībawayh on Imālah (Inclination)', title_ar: 'باب الإمالة من الكتاب', author_en: 'Sībawayh', author_ar: 'سيبويه', death_ah: 180, death_label_en: 'd. c. 180 AH / 796 CE', death_label_ar: 'ت. نحو 180 هـ' },
   'Tahrim al-Nazar fi Kutub al-Kalam - Ibn Qudama': { title_en: 'Censure of Speculative Theology', title_ar: 'تحريم النظر في كتب الكلام', author_en: 'Ibn Qudāma', author_ar: 'ابن قدامة المقدسي', death_ah: 620, death_label_en: 'd. 620 AH / 1223 CE', death_label_ar: 'ت. 620 هـ' },
   "Khatm al-Awliya' - Al-Hakim al-Tirmidhi": { title_en: "The Life of the Friends of God", title_ar: 'ختم الأولياء', author_en: 'Al-Ḥakīm al-Tirmidhī', author_ar: 'الحكيم الترمذي', death_ah: 295, death_label_en: 'd. c. 905–910 CE', death_label_ar: 'ت. نحو 295 هـ' },
+  'Kitab al-Tabikh - Ibn Sayyar al-Warraq': { title_en: 'The Book of Cookery', title_ar: 'كتاب الطبيخ', author_en: 'Ibn Sayyār al-Warrāq', author_ar: 'ابن سيّار الورّاق', death_ah: 360, death_label_en: 'fl. 4th c. AH / 10th c. CE', death_label_ar: 'ق 4 هـ' },
 };
 Object.assign(BOOK_META, {"Sharh Taba'i al-Hayawan - al-Shidyaq": {"title_ar": "شرح طبايع الحيوان (الجزء الأول)", "title_en": "Elements of Natural History, in the Animal Kingdom", "author_ar": "أحمد فارس الشدياق", "author_en": "Aḥmad Fāris al-Shidyāq", "orig_author": "William Mavor", "year_ce": 1841, "death_ah": 9999, "death_label_ar": "مالطة، 1841م", "death_label_en": "Malta, 1841"}, "al-Tuhfa al-Bustaniyya - al-Bustani": {"title_ar": "التحفة البستانية في الأسفار الكروزية (الجزء الأول)", "title_en": "The Life and Strange Surprising Adventures of Robinson Crusoe (Part 1)", "author_ar": "بطرس البستاني", "author_en": "Buṭrus al-Bustānī", "orig_author": "Daniel Defoe", "year_ce": 1861, "death_ah": 9999, "death_label_ar": "بيروت، 1861م", "death_label_en": "Beirut, 1861"}});
 
@@ -947,8 +1131,8 @@ const BOOK_INFO = {
   ar:'كتابُ الجاحظ في أخبار البخلاء ونوادرهم وحِيَلهم واحتجاجهم للبخل، من أهل البصرة وخراسان وغيرهم؛ يسخر فيه ولا يُفحِش، ويصوّر به أخلاقَ عصره تصويرًا لا يكاد يُجارى. وهذه ترجمةُ كولفيل، يجري فيها على لغة العامّة في الإنجليزية.',
   en:'Al-Jāḥiẓ’s book of misers — their anecdotes, ruses and arguments for thrift — drawn from Basra, Khurasan and beyond: satire without coarseness, and a portrait of an age with few rivals. This is Colville’s translation, which renders it in colloquial English.' },
 'Al-Bukhala (Part Two) - Al-Jahiz': { tr_en:'R. B. Serjeant', tr_ar:'روبرت سارجنت', year:'1997', title_tr:'The Book of Misers',
-  ar:'الجزء الثاني من «البخلاء» في ترجمةٍ ثانيةٍ غير ترجمة كولفيل، وهي ترجمةُ سارجنت، يبتدئ بقصة ابن العقدي. وفي المقابلة بين الترجمتين بابٌ واسعٌ لمن ينظر في صنعة الترجمة.',
-  en:'The second part of al-Bukhalāʾ in Serjeant’s translation, a second rendering beside Colville’s, opening with the Tale of Ibn al-ʿUqadī. Setting the two translations side by side opens a wide field for the study of translation.' },
+  ar:'كتابُ «البخلاء» للجاحظ في ترجمة سارجنت، وهي ترجمةٌ ثانيةٌ للكتاب غير ترجمة كولفيل، يبتدئ ما في الخزانة منها بقصة ابن العقدي. وفي المقابلة بين الترجمتين بابٌ واسعٌ لمن ينظر في صنعة الترجمة.',
+  en:'Al-Jāḥiẓ’s al-Bukhalāʾ in Serjeant’s translation, a second rendering of the book beside Colville’s; the portion held here opens with the Tale of Ibn al-ʿUqadī. Setting the two translations side by side opens a wide field for the study of translation.' },
 'Kitab al-Qiyan - Al-Jahiz': { tr_en:'A. F. L. Beeston', tr_ar:'ألفريد بيستون', year:'1980',
   ar:'رسالةٌ للجاحظ في القِيان، يحكي فيها حجّةَ أصحاب القِيان على من عابهم، ثم يصف فتنتهنّ وحيلهنّ؛ وهي من ألطف رسائله وأدلّها على مجالس الغناء في عصره.',
   en:'An epistle of al-Jāḥiẓ on singing-girls, presenting the case their owners made against their critics and then describing the girls’ allure and wiles; among the most delicate of his epistles and a witness to the musical salons of his age.' },
@@ -1050,7 +1234,10 @@ const BOOK_INFO = {
   en:'Aḥmad Fāris al-Shidyāq’s Arabic rendering of William Mavor’s Elements of Natural History, printed in Malta; among the earliest Arabic translations of European natural history.' },
 'al-Tuhfa al-Bustaniyya - al-Bustani': { tr_en:'Buṭrus al-Bustānī', tr_ar:'بطرس البستاني', year:'1861',
   ar:'ترجمةُ المعلم بطرس البستاني لقصة روبنصن كروزي لدانيال ديفو، طُبعت في بيروت؛ وهي من أوائل ما نُقل إلى العربية من القصص الإفرنجية.',
-  en:'Buṭrus al-Bustānī’s translation of Daniel Defoe’s Robinson Crusoe, printed in Beirut; among the first European novels rendered into Arabic.' }
+  en:'Buṭrus al-Bustānī’s translation of Daniel Defoe’s Robinson Crusoe, printed in Beirut; among the first European novels rendered into Arabic.' },
+"Kitab al-Tabikh - Ibn Sayyar al-Warraq": { tr_en:'Nawal Nasrallah', tr_ar:'نوال نصر الله', year:'2007', title_tr:'Annals of the Caliphs’ Kitchens',
+  ar:'أقدمُ ما بقي من كتب الطبيخ عند العرب، جمعه أبو محمد المظفّر بن نصر بن سيّار الورّاق ببغداد في المئة الرابعة، مما استخرجه من كتب الطبّ وألفاظ الطهاة وأهل اللبّ؛ فأودعه ألوانَ موائد الخلفاء والكبراء وصنعتَها، وما تُصلَح به الأغذية ويُدفَع ضررها، ونثر بينها أخبارًا وأشعارًا في الطعام وآدابه. وهذه ترجمةُ نوال نصر الله، قدّمت لها بمقدّمةٍ في مطبخ ذلك العصر، وألحقت بها مسردًا لألفاظه.',
+  en:'The earliest Arabic cookbook to survive, compiled in tenth-century Baghdad by Abū Muḥammad al-Muẓaffar ibn Naṣr ibn Sayyār al-Warrāq from medical works and the lore of cooks and men of taste: the dishes of caliphs and grandees and how they were made, how foods are corrected and their harms averted, interleaved with anecdotes and verse on food and its manners. This is Nawal Nasrallah’s translation, with an introduction to the cuisine of the age and a glossary of its terms.' },
 };
 
 
@@ -1069,6 +1256,23 @@ function meta(name){
   return {title_en:name,title_ar:name,author_en:'',author_ar:'',death_ah:9999,death_label_en:'',death_label_ar:''};
 }
 const genre = name => GENRES[name] || null;
+/* كتابٌ واحدٌ بترجمتين: يُميَّز كلٌّ منهما باسم مترجمه */
+let DUPS = null;
+/* العناوين الثابتة مرسومةٌ بخطّ البازي رسمًا عند البناء؛ لا يُرسَل ملفُّ الخطّ نفسه إلى أحد */
+const ART_INLINE = {"site_name":"<svg class=\"art\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-41 -673 3497 1054\" width=\"3.415em\" height=\"1.030em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m1403 14q-35 0-67-9q-32-9-68-27q-20 11-47 22q-27 11-55 21q-30 9-58 17q-28 8-52 14q-78 16-196 27q-118 11-281 11q-40 0-87-3q-46-3-92-8q-47-5-90-13q-42-8-74-20q-26-8-55-23q-29-15-57-31q-28-16-51-33q-23-17-35-29q-14-16-23-28q-9-12-9-20q0-10 12-10q12 0 36 9q36 14 79 26q43 12 91 22q48 9 99 17q51 7 101 12q50 5 97 8q47 2 89 2q44 0 101-1q57-1 119-5q62-4 126-11q64-7 123-19q31-7 60-14q28-8 55-17q-4-17-4-34q0-31 14-63q15-32 37-58q21-26 47-42q26-16 48-16q11 0 20 8q8 8 14 23q6 14 10 33q4 19 4 40q0 28-8 58q-6 28-22 51q9 3 21 5q11 2 29 2l10 0q4 0 9 5q4 5 7 13q2 7 4 17q2 9 2 19q0 10-2 19q-1 9-4 17q-2 6-6 11q-4 5-10 5zm-123-146q4-2 13-6q9-4 19-9q9-4 16-8q7-3 7-5q0-9-2-17q-1-9-5-15q-4-6-10-10q-6-4-16-4q-11 0-22 4q-12 4-20 10q-10 6-15 12q-5 6-5 9q0 10 10 18q10 8 30 21zm-50-290q0 2-4 14q-4 11-10 24q-5 12-11 24q-7 10-11 13q-1 1-4 1q-5 0-14-5q-8-4-18-10q-10-6-19-13q-9-6-16-12q-3-2-3-6q0-3 0-5q0-3 3-13q3-9 9-20q4-11 10-22q6-10 12-16q2-2 4-2q3-1 6-1q4 0 12 4q8 3 17 9q9 6 17 12q9 6 14 12q3 2 4 4q2 2 2 8zm240 330q8 0 13 5q5 5 9 13q4 7 6 17q2 9 2 19q0 10-2 19q-2 9-5 17q-4 6-9 11q-6 5-13 5l-69 0q-7 0-13-5q-6-5-10-12q-3-7-5-17q-2-10-2-20q0-9 2-18q2-10 5-17q4-7 10-12q5-5 13-5zm57 0q7 0 13 5q5 5 9 13q3 7 5 17q2 9 2 19q0 10-1 19q-2 9-6 17q-3 6-9 11q-6 5-12 5l-69 0q-7 0-13-5q-6-5-10-12q-4-7-6-17q-2-10-2-20q0-9 2-18q2-10 6-17q4-7 9-12q6-5 14-5zm57 0q6 0 12 5q6 5 9 13q4 7 6 17q2 9 2 19q0 10-2 19q-1 9-5 17q-4 6-10 11q-5 5-12 5l-68 0q-8 0-14-5q-6-5-10-12q-4-7-6-17q-2-10-2-20q0-9 2-18q2-10 6-17q4-7 10-12q6-5 14-5zm56 0q7 0 12 5q6 5 10 13q4 7 6 17q2 9 2 19q0 10-2 19q-2 9-6 17q-4 6-9 11q-5 5-13 5l-68 0q-8 0-14-5q-6-5-9-12q-4-7-6-17q-2-10-2-20q0-9 2-18q2-10 6-17q3-7 9-12q6-5 14-5zm18-330q30 26 58 26q8 0 12-1q4-1 7-1q10-6 19-11q10-5 18-10q8-5 13-8q6-3 9-3q4 0 5 4q1 4 1 9q0 7-1 15q-2 8-5 15q-2 7-5 13q-3 6-7 8q-16 8-34 18q-18 10-37 21q-19 11-37 23q-18 11-32 22q-4 3-9 6q-5 2-7 2q-3 0-5-2q-3-2-3-7q0-4 2-12q2-7 6-17q4-8 10-18q7-8 16-15q-15-5-24-19q-10-14-10-35q0-17 9-37q9-20 24-37q15-18 34-30q19-11 41-11q10 0 18 6q8 7 8 26q0 6-1 14q-1 9-5 17q-2 9-8 15q-4 6-12 7q-6 0-8-3q-2-2-4-6q-1-2-4-5q-3-3-10-3q-6 0-12 2q-7 2-13 5q-5 3-10 7q-5 5-7 10zm68 314q-4-10-9-18q-5-8-11-15q-6-7-10-13q-4-6-4-12q0-9 4-22q4-14 10-27q4-13 9-22q5-9 7-11q1 0 3 0q5 0 12 10q7 10 14 28q7 18 11 40q5 23 5 48q0 28-8 53q-9 25-25 43q-16 18-40 29q-24 11-54 11l-11 0q-5 0-9-5q-4-4-6-11q-3-8-4-16q-2-10-2-20q0-10 2-19q1-10 4-17q2-8 6-13q4-5 9-5l11 0q11 0 25 0q15-2 27-4q13-2 22-5q10-3 12-7zm268 122q-34 0-54-13q-20-12-32-33q-12-21-18-50q-6-28-12-62q-3-21-5-53q-2-32-3-69q-2-36-4-76q-1-39-3-75q-3-37-6-67q-3-30-8-50q-1-2-1-5q0-3 0-5q0-10 3-19q3-9 8-19q3-6 6-14q3-9 7-17q3-7 7-13q4-6 8-6q9 0 14 22q5 21 9 55q3 35 5 78q1 43 3 86q0 43 2 82q1 39 3 65q1 11 3 27q1 15 4 33q3 16 8 33q5 17 12 30q8 13 19 21q11 8 25 8l8 0q5 0 10 5q4 5 7 13q3 7 5 17q1 9 1 19q0 10-1 20q-2 8-4 16q-4 7-8 11q-4 5-10 5zm524-328q20 0 40 8q21 8 38 22q18 14 30 32q11 18 11 39q0 21-8 43q-8 22-21 43q-12 21-28 41q-15 18-30 33q-20 19-52 33q-32 14-68 22q-36 10-71 14q-35 4-61 4q-27 0-46-3q-2 5-7 13q-4 8-9 15q-5 7-11 12q-6 5-13 5q-9 0-12-4q-4-4-4-10q0-10 4-20q5-12 8-18q-10-3-23-8q-13-6-24-13q-11-7-21-15q-9-9-14-18q-16 30-47 44q-31 14-75 14l-10 0q-6 0-9-5q-3-5-6-12q-3-7-4-17q-1-9-1-19q0-9 1-19q1-10 4-17q3-7 6-12q3-5 9-5l10 0q18 0 36-2q18-4 35-10q17-8 30-19q13-12 23-30q14-28 22-28q9 0 14 8q4 7 4 19q0 6-2 14q6 8 16 15q10 7 23 13q13 5 26 9q14 3 27 4q28-42 58-75q30-33 58-58q28-24 54-42q26-18 48-29q12-5 22-8q10-3 20-3zm-198 218q32-2 68-7q36-6 70-15q34-9 63-20q29-12 46-24q-5-4-13-10q-8-5-19-10q-11-4-23-7q-12-3-25-3q-18 0-39 7q-20 7-42 19q-21 12-43 30q-21 18-43 40zm624 194q-14 14-26 31q-12 17-22 33q-10 16-23 35q-13 19-27 39q-16 20-32 38q-18 19-36 34q-18 14-38 24q-19 8-38 8q-16 0-29-7q-13-7-22-20q-9-13-13-31q-5-18-5-41q0-30 5-60q5-29 13-57q9-26 19-50q10-23 20-40q10-16 20-26q8-10 15-10q10 0 10 12q0 4-1 10q-2 5-4 10q-2 6-4 10q-2 5-4 8q-4 8-11 24q-7 14-14 32q-7 18-11 36q-5 18-5 32q0 8 2 16q2 8 7 16q5 6 14 11q8 5 21 5q29 0 51-15q22-15 42-39q19-24 39-54q20-30 45-62q14-16 25-23q11-7 18-7q9 0 13 9q5 9 5 22q0 11-5 23q-4 12-14 24zm216-568q4 48 8 90q6 42 10 78q4 36 6 67q4 31 4 56q0 17-2 35q-2 18-4 34q-2 16-4 28q-3 12-4 17q-5 13-13 27q-8 12-18 23q-11 11-23 19q-12 8-24 11q-17 5-39 13q-21 10-43 21q-21 11-40 24q-18 13-30 25q-16 16-31 26q-15 9-22 9q-15 0-15-25q0-10 4-22q4-14 17-30q23-30 47-54q24-24 50-43q26-19 56-32q30-14 65-23q11-2 19-8q8-6 8-14q0-10-1-28q-1-18-3-41q-2-23-6-49q-2-26-6-54q-4-28-7-56q-4-28-8-54q-1-6-2-14q-1-10-2-20q-1-10-2-22q-1-11-1-22q-6-8-8-18q-2-10-2-21q0-5 0-11q0-4 2-10q0-2 3-10q3-8 8-17q5-9 10-19q5-10 11-19q6-9 10-14q5-5 8-5q8 0 8 19q0 4 0 11q-1 6-1 11q0 9 5 16q4 7 9 14q5 6 10 11q5 4 5 8q0 4-3 12q-3 8-6 17q-3 9-7 18q-4 9-6 15zm204 404q-2 12-6 23q-4 11-8 19q-5 8-10 14q-4 4-8 4q-6 0-8-9q-2-10-2-33q0-23-2-61q-3-38-7-83q-5-44-10-92q-5-47-9-89q-3-20-5-39q-2-18-4-34q-2-16-3-28q-1-12-1-20q0-24 9-53q8-29 21-55q2-4 6-6q4-4 9-4q5 0 9 6q4 6 4 22q0 26 2 58q3 33 6 70q3 37 7 77q4 40 8 80q4 40 6 79q2 38 2 72q0 25-1 46q-1 20-5 36z\"/><path class=\"hk\" d=\"m1829 54q0 2-2 9q-1 7-4 15q-3 8-5 14q-3 7-6 8q-13 6-33 15q-20 9-41 18q-22 10-41 19q-19 10-31 16q-5 3-7 3q-3 0-3-5q0-2 1-8q1-6 3-13q2-7 6-13q2-6 6-8q11-8 30-18q19-10 40-20q21-10 41-19q21-9 35-15q2-1 4-2q2 0 3 0q4 0 4 4zm1147-498q0 2-1 8q-2 8-5 16q-2 8-6 14q-2 6-5 8q-14 6-35 15q-22 9-44 20q-22 10-42 20q-20 9-32 16q-6 3-8 3q-4 0-4-4q0-4 2-10q1-6 3-13q3-7 5-13q4-6 8-8q12-8 32-19q20-10 41-21q22-10 43-20q22-9 37-16q3 0 4-1q1-1 3-1q4 0 4 6zm-44 170q8 0 12-9q4-9 7-19q1-6 1-12q1-6 2-10q2-4 4-7q2-3 6-3q8 0 11 9q3 9 3 27q0 10-4 26q-4 16-11 30q-7 14-18 25q-11 10-25 10q-6 0-11-2q-5-2-8-5q-3-2-6-4q-3-2-5-2q-2 0-6 5q-4 6-12 13q-7 8-17 13q-9 6-23 6q-12 0-19-5q-7-6-12-14q-5-9-6-20q-2-12-2-24q0-5 2-14q1-9 5-18q2-9 7-16q5-6 11-6q6 0 6 10q0 2 0 6q0 3 0 6q0 10 4 19q4 8 16 8q15 0 20-11q6-10 10-25q1-3 4-10q2-6 6-12q4-6 8-11q6-4 11-4q7 0 7 8q0 6-2 12q-1 6-1 12q0 6 3 9q3 3 7 5q5 2 9 3q4 1 6 1z\"/></svg>","mark":"<svg class=\"art\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-41 -673 3541 1054\" width=\"3.458em\" height=\"1.030em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m1353-89q13 5 30 8q17 3 37 5q20 2 42 3q22 1 44 1l6 0q7 0 12 4q5 5 8 12q4 8 5 18q1 10 1 20q0 10-1 21q-2 11-5 19q-4 8-9 13q-5 5-11 5l-6 0q-34 0-68-3q-34-3-65-9q-31-6-57-16q-27-11-46-26q-20 12-47 23q-27 11-57 21q-29 10-58 18q-29 8-52 14q-78 16-196 27q-119 11-282 11q-40 0-86-3q-46-3-93-8q-47-5-89-13q-42-8-74-20q-26-8-56-23q-29-15-57-31q-27-16-51-33q-22-17-34-29q-15-16-24-28q-8-12-8-20q0-10 12-10q12 0 35 9q35 14 79 26q44 12 92 22q48 9 98 17q51 7 101 12q50 5 97 8q48 2 90 2q44 0 100-1q57-1 119-5q62-4 126-11q64-7 123-19q32-7 60-14q28-8 56-17q-4-17-4-34q0-31 14-63q14-32 36-58q22-26 48-42q26-16 48-16q10 0 19 8q9 8 15 23q6 14 10 33q3 19 3 40q0 28-7 58q-7 28-23 51zm-74-35q5-2 14-6q9-4 18-8q9-4 17-8q6-4 6-6q0-8-1-16q-2-8-6-15q-3-6-10-10q-6-4-15-4q-12 0-23 4q-11 5-20 10q-9 6-15 12q-5 6-5 9q1 10 11 18q10 8 29 20zm-49-290q0 3-4 14q-4 12-10 24q-6 13-12 24q-6 11-10 14q-2 0-4 0q-6 0-14-4q-8-4-18-10q-10-6-20-13q-9-7-16-13q-2-2-2-5q0-3 0-5q0-4 3-13q3-9 8-21q5-10 11-21q6-11 12-17q1-1 4-2q2 0 5 0q5 0 13 3q8 4 16 9q10 6 18 12q8 7 14 12q2 2 4 5q2 2 2 7zm394 18q30 26 58 26q8 0 13 0q4-1 7-2q10-5 19-10q9-6 17-11q8-5 14-7q6-4 8-4q4 0 6 4q1 4 1 10q0 6-2 14q-1 8-4 16q-3 7-6 13q-3 5-7 7q-15 9-33 19q-19 10-37 21q-19 10-37 22q-18 12-33 22q-4 4-8 6q-5 2-7 2q-3 0-6-1q-2-2-2-7q0-4 2-12q1-8 5-17q4-9 11-18q7-9 16-15q-15-6-25-20q-9-14-9-34q0-17 9-37q8-20 23-38q15-17 35-29q19-12 40-12q11 0 19 7q7 7 7 25q0 6-1 15q-1 9-4 17q-3 8-8 14q-5 6-13 8q-6 0-8-3q-2-3-3-6q-1-3-5-6q-2-3-10-3q-6 0-12 2q-6 2-12 5q-6 3-11 8q-5 5-7 9zm142 274q-5-12-12-25q-8-14-20-31q-1 0-1-4q0-6 2-19q3-13 6-27q4-14 9-27q6-13 12-19q0-1 2-1q6 0 14 14q8 15 16 34q8 20 14 41q5 22 5 35q0 13-1 25q-2 13-4 24q-2 12-5 20q-2 8-3 13q-8 21-23 36q-15 15-33 24q-18 9-36 15q-20 6-36 10q-20 6-41 10q-21 4-42 7q-21 3-41 5q-20 2-36 2l-6 0q-6 0-12-5q-4-5-8-13q-4-8-6-18q-2-10-2-21q0-11 2-21q2-10 6-17q3-7 8-12q6-5 12-5l6 0q28 0 63-2q35-3 71-9q36-5 68-15q32-10 52-24zm272 136q-33 0-53-13q-21-12-33-33q-12-21-18-50q-6-28-11-62q-3-21-5-53q-2-32-4-69q-2-36-3-76q-1-39-4-75q-2-37-5-67q-4-30-8-50q-2-2-2-5q0-3 0-5q0-10 4-19q3-9 8-19q2-6 5-14q3-9 7-17q4-7 8-13q4-6 8-6q8 0 14 22q5 21 8 55q4 35 5 78q2 43 3 86q1 43 2 82q2 39 4 65q0 11 2 27q2 15 4 33q4 16 8 33q6 17 13 30q7 13 18 21q11 8 26 8l7 0q6 0 10 5q4 5 8 13q2 7 4 17q2 9 2 19q0 10-2 20q-1 8-4 16q-3 7-8 11q-4 5-10 5zm525-328q19 0 40 8q21 8 38 22q17 14 29 32q12 18 12 39q0 21-8 43q-8 22-21 43q-13 21-28 41q-15 18-31 33q-20 19-52 33q-32 14-67 22q-36 10-71 14q-36 4-62 4q-26 0-45-3q-3 5-7 13q-4 8-10 15q-4 7-10 12q-6 5-14 5q-8 0-12-4q-4-4-4-10q0-10 5-20q5-12 8-18q-11-3-23-8q-13-6-24-13q-12-7-21-15q-9-9-14-18q-17 30-47 44q-31 14-76 14l-10 0q-5 0-8-5q-4-5-6-12q-3-7-4-17q-2-9-2-19q0-9 2-19q1-10 4-17q2-7 6-12q3-5 8-5l11 0q18 0 36-2q18-4 35-10q16-8 30-19q13-12 22-30q14-28 22-28q10 0 14 8q4 7 4 19q0 6-1 14q5 8 15 15q10 7 23 13q13 5 27 9q14 3 26 4q29-42 58-75q30-33 58-58q28-24 54-42q26-18 49-29q11-5 22-8q10-3 20-3zm-198 218q31-2 67-7q36-6 70-15q34-9 63-20q29-12 47-24q-6-4-14-10q-8-5-18-10q-11-4-23-7q-13-3-25-3q-18 0-39 7q-21 7-42 19q-21 12-43 30q-22 18-43 40zm623 194q-14 14-26 31q-12 17-22 33q-10 16-22 35q-13 19-28 39q-15 20-32 38q-17 19-35 34q-19 14-38 24q-19 8-39 8q-16 0-29-7q-13-7-21-20q-9-13-14-31q-4-18-4-41q0-30 4-60q6-29 14-57q8-26 18-50q10-23 21-40q10-16 19-26q9-10 16-10q10 0 10 12q0 4-2 10q-2 5-4 10q-2 6-4 10q-2 5-3 8q-5 8-11 24q-8 14-14 32q-7 18-12 36q-4 18-4 32q0 8 2 16q2 8 6 16q6 6 14 11q8 5 22 5q28 0 50-15q22-15 42-39q20-24 40-54q20-30 45-62q13-16 24-23q11-7 19-7q8 0 13 9q5 9 5 22q0 11-5 23q-5 12-15 24zm216-568q4 48 9 90q5 42 9 78q4 36 7 67q3 31 3 56q0 17-2 35q-1 18-3 34q-3 16-5 28q-2 12-4 17q-4 13-12 27q-8 12-19 23q-10 11-22 19q-12 8-24 11q-17 5-39 13q-22 10-43 21q-21 11-40 24q-19 13-31 25q-16 16-30 26q-15 9-22 9q-15 0-15-25q0-10 4-22q4-14 17-30q22-30 46-54q24-24 50-43q27-19 57-32q30-14 65-23q10-2 18-8q8-6 8-14q0-10-1-28q-1-18-3-41q-2-23-5-49q-3-26-7-54q-3-28-7-56q-3-28-7-54q-2-6-2-14q-2-10-3-20q-1-10-2-22q-1-11-1-22q-5-8-8-18q-2-10-2-21q0-5 0-11q1-4 2-10q0-2 4-10q2-8 7-17q5-9 11-19q5-10 10-19q6-9 11-14q5-5 8-5q7 0 7 19q0 4 0 11q0 6 0 11q0 9 4 16q4 7 10 14q5 6 10 11q4 4 4 8q0 4-2 12q-3 8-6 17q-4 9-7 18q-4 9-7 15zm204 404q-2 12-6 23q-4 11-8 19q-4 8-9 14q-5 4-9 4q-5 0-7-9q-2-10-2-33q0-23-3-61q-2-38-7-83q-4-44-9-92q-6-47-10-89q-2-20-4-39q-2-18-4-34q-2-16-4-28q0-12 0-20q0-24 8-53q9-29 22-55q2-4 6-6q4-4 8-4q6 0 10 6q4 6 4 22q0 26 2 58q2 33 6 70q3 37 7 77q4 40 7 80q4 40 6 79q2 38 2 72q0 25-1 46q-1 20-5 36z\"/><path class=\"hk\" d=\"m1744 84q0 2-2 9q-2 7-4 15q-3 8-6 14q-2 7-5 8q-13 6-33 15q-20 9-42 18q-21 10-40 19q-20 10-31 16q-5 3-7 3q-4 0-4-5q0-2 2-8q1-6 3-13q2-7 5-13q3-6 6-8q12-8 30-18q20-10 40-20q22-10 42-19q20-9 34-15q3-1 5-2q1 0 3 0q4 0 4 4zm1277-528q0 2-2 8q-1 8-4 16q-3 8-6 14q-3 6-5 8q-14 6-36 15q-21 9-43 20q-23 10-43 20q-20 9-32 16q-6 3-8 3q-3 0-3-4q0-4 1-10q2-6 4-13q2-7 5-13q3-6 7-8q12-8 32-19q20-10 42-21q22-10 43-20q21-9 37-16q2 0 4-1q1-1 2-1q5 0 5 6zm-44 170q8 0 12-9q4-9 7-19q0-6 1-12q1-6 2-10q1-4 3-7q2-3 7-3q7 0 10 9q3 9 3 27q0 10-4 26q-3 16-10 30q-8 14-18 25q-12 10-26 10q-6 0-10-2q-5-2-8-5q-4-2-6-4q-3-2-5-2q-3 0-7 5q-4 6-11 13q-7 8-17 13q-10 6-23 6q-12 0-19-5q-8-6-12-14q-5-9-7-20q-1-12-1-24q0-5 1-14q2-9 5-18q3-9 8-16q4-6 10-6q7 0 7 10q0 2-1 6q0 3 0 6q0 10 4 19q5 8 17 8q15 0 20-11q5-10 9-25q2-3 4-10q2-6 6-12q4-6 9-11q5-4 11-4q6 0 6 8q0 6-1 12q-1 6-1 12q0 6 2 9q4 3 8 5q4 2 8 3q4 1 7 1z\"/></svg>","site_subtitle":"<svg class=\"art\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-41 -886 4558 1432\" width=\"4.451em\" height=\"1.398em\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m172-28q-14 2-29 8q-16 6-31 14q-14 8-26 18q-11 10-16 20q-2 4-2 10q-1 6-1 15q0 35 6 77q6 42 13 88q8 47 14 95q6 49 6 95q0 16-2 33q-2 17-5 30q-3 13-7 21q-4 8-9 8q-6 0-8-11q-2-11-3-31q0-20-2-47q0-27-5-59q-5-34-11-70q-6-36-11-72q-5-34-9-67q-3-33-3-59q0-42 9-73q8-31 22-55q14-24 30-40q17-16 33-26q17-10 30-14q14-4 22-5q4-17 10-31q7-13 15-13q6 0 14 11q22 32 60 52q37 20 84 32q46 12 101 18q54 4 111 4l6 0q6 0 10 4q5 4 8 10q3 6 5 14q1 8 1 16q0 16-6 29q-6 13-18 13l-6 0q-76 0-143-8q-67-8-125-28l0 15q0 21-4 37q-4 18-10 30q-6 12-14 19q-8 7-16 7q-8 0-22-8q-14-8-28-24q-14-16-25-41q-11-25-13-61zm908 90q0 2-3 13q-3 10-9 22q-5 11-11 22q-5 10-9 13q-2 0-4 0q-4 0-13-4q-8-4-17-9q-9-6-18-12q-8-7-14-11q-2-2-2-5q0-3 0-5q0-4 3-12q3-8 7-18q4-10 10-20q6-10 11-16q1-1 4-2q3 0 5 0q4 0 11 4q7 3 16 8q8 5 16 11q7 5 13 11q4 4 4 10zm-64-196q-19-6-38-14q-18-6-36-12q-17-6-34-9q-17-4-32-4q-12 0-20 1q-8 2-13 4q-5 2-11 4q-4 1-12 1q-7 0-10-3q-2-2-2-7q0-3 4-15q4-13 14-27q10-15 25-26q15-11 37-11q16 0 38 6q21 6 48 16q27 8 59 20q33 10 71 20q38 8 82 15q44 6 94 6q10 0 15 2q4 1 4 5q0 5-4 13q-5 8-11 21q-5 12-12 20q-6 8-12 8q-6 0-10 0q-4 0-7-1q-3 0-7 0q-2-1-6-1q-9 0-24 2q-14 0-33 2q-19 2-39 4q-22 3-42 6q-20 4-39 8q-19 4-33 10q-39 14-92 32q-52 18-111 34q-59 16-121 27q-61 11-118 11l-6 0q-14 0-20-12q-7-13-7-28q0-8 2-17q1-8 5-14q4-7 8-11q6-4 12-4l6 0q64 0 116-7q52-7 102-19q50-11 103-26q53-15 117-30zm414 86q0-34-4-77q-4-44-8-91q-4-46-10-92q-5-46-9-84q-5-38-7-66q-4-27-4-37q0-15 5-35q4-18 10-35q6-17 13-27q7-12 12-12q4 0 8 5q2 5 2 16q0 38 5 89q5 52 11 110q6 59 11 123q5 64 5 127q0 26-4 47q-2 21-7 36q-5 15-11 23q-6 9-10 9q-4 0-6-6q-2-7-2-23zm343 85q-13 14-23 27q-9 13-18 27q-9 14-19 30q-10 16-25 36q-18 25-36 47q-18 21-38 37q-20 16-40 25q-21 10-42 10q-17 0-28-8q-12-8-20-22q-7-14-10-31q-4-17-4-36q0-40 10-79q9-40 22-70q14-32 27-51q14-19 23-19q4 0 6 3q2 3 2 7q0 4-2 8q0 3-2 6q-2 4-9 19q-7 16-16 37q-9 21-15 44q-7 23-7 42q0 10 2 20q3 10 8 18q5 8 14 13q9 5 23 5q27 0 49-14q22-14 42-38q21-24 41-55q20-31 44-63q7-8 14-14q6-6 13-9q6-3 11-5q4-2 6-2q8 0 11 5q4 5 4 13q0 18-18 37zm369-75q0 14-4 26q-4 12-12 12l-7 0q-25 0-41-4q-16-4-28-10q-11-6-19-14q-9-6-18-13q-9-6-22-10q-12-4-31-4q-24 0-50 9q-28 8-53 22q-26 13-48 29q-23 17-36 31q-14 16-27 24q-14 8-23 8q-6 0-8-4q-3-2-3-7q0-5 3-11q2-7 5-14q4-6 7-11q3-5 5-7q24-30 52-59q28-28 58-50q30-22 62-35q32-14 65-14q17 0 32 5q15 4 29 13q11 8 20 16q8 8 18 16q10 6 24 11q14 5 34 5q8 0 12 12q4 13 4 28zm-174-254q4-10 8-20q4-10 9-19q5-8 9-13q5-6 10-6q4 0 15 6q11 5 21 12q10 7 18 14q8 7 8 10q0 3 0 6q-2 3-4 8q-2 7-6 17q-4 9-8 19q-4 10-9 16q-5 6-9 6q-5 0-16-5q-10-5-20-12q-10-7-18-12q-8-6-9-7q-3-4-3-8q-2 8-7 18q-4 10-9 19q-5 10-10 17q-5 6-8 6q-6 0-16-5q-10-5-20-12q-10-7-18-13q-8-6-9-7q-2-5-2-7q0-6 4-17q4-12 10-24q6-11 13-21q6-8 12-8q4 0 15 5q11 5 21 12q11 7 19 14q9 7 9 11zm138 254q0-15 3-28q3-12 9-12q12 0 24-1q12-1 22-4q10-3 18-9q8-5 12-14q1-3 1-12q0-20-3-53q-3-33-8-71q-4-40-10-81q-5-41-10-79q-1-7-2-16q-2-10-2-21q-2-11-2-23q-1-12-1-23q-4-4-7-13q-2-8-2-20q0-8 1-17q1-3 3-9q3-6 7-14q4-8 9-18q6-8 10-16q6-7 10-12q4-4 7-4q5 0 5 10q0 4-1 10q-1 6-1 10q0 11 5 18q4 6 9 11q4 5 9 8q4 3 4 7q0 2-2 10q-3 7-5 16q-4 9-7 18q-3 10-7 16q4 49 9 92q5 43 9 80q4 36 8 67q2 31 2 55q0 20-1 37q-1 18-4 33q-2 14-5 25q-2 11-4 16q-4 14-13 27q-9 12-20 22q-11 9-25 14q-14 6-28 6l-14 0q-6 0-10-12q-2-12-2-26zm266-10q0-34-4-77q-3-44-8-91q-4-46-9-92q-5-46-10-84q-4-38-7-66q-3-27-3-37q0-15 4-35q5-18 11-35q6-17 12-27q8-12 13-12q4 0 7 5q3 5 3 16q0 38 5 89q4 52 10 110q6 59 11 123q5 64 5 127q0 26-3 47q-3 21-8 36q-5 15-10 23q-6 9-11 9q-4 0-5-6q-2-7-3-23zm417-109q-9 11-16 22q-7 11-19 19q-12 8-31 12q-19 6-51 6q-14 0-28-4q-13-3-23-8q-10-6-16-14q-6-8-6-18q0-15 7-30q8-16 18-32q12-21 25-34q13-14 27-22q14-8 26-14q14-4 26-8q12-4 22-9q10-5 18-13q0-16 1-31q2-15 5-27q2-12 6-18q4-8 8-8q4 0 9 10q5 8 8 30q5 32 9 58q4 25 6 45q4 21 6 37q4 16 8 30q7 26 24 46q18 20 42 35q24 14 52 23q28 8 58 14q30 5 58 7q29 1 53 1l5 0q6 0 11 4q5 4 8 10q3 6 5 14q2 8 2 16q0 16-7 29q-6 13-19 13l-5 0q-35 0-71-2q-36-3-71-10q-35-8-66-21q-31-13-57-35q-25-20-42-51q-18-31-25-72zm-17-105q-12 14-30 24q-18 10-35 18q-17 6-30 12q-13 6-13 12q0 2 10 6q11 4 30 4q16 0 36-4q20-3 42-9q-3-16-5-34q-3-18-5-29zm-54-249q4-11 8-21q4-10 9-18q5-8 9-14q5-5 10-5q4 0 15 5q11 6 21 12q10 8 18 14q8 8 8 11q0 3 0 5q-2 4-4 8q-2 8-6 17q-4 10-8 19q-4 10-9 16q-5 7-9 7q-5 0-16-5q-10-6-20-12q-10-7-18-13q-8-5-9-7q-3-3-3-7q-2 7-7 17q-4 10-9 20q-5 10-10 16q-5 7-8 7q-6 0-16-5q-10-6-20-12q-10-7-18-13q-8-6-9-7q-2-5-2-8q0-5 4-17q4-11 10-23q6-12 13-21q6-9 12-9q4 0 15 5q11 5 21 13q11 6 19 14q9 7 9 11zm715 395q-5-16-13-34q-8-17-24-38q0 0 0-2q0-4 2-14q2-9 6-20q3-10 7-21q5-10 9-15q1-2 2-2q6 0 14 12q8 12 16 30q7 16 12 35q5 18 5 31q0 30-5 50q-4 22-8 29q-9 20-31 36q-23 16-52 28q-30 13-65 21q-34 8-68 14q-33 5-63 8q-31 2-51 2l-6 0q-14 0-20-12q-7-13-7-28q0-8 2-17q1-8 5-14q4-7 8-11q6-4 12-4l6 0q38 0 78-3q41-3 81-11q41-7 78-20q37-12 70-30zm-95-283q0 3-4 13q-4 10-9 22q-5 12-11 22q-6 10-10 12q0 1-2 1q-6 0-14-4q-8-3-17-9q-9-6-17-12q-9-6-15-12q-1-1-2-4q0-4 0-6q0-2 3-11q2-9 7-19q5-10 10-19q5-10 11-15q2-2 4-2q2-1 4-1q5 0 12 3q8 4 16 9q8 5 16 11q8 6 12 10q6 4 6 11zm270 351q-1-34-4-77q-4-44-8-91q-5-46-10-92q-6-46-10-84q-4-38-7-66q-3-27-3-37q0-15 4-35q4-18 10-35q6-17 14-27q6-12 12-12q4 0 7 5q3 5 3 16q0 38 5 89q5 52 11 110q6 59 10 123q5 64 5 127q0 26-3 47q-3 21-8 36q-4 15-10 23q-6 9-11 9q-3 0-5-6q-2-7-2-23zm344 124q-13 14-22 28q-10 12-18 26q-10 14-20 30q-10 16-24 36q-18 26-36 47q-19 21-38 37q-20 16-41 26q-21 9-42 9q-17 0-28-8q-11-8-19-21q-8-14-11-31q-3-17-3-37q0-40 9-79q9-39 23-70q13-31 27-50q13-19 23-19q4 0 5 3q2 3 2 7q0 4-1 7q-1 3-2 6q-2 4-10 20q-7 15-16 37q-8 20-15 44q-7 22-7 41q0 10 3 20q2 10 7 18q6 9 14 14q10 5 24 5q26 0 48-14q22-15 43-39q20-24 41-55q20-30 44-62q6-8 13-14q7-6 13-10q6-3 11-4q5-2 7-2q7 0 11 5q3 5 3 12q0 18-18 37zm-52-312q0 3-3 13q-3 11-9 22q-5 12-11 22q-5 11-9 13q-2 0-4 0q-4 0-13-3q-8-4-17-10q-9-5-18-12q-8-6-14-11q-2-2-2-5q0-3 0-5q0-3 3-12q3-8 7-18q4-10 10-20q6-10 11-15q1-1 4-2q3-1 5-1q4 0 11 4q7 4 16 8q8 6 16 11q7 6 13 11q4 4 4 10zm298 120q-24-2-47-8q-23-6-45-12q-22-6-43-11q-21-5-41-5q-12 0-20 2q-8 2-14 4q-6 3-12 5q-6 2-12 2q-6 0-9-3q-3-2-3-10q0 0 2-6q1-5 4-13q3-7 8-17q5-9 12-18q10-12 23-19q13-7 33-7q12 0 27 3q15 3 31 6q16 4 32 8q15 5 28 9q32 9 65 17q33 8 65 14q32 5 64 9q32 3 60 3q11 0 19-1q7 0 11 0q7 0 10 2q3 2 3 5q0 5-4 13q-3 8-9 21q-2 5-4 11q-3 6-6 11q-2 5-6 10q-2 4-6 5q-32 6-72 14q-40 8-83 18q-43 9-87 21q-44 12-84 28q-40 15-76 35q-34 20-60 46q-11 12-22 17q-11 5-18 5q-14 0-14-14q0-5 3-14q3-8 11-18q28-39 61-66q33-26 68-46q36-18 75-32q40-12 82-24zm30-262q0 3-4 13q-4 11-9 22q-5 12-11 22q-6 11-10 13q0 0-2 0q-6 0-14-3q-8-4-17-10q-9-5-17-12q-9-6-15-11q-1-2-2-5q0-3 0-5q0-3 3-12q2-8 7-18q5-10 10-20q5-10 11-15q2-1 4-2q2-1 4-1q5 0 12 4q8 4 16 8q8 6 16 11q8 6 12 11q6 4 6 10z\"/><path class=\"hk\" d=\"m1171 166q0 1-2 7q-2 7-5 13q-3 8-6 14q-4 6-6 6q-10 4-28 12q-16 6-37 15q-20 8-41 17q-22 9-40 17q-19 9-34 15q-14 7-21 10q-2 2-5 2q-3 0-3-5q0-4 1-10q2-5 4-11q3-6 6-10q4-6 7-8q8-6 23-13q14-7 33-16q19-9 40-17q21-9 40-17q19-8 35-15q17-6 28-10q3-2 6-2q5 0 5 6zm805-676q0 4 4 7q4 3 8 5q4 2 9 4q4 0 5 0q5 0 9-5q5-6 7-14q4-8 5-17q2-8 3-14q0-5 3-8q3-4 7-4q6 0 8 10q2 9 2 24q0 12-4 27q-4 15-11 29q-7 14-19 23q-10 9-24 9q-6 0-10-2q-4-2-7-4q-3-3-6-5q-3-2-5-2q-2 0-6 6q-4 5-12 13q-7 7-17 13q-9 5-23 5q-12 0-20-5q-7-5-12-14q-4-9-6-20q-2-11-2-23q0-6 2-14q2-10 5-18q3-8 8-14q5-6 10-6q7 0 7 9q0 3 0 7q-1 4-1 9q0 10 4 19q4 8 15 8q16 0 23-10q4-5 7-16q4-10 7-21q4-11 9-19q6-8 14-8q4 0 5 2q1 2 1 6q0 6-1 12q-1 6-1 16zm65-150q0 1-1 7q-2 5-4 12q-2 7-6 12q-2 6-6 7q-13 6-33 15q-20 9-41 19q-22 10-41 19q-19 9-31 15q-4 3-6 3q-4 0-4-5q0-2 1-7q1-5 3-11q2-5 5-10q3-5 7-8q12-8 31-18q19-10 40-20q21-10 41-19q20-9 34-15q1 0 3 0q2-1 3-1q5 0 5 5zm747-76q8 4 12 8q3 4 3 8q0 5-2 10q-2 6-5 11q-3 5-6 9q-4 3-6 3q-2 0-5-4q-3-3-11-8q-18 23-40 41q-22 18-42 30q-22 12-39 18q-17 6-25 6q-6 0-6-4q0-8 22-22q34-24 58-43q24-19 42-39q-5-3-13-7q-7-4-15-10q-8-7-13-15q-5-8-5-19q0-13 8-27q7-14 19-26q11-13 26-21q15-9 28-9q17 0 23 14q6 14 6 32q0 18-4 36q-4 18-10 28zm-28-11q4-4 6-13q3-8 3-18q0-14-5-23q-6-8-14-8q-4 0-10 3q-6 2-10 7q-6 5-9 9q-3 6-3 10q0 4 4 9q4 5 10 9q6 4 13 8q7 4 15 7zm1542 837q0 2-2 8q-2 6-5 14q-3 6-6 12q-3 6-7 8q-10 4-26 10q-18 8-38 16q-20 8-41 17q-21 9-40 17q-19 8-34 15q-15 7-21 11q-2 0-4 0q-4 0-4-4q0-4 2-10q1-6 4-11q2-5 5-11q3-4 7-7q8-5 23-13q15-8 33-16q19-8 40-17q20-9 40-17q19-8 36-14q16-7 26-11q4-1 7-1q5 0 5 4z\"/></svg>"};
+let ART = {}, ART_T = null;
+const vh = s => `<span class="vh">${esc(s)}</span>`;
+function A(key, text, always){ const s = (always || S.lang === 'ar') && (ART[key] || ART_INLINE[key]); return s ? s + vh(text) : null; }
+fetch('art.json').then(r => r.ok ? r.json() : {}).then(j => { ART = j; renderBooks(); }).catch(() => {});
+async function titleArt(src){ if (!ART_T) { try { ART_T = await (await fetch('art-titles.json')).json(); } catch(e) { ART_T = {}; } } return ART_T['rt:' + src]; }
+function dupTitle(m){ if (!DUPS){ DUPS={}; for (const k in BOOK_META){ const x=BOOK_META[k].title_ar; DUPS[x]=(DUPS[x]||0)+1; } } return DUPS[m.title_ar] > 1; }
+function trOf(src, ar){ const I = BOOK_INFO[src] || {}; return I.tr_en ? (ar ? 'بترجمة ' + I.tr_ar : 'tr. ' + I.tr_en) : ''; }
+function ctTitle(b){
+  const m = b.m, s = ART['ct:' + b.name];
+  if (s) return `<span class="ct drawn" lang="ar">${s}${vh(m.title_ar)}</span>`;
+  return `<span class="ct${m.title_ar.length > 16 ? ' long' : ''}" lang="ar">${esc(KASH(m.title_ar, m.title_ar.length > 16 ? 1 : m.title_ar.length > 11 ? 2 : 3))}</span>`;
+}
+function titleOf(src, ar){ const m = meta(src), x = ar ? m.title_ar : m.title_en; return dupTitle(m) && trOf(src, ar) ? x + (ar ? '، ' : ', ') + trOf(src, ar) : x; }
 const LANGNAME = { en:'English', fr:'Français', de:'Deutsch', it:'Italiano', es:'Español', la:'Latina' };
 
 async function api(path, params={}){
@@ -1092,6 +1296,10 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
   document.querySelectorAll('[data-tt]').forEach(el => { el.title = t(el.dataset.tt); el.setAttribute('aria-label', t(el.dataset.tt)); });
+  // display titles are stretched with kashida after the plain text is in place
+  $('mark').innerHTML = A('mark', t('site_name')) || esc(t('site_name'));
+  if (ar) { document.querySelector('.hero h1').innerHTML = A('site_name', t('site_name')) || esc(KASH(t('site_name'), 4));
+            document.querySelector('.hero .sub').innerHTML = A('site_subtitle', t('site_subtitle')) || esc(KASH(t('site_subtitle'), 3)); }
   renderBooks(); render();
 }
 
@@ -1100,7 +1308,7 @@ async function loadBooks(){
   try {
     const d = await api('/books');
     S.books = d.books.map(b => ({ name:b.source, n:b.n, dir:b.dir||'ar', lang:b.lang||'en', on:true, m:meta(b.source) }))
-      .sort((a,b) => a.m.death_ah - b.m.death_ah || a.m.title_en.localeCompare(b.m.title_en));
+      .sort((a,b) => a.m.death_ah - b.m.death_ah || a.m.title_ar.localeCompare(b.m.title_ar,'ar') || ((BOOK_INFO[a.name]||{}).year||'').localeCompare((BOOK_INFO[b.name]||{}).year||''));
     S.offline = false;
     $('stBooks').textContent = fmt(S.books.length);
     $('stPairs').textContent = fmt(S.books.reduce((a,b)=>a+b.n,0));
@@ -1108,7 +1316,7 @@ async function loadBooks(){
     // the shelves do not depend on the server: the books' data lives in the page itself
     S.offline = true;
     S.books = Object.keys(BOOK_META).map(k => ({ name:k, n:0, dir: BOOK_META[k].year_ce ? 'xx' : 'ar', lang: BOOK_META[k].lang || 'en', on:true, m:BOOK_META[k] }))
-      .sort((a,b) => a.m.death_ah - b.m.death_ah || (a.m.year_ce||0) - (b.m.year_ce||0));
+      .sort((a,b) => a.m.death_ah - b.m.death_ah || (a.m.year_ce||0) - (b.m.year_ce||0) || a.m.title_ar.localeCompare(b.m.title_ar,'ar') || ((BOOK_INFO[a.name]||{}).year||'').localeCompare((BOOK_INFO[b.name]||{}).year||''));
     $('stBooks').textContent = fmt(S.books.length);
   }
   renderBooks(); render();
@@ -1124,8 +1332,8 @@ function renderBooks(){
     return (dirs.length > 1 ? `<h2 class="dirh">${esc(t('x_dir_'+d))}</h2>` : '') +
       [...groups.keys()].sort((a,b)=>(a||99)-(b||99)).map(c => `<div class="century">${c === -1 ? '' : `<h3>${esc(c ? t('century')(c) : t('unknown'))}</h3>`}${
       groups.get(c).map(([b,i]) => `<div class="book" data-i="${i}">
-        <input type="checkbox" data-i="${i}" ${b.on?'checked':''} aria-label="${esc(ar?b.m.title_ar:b.m.title_en)}">
-        <button type="button" class="open" data-open="${i}">${esc(ar?b.m.title_ar:b.m.title_en)}</button>
+        <input type="checkbox" data-i="${i}" ${b.on?'checked':''} aria-label="${esc(titleOf(b.name, ar))}">
+        <button type="button" class="open" data-open="${i}">${esc(titleOf(b.name, ar))}</button>
         <span class="au">${esc(b.dir==='xx' ? [b.m.death_label_ar && (ar?b.m.death_label_ar:b.m.death_label_en), LANGNAME[b.lang]].filter(Boolean).join(' · ') : (ar?b.m.author_ar:b.m.author_en))}</span></div>`).join('')}</div>`).join('');
   }).join('');
   const on = S.books.filter(b=>b.on).length;
@@ -1159,25 +1367,63 @@ function renderLibrary(){
       if (!rows.has(k)) rows.set(k, []); rows.get(k).push([b,i]); });
     const keys = [...rows.keys()].sort((a,b)=>(a||99)-(b||99));
     let xi = 0;
-    return `<h2 class="lh">${esc(t('x_dir_'+d))}</h2>` + keys.map(k => {
+    return `<h2 class="lh">${A('x_dir_'+d, t('x_dir_'+d)) || esc(ar ? KASH(t('x_dir_'+d), 2) : t('x_dir_'+d))}</h2>` + keys.map(k => {
       const list = rows.get(k); if (k === -1) list.sort((a,b)=>(a[0].m.year_ce||0)-(b[0].m.year_ce||0));
-      return `<div class="row"><div class="books">${list.map(([b,i]) => {
+      return `<div class="row">${k===-1?'':`<h3 class="rl">${A('c:'+k, k ? t('century')(k) : t('unknown')) || esc(k ? t('century')(k) : t('unknown'))}</h3>`}<div class="books">${list.map(([b,i]) => {
         const m = b.m;
         const I = BOOK_INFO[b.name] || {}, back = d === 'xx'
           ? `<span class="bt" lang="${b.lang}">${esc(m.title_en)}</span><span class="ba">${esc(m.orig_author||'')}</span><span class="by">${esc(LANGNAME[b.lang]||'')}</span>`
           : `<span class="bt" lang="en">${esc(I.title_tr || m.title_en)}</span><span class="ba">${esc(I.tr_en ? 'tr. ' + I.tr_en : '')}</span><span class="by">${esc(I.year||'')}</span>`;
         const front = d === 'xx'
-          ? `<span class="ct" lang="ar">${esc(m.title_ar)}</span>${m.author_ar?`<span class="ca" lang="ar">${esc(m.author_ar)}</span>`:''}<span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span>`
-          : `<svg class="orn" aria-hidden="true"><use href="#star"/></svg><span class="ct" lang="ar">${esc(m.title_ar)}</span><span class="ca" lang="ar">${esc(m.author_ar)}</span><span class="cd">${esc(m.death_label_ar)}</span>`;
+          ? `<span class="cart">${ctTitle(b)}${dupTitle(m) && trOf(b.name,true) ? `<span class="ctr" lang="ar">${A('ctr:'+b.name, trOf(b.name,true), 1) || esc(trOf(b.name,true))}</span>` : ''}</span>${m.author_ar?`<span class="ta" lang="ar">${A('w:ترجمة','ترجمة',1) || 'ترجمة'}</span><span class="ca" lang="ar">${A('ca:'+b.name, m.author_ar, 1) || esc(m.author_ar)}</span>`:''}<span class="cd">${esc(ar?m.death_label_ar:m.death_label_en)}</span><span class="imp" lang="ar">${A('w:imp','الرصائف',1) || 'الرصائف'}</span>`
+          : `<span class="cart">${ctTitle(b)}${dupTitle(m) && trOf(b.name,true) ? `<span class="ctr" lang="ar">${A('ctr:'+b.name, trOf(b.name,true), 1) || esc(trOf(b.name,true))}</span>` : ''}</span><span class="ta" lang="ar">${A('w:تأليف','تأليف',1) || 'تأليف'}</span><span class="ca" lang="ar">${A('ca:'+b.name, m.author_ar, 1) || esc(m.author_ar)}</span><span class="cd">${esc(m.death_label_ar)}</span><span class="imp" lang="ar">${A('w:imp','الرصائف',1) || 'الرصائف'}</span>`;
         return `<div class="bk" data-i="${i}">
-          <button class="flip" data-about="${i}" aria-label="${esc((ar?m.title_ar:m.title_en)+' — '+t('x_about'))}">
+          <button class="flip" data-about="${i}" aria-label="${esc(titleOf(b.name, ar)+' — '+t('x_about'))}">
             <span class="card3d"><span class="face cover ${d==='xx'?'xx':''}" style="--c:${tone(b, d==='xx'?xi++:i)}">${front}</span>
             <span class="face back cover ${d==='xx'?'xx':''}" style="--c:${tone(b, d==='xx'?xi-1:i)}">${back}</span></span></button>
-          <div class="bacts"><button data-about="${i}">${esc(t('x_about'))}</button><button data-open="${i}">${esc(t('x_read'))}</button></div></div>`;
-      }).join('')}</div>${k===-1?'':`<span class="rl">${esc(k ? t('century')(k) : t('unknown'))}</span>`}</div>`;
+          <div class="bacts"><button data-about="${i}">${A('x_about', t('x_about')) || esc(t('x_about'))}</button><button data-open="${i}">${A('x_read', t('x_read')) || esc(t('x_read'))}</button></div></div>`;
+      }).join('')}</div></div>`;
     }).join('');
   }).join('');
 }
+
+/* ── الكشيدة: مدُّ الحروف في عناوين العرض على سنن الخط، لا يمسّ نصَّ التفتيش ──
+   rules: only inside a word, between a letter that joins forward and a letter that joins back;
+   never before alef after lam (لا), never next to another kashida, never in words under 3 letters;
+   one stretch per word, placed where calligraphers prefer it. */
+const KASH = (() => {
+  const NOFWD = new Set('اأإآٱدذرزوؤءةى'.split(''));            // letters that do not join the next letter
+  const LETTER = /[ء-غف-يٱ]/;
+  const MARK = /[ً-ٰٟ]/;
+  const ALEFS = new Set('اأإآٱ'.split(''));
+  const GOOD_AFTER = { 'س':5,'ش':5,'ص':5,'ض':5,'ط':4,'ظ':4,'ك':4,'ب':3,'ت':3,'ث':3,'ن':3,'ي':2,'ف':3,'ق':3,'ح':2,'ج':2,'خ':2,'ع':2,'غ':2,'م':1,'ه':1,'ل':1 };
+  function word(w, n) {
+    // letters with their trailing marks, so a kashida never splits a letter from its haraka
+    const units = []; for (const ch of w) { if (MARK.test(ch) && units.length) units[units.length-1] += ch; else units.push(ch); }
+    const base = units.map(u => u[0]);
+    const letters = base.filter(c => LETTER.test(c)).length;
+    if (letters < 3) return w;
+    const valid = [];
+    for (let i = 0; i < units.length - 1; i++) {
+      const a = base[i], b = base[i+1];
+      if (!LETTER.test(a) || !LETTER.test(b) || NOFWD.has(a)) continue;
+      if (a === 'ل' && ALEFS.has(b)) continue;                     // lam-alef ligature
+      if (a === 'ل' && i >= 1 && ALEFS.has(base[i-1]) && (i === 1 || /[وفبكل]/.test(base[i-2]))) continue;   // the article's lam
+      valid.push(i);
+    }
+    if (!valid.length) return w;
+    const last = valid[valid.length - 1];
+    let best = -1, score = -1;
+    for (const i of valid) {
+      // the last joining pair is the calligraphers' favourite place; good stretching letters come next
+      const s = (i === last ? 8 : 0) + (GOOD_AFTER[base[i]] || 1) * 2 + i * 0.1;
+      if (s > score) { score = s; best = i; }
+    }
+    if (best < 0) return w;
+    return units.slice(0, best + 1).join('') + 'ـ'.repeat(n) + units.slice(best + 1).join('');
+  }
+  return (text, n = 2) => String(text || '').split(/(\s+)/).map(p => /\s/.test(p) ? p : word(p, n)).join('');
+})();
 
 /* hover card */
 function showCard(i, anchor){
@@ -1246,7 +1492,7 @@ function renderFacets(){
   F.hidden = fs.length < 2 && !S.only && S.cent === null;
   F.innerHTML = `${cl.length>1||S.cent!==null ? `<div class="fr"><span class="fl">${esc(t('x_centuries'))}</span>${cl.map(([c,n]) => `<button class="chip" data-cent="${c}" aria-pressed="${S.cent===c}">${esc(c===-1 ? t('x_dir_xx') : c ? t('century')(c) : t('unknown'))} <b>${fmt(n)}</b></button>`).join('')}</div>` : ''}
     <div class="fr"><span class="fl">${esc(t('texts_heading'))}</span>${shown.map(f => { const m = byName.get(f.source).m;
-      return `<button class="chip" data-only="${esc(f.source)}" aria-pressed="${S.only===f.source}">${esc(ar?m.title_ar:m.title_en)} <b>${fmt(f.n)}</b></button>`; }).join('')}
+      return `<button class="chip" data-only="${esc(f.source)}" aria-pressed="${S.only===f.source}">${esc(titleOf(f.source, ar))} <b>${fmt(f.n)}</b></button>`; }).join('')}
       ${fs.length>10 ? `<button class="more" data-moref="1">${S.showAllF ? '−' : '+' + fmt(fs.length-10)}</button>` : ''}</div>`;
   F.setAttribute('aria-label', t('x_narrow'));
 }
@@ -1264,6 +1510,7 @@ function render(){
   const R = $('results'), st = S.state;
   if (st !== 'results') renderFacets();
   $('library').hidden = st !== 'idle';
+  document.body.classList.toggle('searched', st !== 'idle');
   document.querySelector('.status').hidden = st==='idle';
   $('pager').innerHTML = ''; $('count').textContent = '';
   $('stResults').textContent = st==='results' ? fmt(S.total) : '—';
@@ -1291,7 +1538,7 @@ function renderResults(){
       ${h.down.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(esc(c.ar),esc(c.en),'ctx',langOf(h.source))}</div>`).join('')}
       ${h.open ? `<button class="more-ctx" data-ctx="down" data-i="${i}">↓ ${esc(t('x_more_after'))}</button>` : ''}
       <footer>
-        <button class="src" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${esc(ar?m.title_ar:m.title_en)}</button>
+        <button class="src" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${esc(titleOf(h.source, ar))}</button>
         <span>${esc((ar?m.author_ar:m.author_en) || LANGNAME[langOf(h.source)] || '')}</span>
         <button class="num" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${h.seq}</button>
         <span class="arrows"><button data-cite="${i}" title="${esc(t('x_cite'))}" aria-label="${esc(t('x_cite'))}">❝</button><button class="ctxb" data-ctx="toggle" data-i="${i}" aria-expanded="${h.open?'true':'false'}">${esc(t('x_ctx'))}</button></span>
@@ -1343,7 +1590,8 @@ async function context(i, dir){
 function openAbout(i){
   const b = S.books[i]; if (!b) return; const m = b.m, I = BOOK_INFO[b.name] || {}, ar = S.lang==='ar', g = genre(b.name);
   const tr = b.dir==='xx' ? '' : (I.tr_en ? t('x_trby')(ar ? I.tr_ar : I.tr_en, I.year) : '');
-  $('aBody').innerHTML = `<h2 id="aTitle" lang="ar">${esc(m.title_ar)}</h2>
+  titleArt(b.name).then(s => { const h = $('aTitle'); if (s && h && h.dataset.src === b.name) h.innerHTML = s + vh(m.title_ar); });
+  $('aBody').innerHTML = `<h2 id="aTitle" lang="ar" data-src="${esc(b.name)}">${esc(KASH(m.title_ar, 3))}</h2>
     <div class="te" lang="${b.lang}">${esc(b.dir==='xx' ? [m.title_en, m.orig_author].filter(Boolean).join(' — ') : (I.title_tr || m.title_en))}</div>
     <dl>${b.dir==='xx'
       ? `<dt>${esc(t('author'))}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd><dt></dt><dd>${esc(ar?m.death_label_ar:m.death_label_en)}</dd>`
@@ -1364,16 +1612,19 @@ const R = { source:null, first:0, last:0, total:0, busy:false, at:0 };
 async function openReader(source, at=1, keepHits=false){
   const b = S.books.find(x=>x.name===source); const m = meta(source), ar = S.lang==='ar', g = genre(source);
   Object.assign(R, { source, first:at, last:at-1, total:b?b.n:0, at });
-  $('rTitle').textContent = ar ? m.title_ar : m.title_en;
-  $('rMeta').textContent = [ar?m.author_ar:m.author_en, ar?m.death_label_ar:m.death_label_en, b&&b.dir==='xx'&&LANGNAME[b.lang], g&&(ar?g.ar:g.en), R.total&&`${t('pairs')}: ${fmt(R.total)}`].filter(Boolean).join(' — ');
+  $('rTitle').textContent = ar ? KASH(m.title_ar, 3) : m.title_en;
+  if (ar) titleArt(source).then(s => { if (s && R.source === source) $('rTitle').innerHTML = s + vh(m.title_ar); });
+  $('rMeta').dataset.tr = dupTitle(m) ? trOf(source, ar) : '';
+  $('rMeta').textContent = [ar?m.author_ar:m.author_en, $('rMeta').dataset.tr, ar?m.death_label_ar:m.death_label_en, b&&b.dir==='xx'&&LANGNAME[b.lang], g&&(ar?g.ar:g.en), R.total&&`${t('pairs')}: ${fmt(R.total)}`].filter(Boolean).join(' — ');
   $('rJump').max = R.total || ''; $('rJump').value = '';
-  $('rBody').innerHTML = ''; $('reader').classList.add('open'); document.body.style.overflow='hidden';
+  $('rBody').innerHTML = ''; enterReading();
+  $('rScrub').max = R.total || 1; $('rScrub').value = at;
   if (!keepHits) { $('rHits').hidden = true; $('rq').value = ''; }
   hideCard(); syncURL();
   if (at > 1) await loadPrev(30);
   await loadNext(60);
   const here = $('rBody').querySelector('.here'); if (here) here.scrollIntoView({block:'center'});
-  if (!keepHits) $('rClose').focus();
+  if (!keepHits) $('rq').focus({preventScroll:true});
 }
 function readerRows(rows){
   return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(esc(r.ar),esc(r.en),'',langOf(R.source))}</article>`).join('');
@@ -1396,9 +1647,15 @@ async function loadPrev(n=40){
 }
 function progress(){
   const body = $('rBody'), seen = [...body.querySelectorAll('.pair')].find(p => p.offsetTop + p.offsetHeight > body.scrollTop);
-  if (seen && R.total) $('rProg').style.width = (100 * (+seen.dataset.seq) / R.total).toFixed(1) + '%';
+  if (!seen || !R.total) return;
+  const n = +seen.dataset.seq; R.view = n;
+  if (!R.scrubbing) $('rScrub').value = n;
+  $('rPos').textContent = t('x_pos')(fmt(n), fmt(R.total));
 }
-function closeReader(){ $('reader').classList.remove('open'); document.body.style.overflow=''; R.source=null; syncURL(); }
+/* the masthead stays; the book takes the page beneath it */
+function bandHeight(){ document.documentElement.style.setProperty('--bandH', document.querySelector('.band').offsetHeight + 'px'); }
+function enterReading(){ document.body.classList.add('reading'); $('reader').classList.add('open'); document.body.style.overflow='hidden'; bandHeight(); }
+function closeReader(){ $('reader').classList.remove('open'); document.body.classList.remove('reading'); document.body.style.overflow=''; R.source=null; syncURL(); }
 
 /* ── URL ── */
 function syncURL(){
@@ -1457,7 +1714,7 @@ document.querySelectorAll('.help [data-ex]').forEach(b => b.addEventListener('cl
 function citation(h){
   const m = meta(h.source), ar = S.lang==='ar', u = new URL(location.href.split('?')[0]);
   u.searchParams.set('book', h.source); u.searchParams.set('at', h.seq);
-  const ref = ar ? `${m.author_ar}، ${m.title_ar}، رصيفة ${h.seq}. الرصائف: خزانة التراجم. ${u}`
+  const ref = ar ? `${m.author_ar}، ${titleOf(h.source, true)}، رصيفة ${h.seq}. الرصائف: خزانة التراجم. ${u}`
                  : `${m.author_en}, ${m.title_en}, pair ${h.seq}. Raṣāʾif: A Corpus of Translations. ${u}`;
   return `${h.ar}\n${h.en}\n— ${ref}`;
 }
@@ -1486,7 +1743,10 @@ $('rForm').addEventListener('submit', async e => {
 });
 $('rHits').addEventListener('click', e => { const b = e.target.closest('[data-at]'); if (b) openReader(R.source, +b.dataset.at, true); });
 $('rClose').addEventListener('click', closeReader);
-$('reader').addEventListener('click', e => { if (e.target === $('reader')) closeReader(); });
+$('rScrub').addEventListener('input', e => { R.scrubbing = true; $('rPos').textContent = t('x_pos')(fmt(+e.target.value), fmt(R.total)); });
+$('rScrub').addEventListener('change', e => { R.scrubbing = false; openReader(R.source, +e.target.value, true); });
+$('mark').addEventListener('click', e => { if (R.source) { e.preventDefault(); closeReader(); } });
+addEventListener('resize', () => { if (R.source) bandHeight(); });
 $('rBody').addEventListener('scroll', () => { const b=$('rBody');
   if (b.scrollTop + b.clientHeight > b.scrollHeight - 600) loadNext(); if (b.scrollTop < 300) loadPrev(); progress(); }, {passive:true});
 $('rJump').addEventListener('keydown', e => { if (e.key!=='Enter') return; const n=Math.max(1, Math.min(R.total||1e9, +e.target.value||1)); openReader(R.source, n); });
