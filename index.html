@@ -1104,7 +1104,13 @@ async function loadBooks(){
     S.offline = false;
     $('stBooks').textContent = fmt(S.books.length);
     $('stPairs').textContent = fmt(S.books.reduce((a,b)=>a+b.n,0));
-  } catch(e) { S.offline = true; S.state = 'error'; }
+  } catch(e) {
+    // the shelves do not depend on the server: the books' data lives in the page itself
+    S.offline = true;
+    S.books = Object.keys(BOOK_META).map(k => ({ name:k, n:0, dir: BOOK_META[k].year_ce ? 'xx' : 'ar', lang: BOOK_META[k].lang || 'en', on:true, m:BOOK_META[k] }))
+      .sort((a,b) => a.m.death_ah - b.m.death_ah || (a.m.year_ce||0) - (b.m.year_ce||0));
+    $('stBooks').textContent = fmt(S.books.length);
+  }
   renderBooks(); render();
 }
 
@@ -1257,11 +1263,12 @@ const stones = (ar, en, cls='', l='en') => `<div class="stones ${cls}"><div clas
 function render(){
   const R = $('results'), st = S.state;
   if (st !== 'results') renderFacets();
-  $('library').hidden = !(st==='idle' && !S.offline);
+  $('library').hidden = st !== 'idle';
   document.querySelector('.status').hidden = st==='idle';
   $('pager').innerHTML = ''; $('count').textContent = '';
   $('stResults').textContent = st==='results' ? fmt(S.total) : '—';
-  if (st==='idle') R.innerHTML = S.offline===undefined ? `<div class="msg">${esc(t('loading'))}</div>` : '';
+  if (st==='idle') R.innerHTML = S.offline===undefined ? `<div class="msg">${esc(t('loading'))}</div>`
+      : S.offline ? `<div class="msg">${esc(t('x_error'))}<br><button class="btn" data-act="retry">${esc(t('x_retry'))}</button></div>` : '';
   else if (st==='loading') R.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
   else if (st==='nobooks') R.innerHTML = `<div class="msg">${esc(t('no_texts'))}</div>`;
   else if (st==='empty') R.innerHTML = `<div class="msg">${esc(t('no_results'))}<small>${esc(t('no_results_hint'))}</small></div>`;
@@ -1342,7 +1349,7 @@ function openAbout(i){
       ? `<dt>${esc(t('author'))}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd><dt></dt><dd>${esc(ar?m.death_label_ar:m.death_label_en)}</dd>`
       : `<dt>${esc(t('author'))}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd><dt>${esc(t('death'))}</dt><dd>${esc(ar?m.death_label_ar:m.death_label_en)||esc(t('unknown'))}</dd>
          ${tr?`<dt></dt><dd>${esc(tr)}</dd>`:''}${g?`<dt>${esc(t('genre'))}</dt><dd>${esc(ar?g.ar:g.en)}</dd>`:''}`}
-      <dt>${esc(t('pairs'))}</dt><dd>${fmt(b.n)}</dd></dl>
+      ${b.n ? `<dt>${esc(t('pairs'))}</dt><dd>${fmt(b.n)}</dd>` : ''}</dl>
     ${I.ar ? `<p>${esc(ar ? I.ar : I.en)}</p>` : ''}
     <button class="btn go" data-open="${i}">${esc(t('x_read'))}</button>`;
   $('about').classList.add('open'); $('aClose').focus();
