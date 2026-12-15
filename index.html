@@ -1,723 +1,1044 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Raṣāʾif — Arabic–English Parallel Corpus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرَّصائف — خزانةُ تراجمِ الإنجليز لكتب العرب</title>
+<meta name="claude:search" content="Search page of a corpus of translations between Arabic and European languages: choose the translation direction, expand a shelf of books grouped by Hijri century, see an info card on hover, read any book pair by pair, and search with Arabic and the other language side by side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&family=Scheherazade+New:wght@400;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-
-/* ══════════════════════════════════════
-   STICKY SEARCH BAR — always visible
-   ══════════════════════════════════════ */
-.searchbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: var(--paper-2);
-  border-bottom: 1px solid var(--rule-strong);
-  padding: 8px 14px;
+:root{
+  --lapis:#1E3A5F;--lapis-deep:#152A46;--gold:#B8862B;--gold-soft:#F1E3BF;
+  --stone:#F2F3F0;--slab:#fff;--ink:#1C2430;--ink-2:#4A5566;--ink-3:#7B8594;--line:#D9DDE2;
+  --ui:'IBM Plex Sans Arabic',system-ui,sans-serif;--ar:'Noto Naskh Arabic','Amiri',serif;
+  --en:'Spectral',Georgia,serif;--brand:'Aref Ruqaa',serif;
 }
-
-/* ══════════════════════════════════════
-   LAYOUT — sidebar + main
-   ══════════════════════════════════════ */
-.search-layout {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  min-height: calc(100vh - 130px);
-}
-/* Sidebar scrolls independently */
-.sidebar {
-  border-right: 1px solid var(--rule-strong);
-  background: var(--paper-2);
-  overflow-y: auto;
-  /* Key: fixed height so sidebar scrolls */
-  height: calc(100vh - 130px);
-  position: sticky;
-  top: 0;
-  padding: 10px 8px;
-}
-body.rtl .sidebar {
-  border-right: none;
-  border-left: 1px solid var(--rule-strong);
-}
-.main-area {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow-x: hidden;
-}
-
-/* ══════════════════════════════════════
-   MOBILE SIDEBAR OVERLAY
-   ══════════════════════════════════════ */
-.sb-overlay {
-  display: none;
-  position: fixed; inset: 0;
-  background: rgba(26,22,17,.5);
-  z-index: 50;
-}
-.sb-overlay.open { display: block; }
-.sb-toggle {
-  display: none;
-  align-items: center; gap: 5px;
-  font-family: var(--serif); font-size: 12px;
-  padding: 4px 10px;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper); color: var(--ink-mid);
-  cursor: pointer; border-radius: var(--r);
-  white-space: nowrap;
-}
-body.rtl .sb-toggle { font-family: var(--arabic); font-size: 13px; }
-
-/* ══════════════════════════════════════
-   SIDEBAR BOOK ITEMS
-   ══════════════════════════════════════ */
-.text-item-date {
-  font-size: 10px; color: var(--ink-faint);
-  font-style: italic; line-height: 1.3;
-}
-body.rtl .text-item-date {
-  font-family: var(--arabic); font-size: 11px; font-style: normal;
-}
-.text-item-title.ar { font-family: var(--arabic); font-size: 13px; direction: rtl; line-height: 1.4; }
-.text-item-author.ar { font-family: var(--arabic); font-size: 10px; }
-
-/* ══════════════════════════════════════
-   SEARCH ROW
-   ══════════════════════════════════════ */
-.search-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
-.filter-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-#q { flex: 1; min-width: 180px; }
-.morph-hint { display: none; } /* hidden always — too long */
-
-/* ══════════════════════════════════════
-   RESULT TABLE
-   ══════════════════════════════════════ */
-.src-title {
-  font-size: 11px; color: var(--ink-soft);
-  line-height: 1.3; white-space: normal;
-}
-.src-title.ar { font-family: var(--arabic); font-size: 12px; direction: rtl; text-align: right; }
-
-/* Cell text — always shows 30 words, expands on click */
-.cell-short { display: block; line-height: 1.75; word-break: break-word; }
-.cell-full  { display: none; line-height: 1.75; word-break: break-word; }
-.cell-expand-btn {
-  display: inline;
-  background: none; border: none; padding: 0;
-  cursor: pointer; font-size: 11px;
-  color: var(--gold); font-family: var(--arabic);
-}
-.cell-expand-btn.en { font-family: var(--serif); color: var(--ink-faint); font-size: 10px; }
-.cell-expand-btn:hover { text-decoration: underline; }
-
-/* RTL: swap column order */
-body.rtl .ptable { direction: rtl; }
-body.rtl .ptable th { text-align: right; }
-body.rtl .td-en { direction: ltr; text-align: left; }
-body.rtl .td-n { direction: ltr; }
-.td-rel { display: none; }
-
-/* Up/down arrows */
-.row-nav {
-  position: absolute; right: 2px; top: 50%;
-  transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 2px;
-  opacity: 0; transition: opacity .15s;
-  pointer-events: none; z-index: 2;
-}
-body.rtl .row-nav { right: auto; left: 2px; }
-.result-row { position: relative; }
-.result-row:hover .row-nav { opacity: 1; pointer-events: all; }
-.nav-arrow {
-  width: 20px; height: 20px;
-  border: 1px solid var(--rule-strong); border-radius: 3px;
-  background: var(--paper); color: var(--ink-faint);
-  cursor: pointer; font-size: 10px;
-  display: flex; align-items: center; justify-content: center;
-  transition: background .1s;
-}
-.nav-arrow:hover { background: var(--paper-3); color: var(--ink); }
-.sibling-row td {
-  background: var(--paper-2);
-  border-bottom: 1px dashed var(--rule);
-  font-size: 12px; padding: 5px 9px !important;
-}
-.sibling-row .td-ar { font-family: var(--arabic); font-size: 14px; }
-
-/* Pagination */
-.pagination { border-top: 1px solid var(--rule); padding: 10px 14px; background: var(--paper-2); }
-.pag-inner { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
-.pag-btn {
-  font-family: var(--serif); font-size: 12px; padding: 3px 8px;
-  border: 1px solid var(--rule-strong); background: var(--paper);
-  color: var(--ink-mid); cursor: pointer; border-radius: var(--r);
-  transition: background .1s; min-width: 28px; text-align: center;
-}
-body.rtl .pag-btn { font-family: var(--arabic); font-size: 13px; }
-.pag-btn:hover:not(:disabled):not(.active) { background: var(--paper-3); }
-.pag-btn.active { background: var(--ink); color: var(--paper); }
-.pag-btn:disabled { opacity: 0.35; cursor: default; }
-.pag-ellipsis { color: var(--ink-faint); font-size: 12px; padding: 0 2px; }
-.pag-info { font-size: 10px; color: var(--ink-faint); margin-left: 6px; font-family: var(--mono); }
-body.rtl .pag-info { margin-left: 0; margin-right: 6px; font-family: var(--arabic); font-size: 11px; }
-
-/* ══════════════════════════════════════
-   MOBILE — complete redesign
-   ══════════════════════════════════════ */
-@media (max-width: 720px) {
-  /* Show sidebar toggle */
-  .sb-toggle { display: flex; }
-
-  /* Sidebar: slide-in panel */
-  .search-layout { display: block; }
-  .sidebar {
-    position: fixed !important;
-    top: 0; bottom: 0; left: 0;
-    width: 80vw; max-width: 280px;
-    height: 100vh !important;
-    z-index: 60;
-    transform: translateX(-105%);
-    transition: transform .22s ease;
-    border-right: 2px solid var(--rule-strong) !important;
-    padding-top: 14px;
-  }
-  body.rtl .sidebar {
-    left: auto; right: 0;
-    transform: translateX(105%);
-    border-right: none !important;
-    border-left: 2px solid var(--rule-strong) !important;
-  }
-  .sidebar.open { transform: translateX(0) !important; }
-
-  /* Sticky search stays stuck */
-  .searchbar { position: sticky; top: 0; padding: 6px 10px; }
-
-  /* Search row wraps cleanly */
-  .search-row { gap: 4px; }
-  #q { font-size: 16px; min-width: 0; flex: 1 1 140px; }
-  .ctrl-sel { font-size: 12px; }
-  #view-btns { flex: 0 0 auto; }
-  .btn-group button { font-size: 10px; padding: 2px 5px; }
-  .filter-row { gap: 4px; }
-
-  /* Header compact */
-  .site-header { padding: 7px 10px 5px; }
-  .site-tagline { display: none; }
-  .site-nav { gap: 0; flex-wrap: nowrap; overflow-x: auto; }
-  .nav-link { font-size: 10px; padding: 2px 5px; white-space: nowrap; }
-  .nav-lang-btn { margin-left: 3px; font-size: 10px; padding: 2px 6px; }
-
-  /* Banner: compact */
-  .corpus-banner { padding: 5px 10px; }
-  .banner-num { font-size: 1.1rem; }
-  .banner-lbl { font-size: 9px; }
-  .banner-sep:nth-child(4),
-  .banner-sep:nth-child(6),
-  .banner-stat:nth-child(5),
-  .banner-stat:nth-child(7) { display: none; }
-
-  /* Stats bar wraps */
-  .stats-bar { font-size: 10px; padding: 3px 10px; white-space: normal; line-height: 1.5; }
-
-  /* Results: card layout — NO horizontal scroll */
-  #results { overflow-x: hidden; }
-  .ptable { width: 100%; }
-  .ptable thead { display: none; }
-  .ptable, .ptable tbody { display: block; }
-  .ptable tr.result-row {
-    display: block;
-    border-bottom: 2px solid var(--rule-strong);
-    padding: 8px 10px;
-    margin: 0;
-  }
-  .ptable td { display: block; padding: 3px 0 !important; border: none !important; }
-  .td-n {
-    font-size: 9px; color: var(--ink-faint);
-    font-family: var(--mono); padding-bottom: 2px !important;
-  }
-  .td-src { font-size: 11px; color: var(--gold); margin-bottom: 4px; }
-  .src-title { max-width: 100%; font-size: 11px; }
-  .td-en { font-size: 13px; line-height: 1.65; border-bottom: 1px solid var(--rule) !important; padding-bottom: 5px !important; }
-  .td-ar { font-size: 15px; line-height: 1.9; padding-top: 5px !important; }
-  .td-dot { display: none !important; }
-  .row-nav { display: none; }
-  .ptable tr.sibling-row { display: block; padding: 6px 10px; background: var(--paper-2); }
-  .ptable tr.sibling-row td { display: block; }
-}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:var(--ui);background:var(--stone);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="index.html">
-      <span class="site-name" id="hd-name">Raṣāʾif</span>
-      <span class="site-tagline" id="hd-tag">Arabic–English Parallel Corpus</span>
-    </a>
-    <nav class="site-nav">
-      <button class="sb-toggle" id="sb-toggle-btn" onclick="toggleSidebar()">
-        ☰ <span id="sb-toggle-lbl">Texts</span>
-      </button>
-      <a href="index.html"     class="nav-link active" id="nav-s">Search</a>
-      <a href="analysis.html"  class="nav-link"        id="nav-a">Analysis</a>
-      <a href="lataif.html"    class="nav-link"        id="nav-l">Lāṭāʾif</a>
-      <a href="about.html"     class="nav-link"        id="nav-b">About</a>
-      <a href="cite.html"      class="nav-link"        id="nav-c">Cite</a>
-      <a href="aranjiyya.html" class="nav-link"        id="nav-e">al-ʿAranijiyya</a>
-      <button class="nav-lang-btn" id="lang-btn" onclick="toggleLang()">العربية</button>
+<style>
+.band{background:var(--lapis);color:#fff;position:relative}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 24px)}
+.topbar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:20px;padding:14px 24px;flex-wrap:wrap}
+.nav{display:flex;gap:2px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{text-decoration:none;font-size:14px;padding:6px 10px;color:#D6DEEA;border-radius:2px}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current]{color:#fff;box-shadow:inset 0 -2px var(--gold)}
+.lang{border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:2px;font-size:13px;color:#fff}
+.hero{max-width:1180px;margin:auto;padding:22px 24px 30px}
+.hero h1{font-family:var(--brand);font-weight:400;font-size:clamp(46px,7vw,82px);line-height:1.05}
+body.en .hero h1{font-family:var(--en);font-style:italic;font-size:clamp(40px,6vw,66px)}
+.hero .sub{color:#C9D3E1;font-family:var(--ar);font-size:19px;margin-top:4px}
+body.en .hero .sub{font-family:var(--en);font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:18px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:22px;font-weight:500;line-height:1.2}
+.stats span{font-size:12px;color:#93A2B8}
+.searchform{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);max-width:880px;background:#fff;border-radius:3px;box-shadow:0 0 0 4px rgba(184,134,43,.35)}
+.searchform input{border:0;font-size:20px;padding:15px 18px;font-family:var(--ar);background:transparent;color:var(--ink)}
+body.en .searchform input{font-family:var(--en)}
+.searchform input:focus{outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px;align-items:center;font-size:13px;color:#C9D3E1}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:2px;overflow:hidden;flex-wrap:wrap}
+.seg button{padding:6px 12px;color:#D6DEEA;font-size:13px;min-height:34px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--lapis);font-weight:600}
+.opts select,.opts input[type=text]{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 10px;border-radius:2px;font:inherit;min-height:34px}
+.opts select option{color:var(--ink)}
+.opts input::placeholder{color:#93A2B8}
+.opts label.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.opts input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
+</style>
+<div class="band">
+  <div class="topbar">
+    <nav class="nav" aria-label="nav">
+      <a href="index.html" aria-current="page" data-t="nav_search"></a>
+      <a href="analysis.html" data-t="nav_analysis"></a>
+      <a href="lataif.html" data-t="nav_lataif"></a>
+      <a href="about.html" data-t="nav_about"></a>
+      <a href="cite.html" data-t="nav_cite"></a>
+      <a href="aranjiyya.html" data-t="nav_aranjiyya"></a>
     </nav>
+    <button class="lang" id="langBtn" data-t="toggle_lang"></button>
   </div>
-</header>
+  <section class="hero">
+    <h1 data-t="site_name"></h1>
+    <p class="sub" data-t="site_subtitle"></p>
+    <div class="stats">
+      <div><b id="stBooks">—</b><span data-t="texts_heading"></span></div>
+      <div><b id="stPairs">—</b><span data-t="stat_pairs"></span></div>
+      <div><b data-t="x_timespan_v"></b><span data-t="x_timespan"></span></div>
+      <div><b id="stResults">—</b><span data-t="x_results"></span></div>
+    </div>
+    <form class="searchform" id="form" role="search">
+      <input id="q" type="search" autocomplete="off" dir="auto" data-tp="search_placeholder">
+    </form>
+    <div class="opts">
+      <select id="langSel" aria-label="lang">
+        <option value="both" data-t="lang_both"></option>
+        <option value="ar" data-t="lang_ar"></option>
+        <option value="en" data-t="lang_en"></option>
+      </select>
+      <div class="seg" id="dirSeg" role="group">
+        <button type="button" data-v="ar" aria-pressed="true" data-t="x_dir_ar"></button>
+        <button type="button" data-v="xx" aria-pressed="true" data-t="x_dir_xx"></button>
+      </div>
+      <span><span data-t="match_label"></span>:</span>
+      <div class="seg" id="modeSeg" role="group">
+        <button type="button" data-v="all" aria-pressed="true" data-t="match_order"></button>
+        <button type="button" data-v="phrase" aria-pressed="false" data-t="match_phrase"></button>
+        <button type="button" data-v="any" aria-pressed="false" data-t="match_any"></button>
+      </div>
+      <label class="chk" id="morphLbl"><input type="checkbox" id="morph" checked> <span data-t="match_morph"></span></label>
+      <label><span data-t="exclude_label"></span>: <input type="text" id="excl" dir="auto" data-tp="excl_placeholder"></label>
+    </div>
+  </section>
+</div>
 
-<div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+<style>
+.shelf{max-width:1180px;margin:22px auto 0;padding:0 24px}
+.shelf-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.shelf-toggle{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;padding:4px 0}
+.shelf-toggle .chev{display:inline-block;transition:transform .2s;color:var(--gold)}
+.shelf-toggle[aria-expanded=true] .chev{transform:rotate(90deg)}
+body:not(.en) .shelf-toggle .chev{transform:scaleX(-1)}
+body:not(.en) .shelf-toggle[aria-expanded=true] .chev{transform:rotate(90deg)}
+.shelf-count{font-size:13px;color:var(--ink-3)}
+.shelf-tools{margin-inline-start:auto;display:flex;gap:6px}
+.shelf-tools button{font-size:13px;color:var(--lapis);padding:4px 10px;border:1px solid var(--line);border-radius:2px;background:#fff}
+.shelf-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.shelf-body.open{grid-template-rows:1fr}
+.shelf-inner{overflow:hidden}
+.centuries{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 26px;padding:14px 0 6px}
+.century{break-inside:avoid;margin-bottom:10px}
+.dirh{grid-column:1/-1;font-family:var(--ar);font-size:18px;font-weight:600;color:var(--lapis);margin-top:8px}
+body.en .dirh{font-family:var(--en)}
+.century h3{font-size:12.5px;font-weight:500;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:3px;margin-bottom:4px}
+.book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:start;padding:5px 6px;border-radius:2px;position:relative}
+.book:hover,.book:focus-within{background:#E6EAEF}
+.book input{margin-top:7px;accent-color:var(--lapis);width:15px;height:15px}
+.book .open{text-align:start;font-family:var(--ar);font-size:15.5px;line-height:1.45;color:var(--ink)}
+body.en .book .open{font-family:var(--en);font-size:14.5px}
+.book .open:hover{color:var(--lapis);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.book .au{grid-column:2;font-size:12px;color:var(--ink-3)}
+.card{position:fixed;z-index:60;width:300px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:3px;
+  box-shadow:0 10px 30px rgba(21,42,70,.18);padding:14px 16px;font-size:13px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.card.show{opacity:1;transform:none}
+.card .t{font-family:var(--ar);font-size:18px;line-height:1.5;font-weight:600}
+.card .te{font-family:var(--en);font-style:italic;color:var(--ink-2);direction:ltr;text-align:left;margin-bottom:8px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px}
+.card dt{color:var(--ink-3)}
+</style>
+<section class="shelf" aria-labelledby="shelfBtn">
+  <div class="shelf-head">
+    <button class="shelf-toggle" id="shelfBtn" aria-expanded="false" aria-controls="shelfBody"><span class="chev">▸</span><span data-t="texts_heading"></span></button>
+    <span class="shelf-count" id="shelfCount"></span>
+    <div class="shelf-tools">
+      <button type="button" id="allBtn" data-t="select_all"></button>
+      <button type="button" id="noneBtn" data-t="clear_all"></button>
+    </div>
+  </div>
+  <div class="shelf-body" id="shelfBody"><div class="shelf-inner"><div class="centuries" id="books"></div></div></div>
+</section>
+<div class="card" id="card" role="tooltip"></div>
 
-<div class="corpus-banner">
-  <div class="banner-inner">
-    <div class="banner-stat">
-      <span class="banner-num" id="bn-texts">25</span>
-      <span class="banner-lbl" id="bn-texts-l">Texts</span>
+<style>
+.wrap{max-width:1180px;margin:auto;padding:18px 24px 80px}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:38px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.status .count{font-size:13.5px;color:var(--ink-2)}
+.view{margin-inline-start:auto;display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#fff}
+.view button{padding:6px 12px;font-size:13px;color:var(--ink-2);min-height:34px}
+.view button[aria-pressed=true]{background:var(--lapis);color:#fff}
+.pair{background:var(--slab);border:1px solid var(--line);border-radius:3px;margin-bottom:14px;position:relative}
+.stones{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}
+.stone{padding:16px 20px}
+.stone.ar{font-family:var(--ar);font-size:19px;line-height:2;direction:rtl;text-align:right}
+.stone.en{font-family:var(--en);font-size:16.5px;line-height:1.75;direction:ltr;text-align:left;color:#2A3340}
+.seam{position:relative}
+.seam::before{content:"";position:absolute;inset:14px 50%;width:1px;background:var(--gold);transform:translateX(-.5px)}
+.seam::after{content:"";position:absolute;top:24px;left:50%;width:7px;height:7px;background:var(--gold);transform:translate(-50%,0) rotate(45deg)}
+mark{background:linear-gradient(transparent 58%,var(--gold-soft) 58%);color:inherit;font-weight:600}
+.ctx{color:var(--ink-3)} .ctx .stone{padding-block:10px;font-size:.92em}
+.pair .ctx{border-bottom:1px dashed var(--line)} .pair .stones:not(.ctx)+.ctx{border-top:1px dashed var(--line);border-bottom:0}
+.pair footer{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 12px;font-size:12.5px;color:var(--ink-3);background:#FAFBFA}
+.pair footer .src{color:var(--lapis);font-weight:500;text-align:start}
+.pair footer .src:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.pair footer .num{font-family:var(--ui);color:var(--ink-3);border:1px solid var(--line);border-radius:2px;padding:0 7px;background:#fff}
+.pair footer .num:hover{border-color:var(--gold);color:var(--ink)}
+.pair footer .arrows{margin-inline-start:auto;display:flex;gap:4px}
+.pair footer .arrows button{width:30px;height:28px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink-2)}
+.pair footer .arrows button:hover{border-color:var(--lapis);color:var(--lapis)}
+.kwic{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px;table-layout:fixed}
+.kwic td{padding:7px 10px;border-bottom:1px solid #EDEFF2;white-space:nowrap;overflow:hidden}
+.kwic td.kw{text-align:center;font-weight:600;color:var(--lapis);width:14%;background:#FBF6EA;text-overflow:ellipsis}
+.kwic tr.ar td{font-family:var(--ar);direction:rtl}
+.kwic tr.ar td.pre{text-align:left} .kwic tr.ar td.post{text-align:right}
+.kwic tr.en td{font-family:var(--en);direction:ltr}
+.kwic tr.en td.pre{text-align:right} .kwic tr.en td.post{text-align:left}
+.kwic td.src{width:18%;font-family:var(--ui)!important;font-size:12px;color:var(--ink-3);direction:inherit}
+.msg{padding:40px 6px;color:var(--ink-2);font-family:var(--ar);font-size:18px}
+body.en .msg{font-family:var(--en)}
+.msg small{display:block;font-size:14px;color:var(--ink-3);margin-top:6px}
+.msg .btn{margin-top:12px;font-family:var(--ui)}
+.btn{background:var(--lapis);color:#fff;padding:7px 16px;border-radius:2px;font-size:14px}
+.skeleton{height:120px;border-radius:3px;margin-bottom:14px;background:linear-gradient(90deg,#E7EAEE 0,#F1F3F5 40%,#E7EAEE 80%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.pager{display:flex;gap:4px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.pager button{min-width:36px;min-height:34px;padding:4px 9px;border:1px solid var(--line);background:#fff;border-radius:2px;font-size:13px}
+.pager button[aria-current]{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.pager button:disabled{opacity:.4;cursor:default}
+@media (max-width:760px){
+  .stones{grid-template-columns:minmax(0,1fr)} .seam{height:14px}
+  .seam::before{inset:50% 20px auto;height:1px;width:auto;transform:none}
+  .seam::after{top:50%;transform:translate(-50%,-50%) rotate(45deg)}
+  .searchform input{font-size:17px} .stats{gap:6px 22px} .stats b{font-size:18px}
+  .kwic td.src{display:none}
+}
+</style>
+<main class="wrap" aria-live="polite">
+  <div class="status"><span class="count" id="count"></span>
+    <div class="view" id="viewSeg" role="group">
+      <button type="button" data-v="pairs" aria-pressed="true" data-t="output_parallel"></button>
+      <button type="button" data-v="kwic" aria-pressed="false" data-t="output_kwic"></button>
     </div>
-    <div class="banner-sep"></div>
-    <div class="banner-stat">
-      <span class="banner-num" id="bn-pairs">85,987</span>
-      <span class="banner-lbl" id="bn-pairs-l">Sentence Pairs</span>
-    </div>
-    <div class="banner-sep"></div>
-    <div class="banner-stat">
-      <span class="banner-num" id="bn-timespan">2nd–8th c. AH</span>
-      <span class="banner-lbl" id="bn-timespan-l">Timespan</span>
-    </div>
-    <div class="banner-sep"></div>
-    <div class="banner-stat">
-      <span class="banner-num" id="bn-results">—</span>
-      <span class="banner-lbl" id="bn-results-l">Results</span>
-    </div>
+  </div>
+  <div id="results"></div>
+  <nav class="pager" id="pager"></nav>
+</main>
+
+<style>
+.reader{position:fixed;inset:0;z-index:50;display:none;background:rgba(21,42,70,.55)}
+.reader.open{display:block}
+.sheet{position:absolute;inset:3vh 3vw;background:var(--stone);border-radius:4px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sheet header{background:var(--lapis);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+.sheet header .t{font-family:var(--ar);font-size:22px;font-weight:600;line-height:1.4}
+body.en .sheet header .t{font-family:var(--en)}
+.sheet header .m{font-size:13px;color:#C9D3E1}
+.sheet header .tools{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.sheet header input{width:110px;padding:6px 10px;border-radius:2px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:14px}
+.sheet header input::placeholder{color:#93A2B8}
+.sheet header .x{font-size:26px;line-height:1;width:40px;height:40px;border-radius:2px}
+.sheet header .x:hover{background:rgba(255,255,255,.1)}
+.prog{height:3px;background:rgba(255,255,255,.12)} .prog i{display:block;height:100%;background:var(--gold);width:0}
+.rbody{overflow:auto;padding:18px 22px 40px;flex:1}
+.rbody .pair{margin-bottom:10px}
+.rbody .pair .n{position:absolute;top:-1px;inset-inline-start:-1px;font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(--line);padding:0 6px;border-radius:0 0 3px 0}
+.rbody .pair.here{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.rbody .more{display:block;margin:10px auto;color:var(--ink-3);font-size:20px}
+@media (max-width:760px){.sheet{inset:0;border-radius:0}.sheet header .t{font-size:18px}}
+</style>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="sheet">
+    <header>
+      <div><div class="t" id="rTitle"></div><div class="m" id="rMeta"></div></div>
+      <div class="tools">
+        <input id="rJump" type="number" min="1" inputmode="numeric" placeholder="#" aria-label="#">
+        <button class="x" id="rClose" aria-label="×">×</button>
+      </div>
+    </header>
+    <div class="prog"><i id="rProg"></i></div>
+    <div class="rbody" id="rBody"></div>
   </div>
 </div>
 
-<div class="search-layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="sb-heading">
-      <span id="sb-lbl">Texts</span>
-      <div class="sb-btns">
-        <button class="btn-ghost" id="btn-all"  onclick="selectAll(true)">Select all</button>
-        <button class="btn-ghost" id="btn-none" onclick="selectAll(false)">Clear all</button>
-      </div>
-    </div>
-    <div id="book-list">
-      <div style="font-size:12px;color:var(--ink-faint);padding:8px">
-        <span class="spinner"></span><span id="load-msg"> Loading…</span>
-      </div>
-    </div>
-  </aside>
-
-  <div class="main-area">
-    <!-- STICKY SEARCH BAR -->
-    <div class="searchbar">
-      <div class="search-row">
-        <input type="text" id="q" autocomplete="off" oninput="doSearch()"
-               placeholder="Search in English or Arabic…">
-        <select class="ctrl-sel" id="lang-sel" onchange="doSearch()">
-          <option value="both" id="opt-both">Both languages</option>
-          <option value="en"   id="opt-en">English only</option>
-          <option value="ar"   id="opt-ar">Arabic only</option>
-        </select>
-        <div class="btn-group" id="view-btns">
-          <button class="active" onclick="setView('parallel')" id="btn-par">Parallel table</button>
-          <button onclick="setView('conc')"                    id="btn-kwic">Concordance</button>
-        </div>
-      </div>
-      <div class="filter-row">
-        <span class="filter-label" id="lbl-match">Match:</span>
-        <div class="btn-group" id="mode-btns">
-          <button class="active" onclick="setMode('any')"   id="btn-any">Any order</button>
-          <button onclick="setMode('exact')"                id="btn-exact">Exact phrase</button>
-          <button onclick="setMode('or')"                   id="btn-or">Any word</button>
-        </div>
-        <label class="morph-label">
-          <input type="checkbox" id="morpho" onchange="doSearch()" checked>
-          <span id="lbl-morph">Morphology</span>
-        </label>
-        <span class="filter-label" id="lbl-excl">Exclude:</span>
-        <input type="text" id="excl" oninput="doSearch()" placeholder="word or phrase…" style="width:110px">
-      </div>
-    </div>
-
-    <div class="stats-bar" id="stats-bar">Δ</div>
-    <div id="results">
-      <div class="msg"><span class="spinner"></span><span id="init-msg"> Loading…</span></div>
-    </div>
-    <div class="pagination" id="pagination"></div>
-  </div>
-</div>
-
-<script src="js/i18n.js"></script>
-<script src="js/engine.js"></script>
 <script>
-let view = 'parallel', mode = 'any', currentPage = 1;
+{
+/* ── API ── */
+const API = 'https://rasaif-search.ahmed-hs-alghamdi.workers.dev';
 
-/* ── Mobile sidebar ── */
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sb-overlay').classList.toggle('open');
+const UI = {
+  en: {
+    site_name:        'Raṣāʾif',
+    site_subtitle:    'Arabic–English Parallel Corpus of Classical Texts',
+    nav_search:       'Search',
+    nav_analysis:     'Analysis',
+    nav_about:        'About',
+    nav_cite:         'Cite',
+    nav_lataif:       'Lāṭāʾif al-Raṣāʾif',
+    nav_aranjiyya:    'al-ʿAranijiyya',
+    toggle_lang:      'العربية',
+
+    texts_heading:    'Texts',
+    select_all:       'Select all',
+    clear_all:        'Clear all',
+
+    search_placeholder: 'Search in English or Arabic…',
+    lang_both:        'Both languages',
+    lang_ar:          'Arabic only',
+    lang_en:          'English only',
+    output_parallel:  'Parallel table',
+    output_kwic:      'Concordance',
+    match_label:      'Match',
+    match_order:      'Any order',
+    match_phrase:     'Exact phrase',
+    match_any:        'Any word',
+    match_morph:      'Morphology',
+    morph_hint:       'كاتب/كتبت/مكتوب = كتب · ran/shown = run/show',
+    exclude_label:    'Exclude',
+    excl_placeholder: 'word or phrase…',
+
+    ready_msg:        'Ready.',
+    loading:          'Loading…',
+    search_prompt:    'Type a word or phrase to search the corpus.',
+    no_results:       'No results found.',
+    no_results_hint:  'Try "Any order" or enable Morphology.',
+    no_texts:         'No texts selected.',
+    ranked:           'ranked by relevance',
+    col_source:       'Source',
+    col_en:           'English',
+    col_ar:           'Arabic',
+    align_tip:        'Parallel pair',
+    stat_pairs:       'Sentence Pairs',
+  },
+
+  ar: {
+    site_name:        'الرَّصائف',
+    site_subtitle:    'خزانةُ تراجمِ الإنجليز لكتب العرب',
+    nav_search:       'التفتيش',
+    nav_analysis:     'الإحصاء',
+    nav_about:        'خبرُ الرصائف',
+    nav_cite:         'الاستشهادُ والعزو',
+    nav_lataif:       'لطائف الرصائف',
+    nav_aranjiyya:    'العَرَنجِيَّة',
+    toggle_lang:      'English',
+
+    texts_heading:    'الكُتُب',
+    select_all:       'انتقاءُ الجميع',
+    clear_all:        'ردُّ الاختيار',
+
+    search_placeholder: 'فتِّش في العربية أو الإنجليزية…',
+    lang_both:        'اللغتان',
+    lang_ar:          'العربيّة',
+    lang_en:          'الإنجليزيّة',
+    output_parallel:  'الرصائف',
+    output_kwic:      'اللفظُ في سياقه',
+    match_label:      'المطابقة',
+    match_order:      'الألفاظُ بأيّ ترتيب',
+    match_phrase:     'العبارةُ بحروفها',
+    match_any:        'أيُّ لفظٍ',
+    match_morph:      'التفتيشُ بالاشتقاق',
+    morph_hint:       'كاتبٌ وكتبتُ ومكتوبٌ كلُّها من كتب · ran وshown أصلُهما run وshow',
+    exclude_label:    'استثنِ',
+    excl_placeholder: 'لفظٌ تريد إقصاءه…',
+
+    ready_msg:        'الخزانةُ حاضرة، فسَل تُجَب.',
+    loading:          'ريثما تُجلى…',
+    search_prompt:    'ضَع في المربَّع ما تبتغي من لفظٍ أو عبارة.',
+    no_results:       'لم يُسعفنا البحثُ بطائل.',
+    no_results_hint:  'جرِّب «الألفاظُ بأيّ ترتيب» أو التفتيشَ بالاشتقاق.',
+    no_texts:         'لم يُنتقَ كتابٌ بعد.',
+    ranked:           'مرتَّبةٌ على قدر الأَولى بالتقديم',
+    col_source:       'الأصل',
+    col_en:           'الإنجليزيّة',
+    col_ar:           'العربيّة',
+    align_tip:        'زوجٌ متقابل',
+    stat_pairs:       'أزواجُ الجمل',
+  }
+};
+
+/* ══ عبارات لم ترد في ألفاظ الموقع — تحتاج إقرارك أو تبديلها ══ */
+const UI_NEW = {
+  en: { x_error: 'The corpus could not be reached.', x_retry: 'Try again',
+        site_subtitle: 'A Corpus of Translations',
+        x_dir_ar: 'English translations of Arabic books', x_dir_xx: 'Arabic translations from European languages' },
+  ar: { x_error: 'تعذَّر الوصولُ إلى الخزانة.',        x_retry: 'أعِد الطلب',
+        site_subtitle: 'خزانةُ التراجم',                       /* بأمر صاحب الخزانة */
+        x_dir_ar: 'تراجمُ الإنجليز لكتب العرب', x_dir_xx: 'تراجمُ العرب للغات الفرنج' }   /* بلفظ صاحب الخزانة */
+};
+/* ألفاظ مأخوذة من index.html وanalysis.html في الموقع */
+const UI_SITE = {
+  en: { x_timespan: 'Timespan', x_timespan_v: '2nd–8th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
+        genre: 'Genre', pairs: 'Pairs', unknown: 'Unknown', of: 'of', pairs_w: 'pairs', active: n => `${n} text(s) active`,
+        century: c => `${c}${['th','st','nd','rd'][(c%10>3||[11,12,13].includes(c%100))?0:c%10]} century AH` },
+  ar: { x_timespan: 'مَدى الزمان', x_timespan_v: 'ق 2–8 هـ', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
+        genre: 'الباب', pairs: 'أزواجُ الجمل', unknown: 'مجهول', of: 'من', pairs_w: 'رَصيفة', active: n => `${n} ${n===1?'كتابٌ':'كتب'}`,
+        century: c => `القرنُ ${['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'][c]||c} الهجري` }
+};
+
+const BOOK_META = {
+
+  'Al-Asnam - Ibn al-Kalbi': {
+    title_en: 'The Book of Idols',
+    title_ar: 'كتاب الأصنام',
+    author_en: 'Ibn al-Kalbī',
+    author_ar: 'ابن الكلبي',
+    death_ah: 204,
+    death_label_en: 'd. 204 AH / 819 CE',
+    death_label_ar: 'ت. 204 هـ'
+  },
+
+  'Al-Amwal - Ibn Sallam': {
+    title_en: 'The Book of Revenue',
+    title_ar: 'كتاب الأموال',
+    author_en: 'Abū ʿUbayd al-Qāsim ibn Sallām',
+    author_ar: 'أبو عبيد القاسم بن سلام',
+    death_ah: 224,
+    death_label_en: 'd. 224 AH / 838 CE',
+    death_label_ar: 'ت. 224 هـ'
+  },
+
+  'Risala - Al-Shafii': {
+    title_en: 'The Epistle on Legal Theory',
+    title_ar: 'الرسالة',
+    author_en: 'Al-Shāfiʿī',
+    author_ar: 'الإمام الشافعي',
+    death_ah: 204,
+    death_label_en: 'd. 204 AH / 820 CE',
+    death_label_ar: 'ت. 204 هـ'
+  },
+
+  'Al-Bukhala - Al-Jahiz': {
+    title_en: 'The Book of Misers',
+    title_ar: 'البخلاء',
+    author_en: 'Al-Jāḥiẓ',
+    author_ar: 'الجاحظ',
+    death_ah: 255,
+    death_label_en: 'd. 255 AH / 869 CE',
+    death_label_ar: 'ت. 255 هـ'
+  },
+
+  'The Excellence of the Arabs - Ibn Qutaybah': {
+    title_en: 'The Excellence of the Arabs',
+    title_ar: 'فضل العرب',
+    author_en: 'Ibn Qutayba',
+    author_ar: 'ابن قتيبة',
+    death_ah: 276,
+    death_label_en: 'd. 276 AH / 889 CE',
+    death_label_ar: 'ت. 276 هـ'
+  },
+
+  'Al-Futuwwa - Al-Sulami': {
+    title_en: 'Book of Sufi Chivalry',
+    title_ar: 'كتاب الفتوة',
+    author_en: 'Al-Sulamī',
+    author_ar: 'أبو عبد الرحمن السُّلَمي',
+    death_ah: 412,
+    death_label_en: 'd. 412 AH / 1021 CE',
+    death_label_ar: 'ت. 412 هـ'
+  },
+
+  'Adab al-Ghuraba - Al-Isfahani': {
+    title_en: 'The Book of Strangers',
+    title_ar: 'كتاب أدب الغرباء',
+    author_en: 'Al-Iṣfahānī',
+    author_ar: 'أبو الفرج الأصفهاني',
+    death_ah: 356,
+    death_label_en: 'd. 356 AH / 967 CE',
+    death_label_ar: 'ت. 356 هـ'
+  },
+
+  'Akhbar Abi Tammam - Al-Suli': {
+    title_en: 'The Life and Times of Abū Tammām',
+    title_ar: 'أخبار أبي تمام',
+    author_en: 'Al-Ṣūlī',
+    author_ar: 'أبو بكر الصولي',
+    death_ah: 335,
+    death_label_en: 'd. 335 AH / 946 CE',
+    death_label_ar: 'ت. 335 هـ'
+  },
+
+  'Tasrif - Al-Zahrawi': {
+    title_en: 'Albucasis on Surgery and Instruments',
+    title_ar: 'التصريف لمن عجز عن التأليف',
+    author_en: 'Al-Zahrāwī',
+    author_ar: 'الزهراوي',
+    death_ah: 404,
+    death_label_en: 'd. 404 AH / 1013 CE',
+    death_label_ar: 'ت. 404 هـ'
+  },
+
+  'Nahj al-Balagha - ash-Sharif ar-Radi': {
+    title_en: 'Peak of Eloquence',
+    title_ar: 'نهج البلاغة',
+    author_en: 'Compiled by al-Sharīf al-Raḍī',
+    author_ar: 'جمعه الشريف الرضي',
+    death_ah: 406,
+    death_label_en: 'd. 406 AH / 1016 CE',
+    death_label_ar: 'ت. 406 هـ'
+  },
+
+  'Canon - Ibn Sina': {
+    title_en: 'The Canon of Medicine',
+    title_ar: 'القانون في الطب',
+    author_en: 'Ibn Sīnā',
+    author_ar: 'ابن سينا',
+    death_ah: 428,
+    death_label_en: 'd. 428 AH / 1037 CE',
+    death_label_ar: 'ت. 428 هـ'
+  },
+
+  'Optics - Ibn al-Haytham': {
+    title_en: 'The Optics of Ibn al-Haytham',
+    title_ar: 'كتاب المناظر',
+    author_en: 'Ibn al-Haytham',
+    author_ar: 'ابن الهيثم',
+    death_ah: 430,
+    death_label_en: 'd. 430 AH / 1040 CE',
+    death_label_ar: 'ت. 430 هـ'
+  },
+
+  'Al-Akhlaq wa al-Siyar - Ibn Hazm': {
+    title_en: 'Morals and Behaviour',
+    title_ar: 'الأخلاق والسير',
+    author_en: 'Ibn Ḥazm',
+    author_ar: 'ابن حزم',
+    death_ah: 456,
+    death_label_en: 'd. 456 AH / 1064 CE',
+    death_label_ar: 'ت. 456 هـ'
+  },
+
+  'Tawq al-Hamama - Ibn Hazm': {
+    title_en: 'The Ring of the Dove',
+    title_ar: 'طوق الحمامة',
+    author_en: 'Ibn Ḥazm',
+    author_ar: 'ابن حزم',
+    death_ah: 456,
+    death_label_en: 'd. 456 AH / 1064 CE',
+    death_label_ar: 'ت. 456 هـ'
+  },
+
+  'Al-Farq bayn al-Firaq - Al-Baghdadi': {
+    title_en: 'Moslem Schisms and Sects',
+    title_ar: 'الفرق بين الفرق',
+    author_en: 'Al-Baghdādī',
+    author_ar: 'عبد القاهر البغدادي',
+    death_ah: 429,
+    death_label_en: 'd. 429 AH / 1037 CE',
+    death_label_ar: 'ت. 429 هـ'
+  },
+
+  'Al-Itibar - Ibn Munqidh': {
+    title_en: 'The Book of Contemplation',
+    title_ar: 'كتاب الاعتبار',
+    author_en: 'Usāma ibn Munqidh',
+    author_ar: 'أسامة بن منقذ',
+    death_ah: 584,
+    death_label_en: 'd. 584 AH / 1188 CE',
+    death_label_ar: 'ت. 584 هـ'
+  },
+
+  'Hayy ibn Yaqzan - Ibn Tufayl': {
+    title_en: 'Ḥayy ibn Yaqẓān: A Philosophical Tale',
+    title_ar: 'حي بن يقظان',
+    author_en: 'Ibn Ṭufayl',
+    author_ar: 'ابن طفيل',
+    death_ah: 581,
+    death_label_en: 'd. 581 AH / 1185 CE',
+    death_label_ar: 'ت. 581 هـ'
+  },
+
+  'Al-Nawadir al-Sultaniyya - Ibn Shaddad': {
+    title_en: 'The Rare and Excellent History of Saladin',
+    title_ar: 'النوادر السلطانية',
+    author_en: 'Bahāʾ al-Dīn Ibn Shaddād',
+    author_ar: 'بهاء الدين ابن شداد',
+    death_ah: 632,
+    death_label_en: 'd. 632 AH / 1234 CE',
+    death_label_ar: 'ت. 632 هـ'
+  },
+
+  'Tafrij al-Kurub - Ibn Abi al-Rabi': {
+    title_en: 'A Muslim Manual of War',
+    title_ar: 'تفريج الكروب في تدبير الحروب',
+    author_en: 'Ibn Abī al-Rabīʿ',
+    author_ar: 'ابن أبي الربيع',
+    death_ah: 688,
+    death_label_en: 'd. 688 AH / 1289 CE',
+    death_label_ar: 'ت. 688 هـ'
+  },
+
+  'Wafayat al-Ayan - Ibn Khallikan': {
+    title_en: "Ibn Khallikan's Biographical Dictionary",
+    title_ar: 'وفيات الأعيان',
+    author_en: 'Ibn Khallikān',
+    author_ar: 'ابن خلِّكان',
+    death_ah: 681,
+    death_label_en: 'd. 681 AH / 1282 CE',
+    death_label_ar: 'ت. 681 هـ'
+  },
+
+  'Nishwar al-Muhadara - al-Tanukhi': {
+    title_en: 'Table-Talk of a Mesopotamian Judge',
+    title_ar: 'نشوار المحاضرة',
+    author_en: 'Al-Tanūkhī',
+    author_ar: 'التنوخي',
+    death_ah: 384,
+    death_label_en: 'd. 384 AH / 994 CE',
+    death_label_ar: 'ت. 384 هـ'
+  },
+
+  'Al-Iqd al-Farid - Ibn Abd Rabbih': {
+    title_en: 'The Unique Necklace',
+    title_ar: 'العقد الفريد',
+    author_en: 'Ibn ʿAbd Rabbih',
+    author_ar: 'ابن عبد ربه',
+    death_ah: 328,
+    death_label_en: 'd. 328 AH / 940 CE',
+    death_label_ar: 'ت. 328 هـ'
+  },
+
+  'Rihla - Ibn Battuta': {
+    title_en: 'The Travels of Ibn Battuta',
+    title_ar: 'رحلة ابن بطوطة',
+    author_en: 'Ibn Baṭṭūṭa',
+    author_ar: 'ابن بطوطة',
+    death_ah: 779,
+    death_label_en: 'd. 779 AH / 1377 CE',
+    death_label_ar: 'ت. 779 هـ'
+  },
+
+  'Muqaddima - Ibn Khaldun': {
+    title_en: 'The Muqaddimah: An Introduction to History',
+    title_ar: 'المقدمة',
+    author_en: 'Ibn Khaldūn',
+    author_ar: 'ابن خلدون',
+    death_ah: 808,
+    death_label_en: 'd. 808 AH / 1406 CE',
+    death_label_ar: 'ت. 808 هـ'
+  },
+
+  'Futuh ash-Sham - Pseudo-Waqidi': {
+    title_en: 'The Conquests of Syria',
+    title_ar: 'فتوح الشام',
+    author_en: 'Pseudo-Wāqidī',
+    author_ar: 'المؤلف مجهول',
+    death_ah: 9999,
+    death_label_en: 'Date unknown (post 8th c. AH)',
+    death_label_ar: 'تاريخه مجهول (بعد القرن الثامن)'
+  },
+
+  
+
+  'Tarikh al-Tabari - Al-Tabari': {
+    title_en: 'The History of al-Ṭabarī',
+    title_ar: 'تاريخ الطبري',
+    author_en: 'Al-Ṭabarī',
+    author_ar: 'الطبري',
+    death_ah: 310,
+    death_label_en: 'd. 310 AH / 923 CE',
+    death_label_ar: 'ت. 310 هـ'
+  },
+
+  "al-Dhari'a ila Makarim al-Shari'a - al-Raghib al-Isfahani": {
+    title_en: 'The Means to Noble Qualities of the Law',
+    title_ar: 'الذريعة إلى مكارم الشريعة',
+    author_en: 'Al-Rāghib al-Iṣfahānī',
+    author_ar: 'أبو القاسم الحسين بن محمد الراغب الأصفهاني',
+    death_ah: 502,
+    death_label_en: 'd. 502 AH / 1108 CE',
+    death_label_ar: 'ت. 502 هـ'
+  },
+
+  'Kitab al-Qiyan - Al-Jahiz': {
+    title_en: 'The Epistle on Singing-Girls',
+    title_ar: 'كتاب القيان',
+    author_en: 'Al-Jāḥiẓ',
+    author_ar: 'الجاحظ',
+    death_ah: 255,
+    death_label_en: 'd. 255 AH / 869 CE',
+    death_label_ar: 'ت. 255 هـ'
+  },
+
+  "Rasa'il al-Jahiz - Al-Jahiz": {
+    title_en: 'Selections from the Epistles of al-Jāḥiẓ',
+    title_ar: 'منتخبات من مجموع رسائل الجاحظ',
+    author_en: 'Al-Jāḥiẓ',
+    author_ar: 'الجاحظ',
+    death_ah: 255,
+    death_label_en: 'd. 255 AH / 869 CE',
+    death_label_ar: 'ت. 255 هـ'
+  }
+
+};
+const GENRES = {
+"Risala - Al-Shafii": {
+"en": "Legal theory",
+"ar": "أصول الفقه"
+},
+"Al-Asnam - Ibn al-Kalbi": {
+"en": "History",
+"ar": "تاريخ"
+},
+"Al-Amwal - Ibn Sallam": {
+"en": "Finance & law",
+"ar": "الفقه المالي"
+},
+"Al-Bukhala - Al-Jahiz": {
+"en": "Adab",
+"ar": "أدب"
+},
+"The Excellence of the Arabs - Ibn Qutaybah": {
+"en": "Philology",
+"ar": "فقه اللغة"
+},
+"Al-Iqd al-Farid - Ibn Abd Rabbih": {
+"en": "Adab anthology",
+"ar": "أدب وموسوعة"
+},
+"Akhbar Abi Tammam - Al-Suli": {
+"en": "Biography",
+"ar": "تراجم"
+},
+"Adab al-Ghuraba - Al-Isfahani": {
+"en": "Adab",
+"ar": "أدب"
+},
+"Nishwar al-Muhadara - al-Tanukhi": {
+"en": "Anecdotes",
+"ar": "أخبار وطرائف"
+},
+"Tasrif - Al-Zahrawi": {
+"en": "Medicine",
+"ar": "طب"
+},
+"Nahj al-Balagha - ash-Sharif ar-Radi": {
+"en": "Rhetoric",
+"ar": "بلاغة"
+},
+"Canon - Ibn Sina": {
+"en": "Medicine",
+"ar": "طب"
+},
+"Al-Farq bayn al-Firaq - Al-Baghdadi": {
+"en": "Theology",
+"ar": "علم الكلام"
+},
+"Optics - Ibn al-Haytham": {
+"en": "Science",
+"ar": "علوم"
+},
+"Al-Akhlaq wa al-Siyar - Ibn Hazm": {
+"en": "Ethics",
+"ar": "أخلاق"
+},
+"Tawq al-Hamama - Ibn Hazm": {
+"en": "Belles-lettres",
+"ar": "أدب"
+},
+"Hayy ibn Yaqzan - Ibn Tufayl": {
+"en": "Philosophical tale",
+"ar": "فلسفة"
+},
+"Al-Itibar - Ibn Munqidh": {
+"en": "Memoir",
+"ar": "مذكرات"
+},
+"Al-Nawadir al-Sultaniyya - Ibn Shaddad": {
+"en": "Biography",
+"ar": "تراجم"
+},
+"Wafayat al-Ayan - Ibn Khallikan": {
+"en": "Biography",
+"ar": "تراجم"
+},
+"Tafrij al-Kurub - Ibn Abi al-Rabi": {
+"en": "Military science",
+"ar": "فن الحرب"
+},
+"Al-Futuwwa - Al-Sulami": {
+"en": "Sufism",
+"ar": "تصوف"
+},
+"Rihla - Ibn Battuta": {
+"en": "Travel",
+"ar": "رحلة"
+},
+"Muqaddima - Ibn Khaldun": {
+"en": "Philosophy of history",
+"ar": "فلسفة التاريخ"
+},
+"Futuh ash-Sham - Pseudo-Waqidi": {
+"en": "History",
+"ar": "تاريخ"
 }
-function closeSidebar() {
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sb-overlay').classList.remove('open');
+};
+
+
+const S = { lang: (()=>{try{return localStorage.getItem('rasaif_lang')||'ar'}catch(e){return 'ar'}})(),
+  mode:'all', dirs:new Set(['ar','xx']), view:'pairs', page:1, books:[], hits:[], total:0, state:'idle' };
+const $ = id => document.getElementById(id);
+const t = k => (UI_NEW[S.lang][k] ?? UI_SITE[S.lang][k] ?? UI[S.lang][k] ?? UI.en[k] ?? k);
+const fmt = n => Number(n).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const cache = new Map();
+
+function meta(name){
+  if (BOOK_META[name]) return BOOK_META[name];
+  const l=(name||'').toLowerCase();
+  for (const k in BOOK_META) if (k.toLowerCase()===l) return BOOK_META[k];
+  return {title_en:name,title_ar:name,author_en:'',author_ar:'',death_ah:9999,death_label_en:'',death_label_ar:''};
+}
+const genre = name => GENRES[name] || null;
+
+async function api(path, params={}){
+  const u = new URL(API + path);
+  for (const [k,v] of Object.entries(params)) if (v!=='' && v!=null) u.searchParams.set(k,v);
+  const key = u.toString();
+  if (cache.has(key)) return cache.get(key);
+  const r = await fetch(key);
+  const d = await r.json().catch(()=>({error:'server'}));
+  if (!r.ok || d.error) throw new Error(d.error || ('HTTP '+r.status));
+  if (cache.size > 300) cache.clear();
+  cache.set(key, d); return d;
 }
 
-/* ── Language ── */
-function toggleLang() { setLang(LANG==='en'?'ar':'en'); applyI18n(); }
-
-function applyI18n() {
-  const ar = LANG==='ar';
-  document.getElementById('hd-name').textContent       = t('site_name');
-  document.getElementById('hd-tag').textContent        = t('site_subtitle');
-  document.getElementById('nav-s').textContent         = t('nav_search');
-  document.getElementById('nav-a').textContent         = t('nav_analysis');
-  document.getElementById('nav-l').textContent         = t('nav_lataif');
-  document.getElementById('nav-b').textContent         = t('nav_about');
-  document.getElementById('nav-c').textContent         = t('nav_cite');
-  document.getElementById('nav-e').textContent         = t('nav_aranjiyya');
-  document.getElementById('lang-btn').textContent      = t('toggle_lang');
-  document.getElementById('sb-lbl').textContent        = t('texts_heading');
-  document.getElementById('sb-toggle-lbl').textContent = t('texts_heading');
-  document.getElementById('btn-all').textContent       = t('select_all');
-  document.getElementById('btn-none').textContent      = t('clear_all');
-  document.getElementById('opt-both').textContent      = t('lang_both');
-  document.getElementById('opt-en').textContent        = t('lang_en');
-  document.getElementById('opt-ar').textContent        = t('lang_ar');
-  document.getElementById('btn-par').textContent       = t('output_parallel');
-  document.getElementById('btn-kwic').textContent      = t('output_kwic');
-  document.getElementById('lbl-match').textContent     = t('match_label')+':';
-  document.getElementById('btn-any').textContent       = t('match_order');
-  document.getElementById('btn-exact').textContent     = t('match_phrase');
-  document.getElementById('btn-or').textContent        = t('match_any');
-  document.getElementById('lbl-morph').textContent     = t('match_morph');
-  document.getElementById('lbl-excl').textContent      = t('exclude_label')+':';
-  document.getElementById('q').placeholder             = t('search_placeholder');
-  document.getElementById('excl').placeholder          = t('excl_placeholder');
-  document.getElementById('bn-texts-l').textContent    = t('texts_heading');
-  document.getElementById('bn-pairs-l').textContent    = t('stat_pairs');
-  document.getElementById('bn-timespan-l').textContent = ar ? 'مَدى الزمان' : 'Timespan';
-  document.getElementById('bn-results-l').textContent  = ar ? 'الحاصل' : 'Results';
-  document.getElementById('bn-timespan').textContent   = ar ? 'ق 2–8 هـ' : '2nd–8th c. AH';
-  document.getElementById('load-msg').textContent      = ' '+t('loading');
-  document.getElementById('init-msg').textContent      = ' '+t('loading');
-  renderSidebar();
+/* ── language ── */
+function applyLang(){
+  const ar = S.lang === 'ar';
+  document.documentElement.lang = S.lang; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.body.classList.toggle('en', !ar);
+  document.title = `${t('site_name')} — ${t('site_subtitle')}`;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+  renderBooks(); render();
 }
 
-/* ── Init ── */
-async function init() {
-  setLang(LANG); applyI18n();
+/* ── books ── */
+async function loadBooks(){
   try {
-    await RasaifEngine.loadBooks(msg => {
-      document.getElementById('load-msg').textContent = ' '+msg;
-    });
-    renderSidebar();
-    document.getElementById('stats-bar').textContent = t('ready_msg');
-    document.getElementById('results').innerHTML = `<div class="msg">${t('search_prompt')}</div>`;
-  } catch(e) {
-    document.getElementById('book-list').innerHTML =
-      `<div style="font-size:12px;color:var(--ink-faint);padding:6px">${e.message}</div>`;
-    document.getElementById('results').innerHTML = `<div class="msg">${e.message}</div>`;
-  }
+    const d = await api('/books');
+    S.books = d.books.map(b => ({ name:b.source, n:b.n, dir:b.dir||'ar', lang:b.lang||'en', on:true, m:meta(b.source) }))
+      .sort((a,b) => a.m.death_ah - b.m.death_ah || a.m.title_en.localeCompare(b.m.title_en));
+    S.offline = false;
+    $('stBooks').textContent = fmt(S.books.length);
+    $('stPairs').textContent = fmt(S.books.reduce((a,b)=>a+b.n,0));
+  } catch(e) { S.offline = true; S.state = 'error'; }
+  renderBooks(); render();
 }
 
-/* ── Sidebar ── */
-function renderSidebar() {
-  const books = RasaifEngine.books();
-  if (!books.length) return;
-  const ar = LANG==='ar';
-  document.getElementById('book-list').innerHTML = books.map((b,i) => {
-    const m = b.meta || RasaifEngine.getMeta(b.name);
-    const title  = (ar ? m.title_ar  : m.title_en)  || b.name;
-    const author = (ar ? m.author_ar : m.author_en) || '';
-    const date   = (ar ? m.death_label_ar : m.death_label_en) || '';
-    return `<label class="text-item">
-      <input type="checkbox" ${b.checked?'checked':''} onchange="toggle(${i},this.checked)">
-      <div class="text-item-text">
-        <div class="text-item-title ${ar?'ar':''}">${RasaifEngine.esc(title)}</div>
-        <div class="text-item-author ${ar?'ar':''}">${RasaifEngine.esc(author)}</div>
-        <div class="text-item-date">${RasaifEngine.esc(date)}</div>
-      </div>
-    </label>`;
+function renderBooks(){
+  const ar = S.lang === 'ar';
+  const dirs = ['ar','xx'].filter(d => S.books.some(b => b.dir === d));
+  $('books').innerHTML = dirs.map(d => {
+    const groups = new Map();
+    S.books.forEach((b,i) => { if (b.dir !== d) return; const c = b.m.death_ah >= 9000 ? 0 : Math.ceil(b.m.death_ah/100); if(!groups.has(c)) groups.set(c,[]); groups.get(c).push([b,i]); });
+    return (dirs.length > 1 ? `<h2 class="dirh">${esc(t('x_dir_'+d))}</h2>` : '') +
+      [...groups.keys()].sort((a,b)=>(a||99)-(b||99)).map(c => `<div class="century"><h3>${esc(c ? t('century')(c) : t('unknown'))}</h3>${
+      groups.get(c).map(([b,i]) => `<div class="book" data-i="${i}">
+        <input type="checkbox" data-i="${i}" ${b.on?'checked':''} aria-label="${esc(ar?b.m.title_ar:b.m.title_en)}">
+        <button type="button" class="open" data-open="${i}">${esc(ar?b.m.title_ar:b.m.title_en)}</button>
+        <span class="au">${esc(ar?b.m.author_ar:b.m.author_en)}</span></div>`).join('')}</div>`).join('');
   }).join('');
+  const on = S.books.filter(b=>b.on).length;
+  $('shelfCount').textContent = S.books.length ? `${fmt(on)} ${t('of')} ${fmt(S.books.length)}` : '';
+  // the direction choice only shows once books of both directions exist
+  $('dirSeg').hidden = dirs.length < 2;
+}
+/* hover card */
+function showCard(i, anchor){
+  const b = S.books[i]; if(!b) return; const ar = S.lang === 'ar', g = genre(b.name), m = b.m;
+  const c = $('card');
+  c.innerHTML = `<div class="t" lang="ar">${esc(m.title_ar)}</div><div class="te" lang="en">${esc(m.title_en)}</div><dl>
+    <dt>${t('author')}</dt><dd>${esc(ar?m.author_ar:m.author_en)}</dd>
+    <dt>${t('death')}</dt><dd>${esc(m.death_ah<9000 ? (ar?m.death_label_ar:m.death_label_en) : (ar?m.death_label_ar:m.death_label_en)||t('unknown'))}</dd>
+    ${g?`<dt>${t('genre')}</dt><dd>${esc(ar?g.ar:g.en)}</dd>`:''}
+    <dt>${t('pairs')}</dt><dd>${fmt(b.n)}</dd></dl>`;
+  const r = anchor.getBoundingClientRect(), w = 300, vw = innerWidth, vh = innerHeight;
+  let x = ar ? r.left - w - 12 : r.right + 12;
+  if (x < 8 || x + w > vw - 8) x = Math.min(Math.max(8, r.left), vw - w - 8);
+  c.style.left = x + 'px';
+  c.classList.add('show');
+  const h = c.offsetHeight; let y = r.top; if (x >= r.left && x < r.right) y = r.bottom + 6;
+  c.style.top = Math.max(8, Math.min(y, vh - h - 8)) + 'px';
+}
+const hideCard = () => $('card').classList.remove('show');
+
+/* ── search ── */
+let timer = null;
+function schedule(){ clearTimeout(timer); timer = setTimeout(()=>search(1), 420); }
+async function search(page=1){
+  S.page = page; syncURL();
+  const q = $('q').value.trim();
+  if (S.offline) { await loadBooks(); if (S.offline) return; }
+  if (!q) { S.state='idle'; return render(); }
+  const on = S.books.filter(b=>b.on);
+  if (!on.length) { S.state='nobooks'; return render(); }
+  S.state='loading'; render();
+  try {
+    const d = await api('/search', { q, lang:$('langSel').value, mode:S.mode, morph:$('morph').checked?'1':'',
+      x:$('excl').value.trim(), page:String(page), dir: S.dirs.size===1 ? [...S.dirs][0] : '', books: on.length < S.books.length ? on.map(b=>b.name).join('|') : '' });
+    if (q !== $('q').value.trim()) return;      // a newer query is on its way
+    S.hits = d.hits.map(h => ({...h, up:[], down:[]})); S.total = d.found; S.q = q;
+    S.state = S.total ? 'results' : 'empty';
+  } catch(e) { S.state = 'error'; }
+  render();
+  if (page > 1) $('results').scrollIntoView({block:'start'});
 }
 
-function toggle(i,v) { RasaifEngine.books()[i].checked=v; doSearch(); }
-function selectAll(v) { RasaifEngine.books().forEach(b=>b.checked=v); renderSidebar(); doSearch(); }
-function setView(v) {
-  view=v;
-  document.querySelectorAll('#view-btns button').forEach((b,i)=>
-    b.classList.toggle('active',(i===0&&v==='parallel')||(i===1&&v==='conc')));
-  doSearch();
+/* marked tokens → HTML (text is always escaped) */
+function marked(text, idx){
+  const set = new Set(idx||[]);
+  let k = -1;
+  return String(text||'').split(/(\s+)/).map(p => { if (!p.trim()) return p; k++; return set.has(k) ? `<mark>${esc(p)}</mark>` : esc(p); }).join('');
 }
-function setMode(m) {
-  mode=m;
-  document.querySelectorAll('#mode-btns button').forEach((b,i)=>
-    b.classList.toggle('active',['any','exact','or'][i]===m));
-  doSearch();
+const stones = (ar, en, cls='') => `<div class="stones ${cls}"><div class="stone ar" lang="ar">${ar}</div><div class="seam" aria-hidden="true"></div><div class="stone en" lang="en">${en}</div></div>`;
+
+function render(){
+  const R = $('results'), st = S.state;
+  $('pager').innerHTML = ''; $('count').textContent = '';
+  $('stResults').textContent = st==='results' ? fmt(S.total) : '—';
+  if (st==='idle') R.innerHTML = `<div class="msg">${esc(S.offline===undefined ? t('loading') : t('search_prompt'))}</div>`;
+  else if (st==='loading') R.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  else if (st==='nobooks') R.innerHTML = `<div class="msg">${esc(t('no_texts'))}</div>`;
+  else if (st==='empty') R.innerHTML = `<div class="msg">${esc(t('no_results'))}<small>${esc(t('no_results_hint'))}</small></div>`;
+  else if (st==='error') R.innerHTML = `<div class="msg">${esc(t('x_error'))}<br><button class="btn" data-act="retry">${esc(t('x_retry'))}</button></div>`;
+  else renderResults();
 }
-
-/* ── Search ── */
-let searchTimer=null;
-function doSearch() { currentPage=1; clearTimeout(searchTimer); searchTimer=setTimeout(()=>_search(1),180); }
-function goToPage(p) { clearTimeout(searchTimer); _search(p); }
-
-async function _search(page) {
-  const q         = (document.getElementById('q').value||'').trim();
-  const excl      = document.getElementById('excl').value||'';
-  const lang      = document.getElementById('lang-sel').value;
-  const useMorpho = document.getElementById('morpho').checked;
-  const books     = RasaifEngine.books();
-  if (!books.length) return;
-  if (!books.some(b=>b.checked)) {
-    document.getElementById('stats-bar').textContent = t('no_texts');
-    document.getElementById('results').innerHTML = `<div class="msg">${t('no_texts')}</div>`;
-    document.getElementById('pagination').innerHTML='';
-    document.getElementById('bn-results').textContent='—';
-    return;
-  }
-  if (!q) {
-    document.getElementById('stats-bar').textContent = t('ready_msg');
-    document.getElementById('results').innerHTML = `<div class="msg">${t('search_prompt')}</div>`;
-    document.getElementById('pagination').innerHTML='';
-    document.getElementById('bn-results').textContent='—';
-    return;
-  }
-  currentPage=page||1;
-  document.getElementById('results').innerHTML =
-    `<div class="msg"><span class="spinner"></span> ${t('loading')}</div>`;
-  document.getElementById('pagination').innerHTML='';
-
-  const {hits,total,totalPages,error} =
-    await RasaifEngine.search({query:q,lang,mode,useMorpho,exclude:excl,page:currentPage});
-
-  if (error) {
-    document.getElementById('results').innerHTML=`<div class="msg">${error}</div>`;
-    return;
-  }
-
-  const ar     = LANG==='ar';
-  const active = books.filter(b=>b.checked).length;
-  const from   = (currentPage-1)*50+1;
-  const to     = Math.min(currentPage*50,total);
-
-  document.getElementById('bn-results').textContent = total.toLocaleString();
-  let sb = total>0
-    ? `${from}–${to} ${ar?'من':'of'} ${total.toLocaleString()} ${ar?'رَصيفة':'pairs'}`
-    : `${ar?'لا شيء':'0 results'}`;
-  sb += `  ·  «${q}»`;
-  if (total>0) sb += `  ·  ${t('ranked')}`;
-  sb += `  ·  ${active} ${ar?(active===1?'كتابٌ':'كتب'):'text(s) active'}`;
-  document.getElementById('stats-bar').textContent=sb;
-
-  if (!hits.length) {
-    document.getElementById('results').innerHTML =
-      `<div class="msg">${t('no_results')}<br><small>${t('no_results_hint')}</small></div>`;
-    return;
-  }
-
-  const el=document.getElementById('results');
-  if (view==='parallel') el.innerHTML=renderParallel(hits,lang,q);
-  else { const lines=RasaifEngine.makeConcordance(hits,q,lang); el.innerHTML=renderKWIC(lines); }
-  renderPagination(total,totalPages,currentPage);
-  if (window.innerWidth<=720) closeSidebar();
+function renderResults(){
+  const ar = S.lang==='ar', from=(S.page-1)*50+1, to=Math.min(S.page*50,S.total);
+  const active = S.books.filter(b=>b.on && S.dirs.has(b.dir)).length;
+  $('count').textContent = `${fmt(from)}–${fmt(to)} ${t('of')} ${fmt(S.total)} ${t('pairs_w')}  ·  «${S.q}»  ·  ${t('ranked')}  ·  ${t('active')(active)}`;
+  if (S.view==='kwic') { $('results').innerHTML = kwic(); return pager(); }
+  $('results').innerHTML = S.hits.map((h,i) => {
+    const m = meta(h.source);
+    return `<article class="pair">
+      ${h.up.map(c=>stones(esc(c.ar),esc(c.en),'ctx')).join('')}
+      ${stones(marked(h.ar,h.markAr), marked(h.en,h.markEn))}
+      ${h.down.map(c=>stones(esc(c.ar),esc(c.en),'ctx')).join('')}
+      <footer>
+        <button class="src" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${esc(ar?m.title_ar:m.title_en)}</button>
+        <span>${esc(ar?m.author_ar:m.author_en)}</span>
+        <button class="num" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${h.seq}</button>
+        <span class="arrows"><button data-ctx="up" data-i="${i}" aria-label="↑">↑</button><button data-ctx="down" data-i="${i}" aria-label="↓">↓</button></span>
+      </footer></article>`;
+  }).join('');
+  pager();
+}
+function kwic(){
+  const rows=[], lang=$('langSel').value, ar=S.lang==='ar';
+  S.hits.forEach(h => [['ar',h.ar,h.markAr],['en',h.en,h.markEn]].forEach(([l,txt,idx]) => {
+    if (lang!=='both' && lang!==l) return;
+    const tk = String(txt||'').split(/\s+/).filter(Boolean);
+    (idx||[]).forEach(i => rows.push(`<tr class="${l}"><td class="pre">${esc(tk.slice(Math.max(0,i-8),i).join(' '))}</td><td class="kw">${esc(tk[i])}</td><td class="post">${esc(tk.slice(i+1,i+9).join(' '))}</td><td class="src">${esc(ar?meta(h.source).title_ar:meta(h.source).title_en)} ${h.seq}</td></tr>`));
+  }));
+  return `<table class="kwic"><tbody>${rows.join('')}</tbody></table>`;
+}
+function pager(){
+  const pages = Math.ceil(S.total/50); if (pages<=1) return;
+  const p=S.page, set=[...new Set([1,pages,p-2,p-1,p,p+1,p+2].filter(x=>x>=1&&x<=pages))].sort((a,b)=>a-b);
+  const prev = S.lang==='ar' ? '›' : '‹', next = S.lang==='ar' ? '‹' : '›';
+  let h=`<button data-pg="${p-1}" ${p===1?'disabled':''} aria-label="${prev}">${prev}</button>`, last=0;
+  set.forEach(x=>{ if(x-last>1) h+='<span>…</span>'; h+=`<button data-pg="${x}" ${x===p?'aria-current="page"':''}>${fmt(x)}</button>`; last=x; });
+  h+=`<button data-pg="${p+1}" ${p===pages?'disabled':''} aria-label="${next}">${next}</button>`;
+  $('pager').innerHTML=h;
+}
+async function context(i, dir){
+  const h = S.hits[i]; const list = h[dir];
+  const at = dir==='up' ? (list.length ? list[0].seq : h.seq) - 1 : (list.length ? list[list.length-1].seq : h.seq) + 1;
+  if (at < 1) return;
+  try { const d = await api('/read', { source:h.source, from:String(at), n:'1' });
+    if (!d.rows.length || d.rows[0].seq !== at) return;
+    dir==='up' ? list.unshift(d.rows[0]) : list.push(d.rows[0]); renderResults();
+  } catch(e){}
 }
 
-/* ══════════════════════════════════════
-   TRUNCATION
-   CRITICAL FIX: always use r.fullEn / r.fullAr (full text from Typesense document)
-   NOT r.hlEn / r.hlAr (which are SHORT snippets from Typesense highlighting)
-   Both cells get exactly 30 words regardless of which language was searched
-   ══════════════════════════════════════ */
-const PREVIEW = 30;
+/* ── reader: the whole book, pair by pair ── */
+const R = { source:null, first:0, last:0, total:0, busy:false, at:0 };
+async function openReader(source, at=1){
+  const b = S.books.find(x=>x.name===source); const m = meta(source), ar = S.lang==='ar', g = genre(source);
+  Object.assign(R, { source, first:at, last:at-1, total:b?b.n:0, at });
+  $('rTitle').textContent = ar ? m.title_ar : m.title_en;
+  $('rMeta').textContent = [ar?m.author_ar:m.author_en, ar?m.death_label_ar:m.death_label_en, g&&(ar?g.ar:g.en), R.total&&`${t('pairs')}: ${fmt(R.total)}`].filter(Boolean).join(' — ');
+  $('rJump').max = R.total || ''; $('rJump').value = '';
+  $('rBody').innerHTML = ''; $('reader').classList.add('open'); document.body.style.overflow='hidden';
+  hideCard(); syncURL();
+  if (at > 1) await loadPrev(30);
+  await loadNext(60);
+  const here = $('rBody').querySelector('.here'); if (here) here.scrollIntoView({block:'center'});
+  $('rClose').focus();
+}
+function readerRows(rows){
+  return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(esc(r.ar),esc(r.en))}</article>`).join('');
+}
+async function loadNext(n=60){
+  if (R.busy || (R.total && R.last >= R.total)) return; R.busy = true;
+  try { const d = await api('/read', { source:R.source, from:String(R.last+1), n:String(n) });
+    if (d.rows.length) { $('rBody').insertAdjacentHTML('beforeend', readerRows(d.rows)); R.last = d.rows[d.rows.length-1].seq; }
+    R.total = d.total || R.total;
+  } catch(e) {} R.busy = false; progress();
+}
+async function loadPrev(n=40){
+  if (R.busy || R.first <= 1) return; R.busy = true;
+  const from = Math.max(1, R.first - n);
+  try { const d = await api('/read', { source:R.source, from:String(from), n:String(R.first - from) });
+    const body = $('rBody'), h0 = body.scrollHeight;
+    body.insertAdjacentHTML('afterbegin', readerRows(d.rows)); body.scrollTop += body.scrollHeight - h0;
+    R.first = from;
+  } catch(e) {} R.busy = false;
+}
+function progress(){
+  const body = $('rBody'), seen = [...body.querySelectorAll('.pair')].find(p => p.offsetTop + p.offsetHeight > body.scrollTop);
+  if (seen && R.total) $('rProg').style.width = (100 * (+seen.dataset.seq) / R.total).toFixed(1) + '%';
+}
+function closeReader(){ $('reader').classList.remove('open'); document.body.style.overflow=''; R.source=null; syncURL(); }
 
-function stripTags(html) { return (html||'').replace(/<[^>]*>/g,''); }
-
-function truncateHTML(html, maxWords) {
-  if (!html) return { short: '', needs: false };
-  const wordCount = stripTags(html).trim().split(/\s+/).filter(Boolean).length;
-  if (wordCount <= maxWords) return { short: html, needs: false };
-
-  // Walk through preserving HTML tags, count words
-  let count=0, i=0, cutAt=html.length;
-  while (i < html.length && count < maxWords) {
-    if (html[i]==='<') {
-      while (i<html.length && html[i]!=='>') i++;
-      i++;
-    } else if (/\S/.test(html[i])) {
-      while (i<html.length && html[i]!=='<' && /\S/.test(html[i])) i++;
-      count++;
-      if (count===maxWords) cutAt=i;
-    } else { i++; }
-  }
-  return { short: html.slice(0,cutAt).trimEnd(), needs: true };
+/* ── URL ── */
+function syncURL(){
+  const u = new URL(location.href), q = $('q').value.trim();
+  const set = (k,v) => v ? u.searchParams.set(k,v) : u.searchParams.delete(k);
+  set('q', q); set('p', S.page>1 && q ? S.page : ''); set('book', R.source || ''); set('at', R.source && R.at>1 ? R.at : '');
+  history.replaceState(null, '', u);
 }
 
-/* ── Build one table cell ──
-   Shows FULL TEXT with highlights injected.
-   No truncation — show everything always.
-   hlText = full text with <mark> tags (from Typesense highlight_full_fields)
-   fullText = plain full text (fallback)
-── */
-function makeCell(rid, side, hlText, fullText, isAr) {
-  // Use highlighted full text if available, otherwise plain full text
-  const display = (hlText && hlText.length > 0) ? hlText : fullText;
-  const tdClass = isAr ? 'td-ar' : 'td-en';
-  return `<td class="${tdClass}">${display}</td>`;
+/* ── events ── */
+$('form').addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); search(1); });
+$('q').addEventListener('input', schedule);
+$('excl').addEventListener('input', schedule);
+$('langSel').addEventListener('change', () => search(1));
+$('morph').addEventListener('change', () => search(1));
+$('modeSeg').addEventListener('click', e => { const v=e.target.dataset.v; if(!v) return; S.mode=v;
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); search(1); });
+$('dirSeg').addEventListener('click', e => { const v=e.target.dataset.v; if(!v) return;
+  if (S.dirs.has(v) && S.dirs.size > 1) S.dirs.delete(v); else S.dirs.add(v);
+  document.querySelectorAll('#dirSeg button').forEach(b=>b.setAttribute('aria-pressed', S.dirs.has(b.dataset.v))); search(1); });
+$('viewSeg').addEventListener('click', e => { const v=e.target.dataset.v; if(!v) return; S.view=v;
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); if(S.state==='results') renderResults(); });
+$('langBtn').addEventListener('click', () => { S.lang = S.lang==='ar'?'en':'ar'; try{localStorage.setItem('rasaif_lang',S.lang)}catch(e){} applyLang(); });
+$('shelfBtn').addEventListener('click', () => { const o = $('shelfBody').classList.toggle('open'); $('shelfBtn').setAttribute('aria-expanded', o); });
+$('books').addEventListener('change', e => { const i=e.target.dataset.i; if(i==null) return; S.books[i].on=e.target.checked; renderBooks(); if($('q').value.trim()) search(1); });
+$('books').addEventListener('click', e => { const b=e.target.closest('[data-open]'); if(b) openReader(S.books[b.dataset.open].name, 1); });
+$('books').addEventListener('mouseover', e => { const row=e.target.closest('.book'); if(row) showCard(+row.dataset.i, row); });
+$('books').addEventListener('mouseleave', hideCard);
+$('books').addEventListener('focusin', e => { const row=e.target.closest('.book'); if(row) showCard(+row.dataset.i, row); });
+$('books').addEventListener('focusout', hideCard);
+$('allBtn').addEventListener('click', () => { S.books.forEach(b=>b.on=true); renderBooks(); if($('q').value.trim()) search(1); });
+$('noneBtn').addEventListener('click', () => { S.books.forEach(b=>b.on=false); renderBooks(); if($('q').value.trim()) search(1); });
+$('pager').addEventListener('click', e => { const p=+e.target.dataset.pg; if(p) search(p); });
+$('results').addEventListener('click', e => {
+  const r = e.target.closest('[data-read]'); if (r) return openReader(r.dataset.read, +r.dataset.at);
+  const c = e.target.closest('[data-ctx]'); if (c) return context(+c.dataset.i, c.dataset.ctx);
+  if (e.target.closest('[data-act=retry]')) { S.state='idle'; loadBooks().then(()=>{ if($('q').value.trim()) search(S.page); }); }
+});
+$('rClose').addEventListener('click', closeReader);
+$('reader').addEventListener('click', e => { if (e.target === $('reader')) closeReader(); });
+$('rBody').addEventListener('scroll', () => { const b=$('rBody');
+  if (b.scrollTop + b.clientHeight > b.scrollHeight - 600) loadNext(); if (b.scrollTop < 300) loadPrev(); progress(); }, {passive:true});
+$('rJump').addEventListener('keydown', e => { if (e.key!=='Enter') return; const n=Math.max(1, Math.min(R.total||1e9, +e.target.value||1)); openReader(R.source, n); });
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape' && R.source) closeReader();
+  if (e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
+});
+
+/* ── start ── */
+(async () => {
+  const p = new URLSearchParams(location.search);
+  $('q').value = p.get('q') || '';
+  applyLang();
+  await loadBooks();
+  if (p.get('book')) openReader(p.get('book'), +p.get('at') || 1);
+  if ($('q').value.trim()) search(+p.get('p') || 1); else if (!S.offline) { S.state='idle'; render(); }
+})();
 }
-
-/* ── Expand cell ── */
-function expandCell(rid, side) {
-  if (event) event.stopPropagation();
-  const s = document.getElementById(rid+side+'s');
-  const f = document.getElementById(rid+side+'f');
-  if (!s||!f) return;
-  s.style.display='none';
-  f.style.display='block';
-}
-
-/* ── Render parallel table ── */
-function renderParallel(hits, lang, q) {
-  const ar     = LANG==='ar';
-  const showAr = lang!=='en';
-  const showEn = lang!=='ar';
-
-  // Column headers — swap order in RTL
-  const enTH = showEn ? `<th>${t('col_en')}</th>` : '';
-  const arTH = showAr ? `<th class="th-ar">${t('col_ar')}</th>` : '';
-  const dot  = '<th class="td-dot" style="width:18px"></th>';
-
-  let h = `<table class="ptable"><thead><tr>
-    <th style="width:28px">#</th>
-    <th style="width:80px">${t('col_source')}</th>
-    ${ar ? arTH+dot+enTH : enTH+dot+arTH}
-  </tr></thead><tbody>`;
-
-  const startN=(currentPage-1)*50+1;
-  hits.forEach((r,i) => {
-    const meta   = RasaifEngine.getMeta(r.src||'');
-    const srcLbl = (ar?meta.title_ar:meta.title_en)||r.src||'';
-    const rid    = `c${currentPage}_${i}`;
-    const rowId  = `row_${currentPage}_${i}`;
-
-    // Nav arrows
-    const navArrows = r.seq ? `<div class="row-nav">
-      <button class="nav-arrow" title="${ar?'السابق':'Prev'}"
-        onclick="navigate('${rowId}','${(r.src||'').replace(/'/g,"\\'")}',${r.seq},'up')">▲</button>
-      <button class="nav-arrow" title="${ar?'التالي':'Next'}"
-        onclick="navigate('${rowId}','${(r.src||'').replace(/'/g,"\\'")}',${r.seq},'down')">▼</button>
-    </div>` : '';
-
-    // Full highlighted text + plain fallback
-    const enHL   = r.hlEn   || r.fullEn || RasaifEngine.esc(r.en||'');
-    const arHL   = r.hlAr   || r.fullAr || RasaifEngine.esc(r.ar||'');
-    const enFull = r.fullEn || RasaifEngine.esc(r.en||'');
-    const arFull = r.fullAr || RasaifEngine.esc(r.ar||'');
-    const enCell = showEn ? makeCell(rid,'e', enHL, enFull, false) : '';
-    const arCell = showAr ? makeCell(rid,'a', arHL, arFull, true)  : '';
-    const dotCell = `<td class="td-dot"><span class="align-dot"></span></td>`;
-
-    h += `<tr class="result-row" id="${rowId}">
-      <td class="td-n">${startN+i}${navArrows}</td>
-      <td class="td-src"><div class="src-title ${ar?'ar':''}">${RasaifEngine.esc(abbr(srcLbl,16))}</div></td>
-      ${ar ? arCell+dotCell+enCell : enCell+dotCell+arCell}
-    </tr>`;
-  });
-  return h+'</tbody></table>';
-}
-
-/* ── Up/Down navigation ── */
-async function navigate(rowId, src, seq, direction) {
-  if (event) event.stopPropagation();
-  const row = document.getElementById(rowId);
-  if (!row) return;
-  const existId = rowId+'_sib';
-  const existing = document.getElementById(existId);
-  if (existing) { existing.remove(); return; }
-
-  const ar=LANG==='ar', lang=document.getElementById('lang-sel').value;
-  const showAr=lang!=='en', showEn=lang!=='ar';
-  const cols=3+(showEn?1:0)+(showAr?1:0);
-
-  const loadRow=document.createElement('tr');
-  loadRow.id=existId; loadRow.className='sibling-row';
-  loadRow.innerHTML=`<td colspan="${cols}"><span class="spinner"></span> ${ar?'ريثما تُجلى…':'Loading…'}</td>`;
-  direction==='up'
-    ? row.parentNode.insertBefore(loadRow, row)
-    : row.parentNode.insertBefore(loadRow, row.nextSibling);
-
-  const doc = await RasaifEngine.fetchSibling(src, seq, direction);
-  if (!doc) {
-    loadRow.innerHTML=`<td colspan="${cols}" style="color:var(--ink-faint);font-size:11px;padding:6px">
-      ${ar?'لا يوجد':'Not found'}</td>`;
-    setTimeout(()=>loadRow.remove(),1500);
-    return;
-  }
-
-  const meta=RasaifEngine.getMeta(src);
-  const srcLbl=(ar?meta.title_ar:meta.title_en)||src;
-  const sid=existId+'s';
-
-  const enFull=RasaifEngine.esc(doc.en||'');
-  const arFull=RasaifEngine.esc(doc.ar||'');
-  // For siblings, no highlights available — show plain full text
-  const enCell=showEn?`<td class="td-en">${enFull}</td>`:'';
-  const arCell=showAr?`<td class="td-ar">${arFull}</td>`:'';
-  const dotCell=`<td class="td-dot"><span class="align-dot"></span></td>`;
-
-  loadRow.innerHTML=`
-    <td class="td-n" style="color:var(--ink-faint);font-size:9px">${doc.seq||''}</td>
-    <td class="td-src"><div class="src-title ${ar?'ar':''}">${RasaifEngine.esc(abbr(srcLbl,16))}</div></td>
-    ${ar?arCell+dotCell+enCell:enCell+dotCell+arCell}`;
-}
-
-/* ── KWIC ── */
-function renderKWIC(lines) {
-  if (!lines.length) return `<div class="msg">${t('no_results')}</div>`;
-  return '<div class="conc-list">'+lines.map(l=>`
-    <div class="conc-item">
-      <div class="conc-meta">
-        <span>${RasaifEngine.esc(RasaifEngine.getMeta(l.src)[LANG==='ar'?'title_ar':'title_en']||l.src)}</span>
-      </div>
-      <div class="conc-en">
-        <span class="conc-left ${l.lang==='ar'?'td-ar':''}">${RasaifEngine.esc(l.pre)}</span>
-        <span class="conc-kw">${RasaifEngine.esc(l.kw)}</span>
-        <span class="conc-right ${l.lang==='ar'?'td-ar':''}">${RasaifEngine.esc(l.post)}</span>
-      </div>
-    </div>`).join('')+'</div>';
-}
-
-/* ── Pagination ── */
-function renderPagination(total, totalPages, current) {
-  if (totalPages<=1) { document.getElementById('pagination').innerHTML=''; return; }
-  const ar=LANG==='ar';
-  let h=`<div class="pag-inner">`;
-  h+=`<button class="pag-btn" onclick="goToPage(${current-1})" ${current<=1?'disabled':''}>${ar?'→ السابق':'← Prev'}</button>`;
-  const s=Math.max(1,current-3), e=Math.min(totalPages,current+3);
-  if(s>1) h+=`<button class="pag-btn" onclick="goToPage(1)">1</button>`;
-  if(s>2) h+=`<span class="pag-ellipsis">…</span>`;
-  for(let p=s;p<=e;p++) h+=`<button class="pag-btn ${p===current?'active':''}" onclick="goToPage(${p})">${p}</button>`;
-  if(e<totalPages-1) h+=`<span class="pag-ellipsis">…</span>`;
-  if(e<totalPages) h+=`<button class="pag-btn" onclick="goToPage(${totalPages})">${totalPages}</button>`;
-  h+=`<button class="pag-btn" onclick="goToPage(${current+1})" ${current>=totalPages?'disabled':''}>${ar?'← التالي':'Next →'}</button>`;
-  h+=`<span class="pag-info">${ar?'صفحة':'Page'} ${current} ${ar?'من':'of'} ${totalPages}</span>`;
-  h+=`</div>`;
-  document.getElementById('pagination').innerHTML=h;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function abbr(s,n) { return s&&s.length>n?s.slice(0,n-1)+'…':s||''; }
-
-init();
 </script>
 </body>
 </html>

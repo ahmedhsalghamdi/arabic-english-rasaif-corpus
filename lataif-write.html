@@ -284,12 +284,13 @@ body { background: var(--paper); }
 
 <script>
 const WORKER = 'https://rasaif-search.ahmed-hs-alghamdi.workers.dev';
-const SECRET = 'secretgateofwriting';
+/* المفتاح لا يُكتب في الشيفرة: يُطلب مرة في كل جلسة ويُحفظ في sessionStorage فقط */
+let SECRET = sessionStorage.getItem('lataif-key') || '';
+if (!SECRET) { SECRET = prompt('مفتاح الكتابة:') || ''; if (SECRET) sessionStorage.setItem('lataif-key', SECRET); }
 let editingId = null;
 let allPosts  = [];
 
-/* ── Check secret in URL ── */
-if (!window.location.pathname.includes('secretgateofwriting')) {
+if (!SECRET) {
   document.body.innerHTML = '<div style="text-align:center;padding:80px;font-family:serif;color:#999">Not found</div>';
 }
 
