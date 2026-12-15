@@ -140,11 +140,11 @@ function markTokens(row, marks, l) {
   return [...hit].sort((a, b) => a - b);
 }
 
-/* ── searches allowed per visitor per hour (env.SEARCH_PER_HOUR, default 300) ──
+/* ── searches allowed per visitor per hour (env.SEARCH_PER_HOUR, default 100) ──
    kept in D1 so the count is exact across all of Cloudflare's machines; no KV writes,
    which is what exhausted the old worker's quota */
 async function overHourly(db, env, ip, ctx) {
-  const limit = parseInt(env.SEARCH_PER_HOUR || '300'), hour = Math.floor(Date.now() / 3_600_000);
+  const limit = parseInt(env.SEARCH_PER_HOUR || '100'), hour = Math.floor(Date.now() / 3_600_000);
   const n = await db.prepare('INSERT INTO hits (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n').bind(`${ip}|${hour}`).first('n');
   if (Math.random() < 0.01) ctx.waitUntil(db.prepare('DELETE FROM hits WHERE k NOT LIKE ?').bind(`%|${hour}`).run());
   return n > limit ? 3600 - Math.floor((Date.now() / 1000) % 3600) : 0;
