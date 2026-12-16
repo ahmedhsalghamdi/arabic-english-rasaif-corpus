@@ -1,134 +1,103 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Raṣāʾif — About</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&family=Scheherazade+New:wght@400;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خبر الرصائف — الرصائف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.syntax{list-style:none;margin:6px 0 1.4em!important}
+.syntax li{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.syntax li:last-child{border-bottom:0}
+.syntax code{justify-self:start;font-size:14px!important}
+body.en .syntax li{font-size:16px;line-height:1.7}
+@media (max-width:640px){.syntax li{grid-template-columns:1fr;gap:4px}}
+.src .t-ar{font-family:var(--ar);font-weight:700;font-size:18px}
+.src small{display:block;color:var(--ink-3);font-size:13px;font-family:var(--en);font-style:italic}
+body:not(.en) .src small{font-size:14px}
+</style>
 </head>
-<body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="index.html"><span class="site-name" id="hd-name">Raṣāʾif</span><span class="site-tagline" id="hd-tag">Arabic–English Parallel Corpus</span></a>
-    <nav class="site-nav">
-      <a href="index.html"    class="nav-link"        id="nav-s">Search</a>
-      <a href="analysis.html" class="nav-link"        id="nav-a">Analysis</a>
-      <a href="about.html"    class="nav-link active" id="nav-b">About</a>
-      <a href="cite.html"     class="nav-link"        id="nav-c">Cite</a>
-      <a href="aranjiyya.html" class="nav-link"        id="nav-e">al-ʿAranijiyya</a>
-      <button class="nav-lang-btn" id="lang-btn" onclick="toggleLang()">العربية</button>
-    </nav>
-  </div>
-</header>
+<body data-page="about">
+<main class="page">
+  <div class="prose">
 
-<div class="page-wrap-prose">
-  <div class="ornament">◈ · ◈ · ◈</div>
-  <h1 id="about-h1">About the Corpus</h1>
-  <div id="about-en">
-    <p>Raṣāʾif is a corpus bringing together selected texts from the classical Arabic tradition — in scholarship and in letters — alongside their published English translations, presented sentence by sentence and paragraph by paragraph in a parallel table. It is built for researchers in Arabic language, translation studies, and the humanities.</p>
-    <h2>Categories</h2>
-    <p>The corpus is organised into two categories: <strong>Scientific Works</strong> — jurisprudence, medicine, biography, and the sciences — and <strong>Literary Works</strong> — artistic prose and the maqāmāt. Further texts will be added as the corpus grows.</p>
-    <h2>How texts are aligned</h2>
-    <p>Each Arabic unit is set beside its English translation equivalent. The alignment is manual: every pair has been verified to confirm genuine correspondence between original and translation, not merely positional matching. The gold dot (●) visible between each row in the parallel table marks a verified pair.</p>
-    <h2>How search works</h2>
-    <p>Enter a word and every sentence in the corpus that contains it — or any of its derived forms — is returned. With morphological search enabled, a query for <em>kataba</em> will also return <em>kātib</em>, <em>maktūb</em>, <em>katabtu</em>, since they share the same root. Results are ordered by specificity: sentences where the term is most distinctive and closely clustered come first.</p>
-    <h2>Sources & provenance</h2>
-    <table class="prov-table" id="prov-table">
-      <thead><tr>
-        <th id="ph-auth">Author</th><th id="ph-title">Title</th>
-        <th id="ph-ar">Arabic edition</th><th id="ph-en">English translation</th>
-        <th id="ph-cat">Category</th>
-      </tr></thead>
-      <tbody id="prov-body"><tr><td colspan="5" style="text-align:center;color:var(--ink-faint);padding:1rem">Loading…</td></tr></tbody>
-    </table>
-    <h2>Adding new texts</h2>
-    <p>A converter tool is included in the corpus. Upload a Word or CSV file with two columns — Arabic and English — and the tool extracts the parallel pairs and generates the metadata entry. Upload the two text files to the appropriate folder in the repository, paste the metadata block into <code>corpus/index.json</code>, and the text appears in the corpus.</p>
-    <p><a href="converter.html" style="color:var(--gold)">Open the converter →</a></p>
-  </div>
+  <div data-lang="ar">
+    <p class="lead">الرصائفُ خزانةٌ جمعنا فيها طائفةً من عيون كتب العرب في العلوم والآداب، وقابلناها بترجماتها الإنجليزيّة المطبوعة المتداولة، ليجد الباحثُ والقارئُ في مكانٍ واحد النصَّ العربيَّ الأصيلَ وما قابله من كلام الإنجليز عنه، مقابلةً جملةً بجملة وفقرةً بفقرة. والغرضُ من هذه الخزانة أن يتناولها دارسُ اللسان والمترجمُ والباحثُ في فنون العربيّة، فيُفتِّش في ألفاظها ويستقري أساليبها ويتأمَّل كيف نقل الإنجليزُ كلامَ العرب.</p>
 
-  <div id="about-ar" style="display:none">
-    <p>الرصائفُ خزانةٌ جمعنا فيها طائفةً من عيون كتب العرب في العلوم والآداب، وقابلناها بترجماتها الإنجليزيّة المطبوعة المتداولة، ليجد الباحثُ والقارئُ في مكانٍ واحد النصَّ العربيَّ الأصيلَ وما قابله من كلام الإنجليز عنه، مقابلةً جملةً بجملة وفقرةً بفقرة. والغرضُ من هذه الخزانة أن يتناولها دارسُ اللسان والمترجمُ والباحثُ في فنون العربيّة، فيُفتِّش في ألفاظها ويستقري أساليبها ويتأمَّل كيف نقل الإنجليزُ كلامَ العرب.</p>
     <h2>أبوابُ الخزانة</h2>
-    <p>تنقسم الخزانةُ إلى صنفين: <strong>رصائفُ كتب العلم</strong>، وتضمُّ ما اخترناه من كتب الفقه والطبّ والتراجم وسائر العلوم. و<strong>رصائفُ كتب الأدب</strong>، وتضمُّ ما اخترناه من كتب النثر الفنّي والمقامات وأشباهها. وفي كلّ صنفٍ نصوصٌ قائمة، ونأمل أن تتَّسع الخزانةُ بما يُضيفه أصحابُها من نصوصٍ جديدة.</p>
+    <p>في الخزانة بابان: <strong>تراجمُ الإنجليز لكتب العرب</strong>، وهو جمهورُها، و<strong>تراجمُ العرب لكتب الإفرنج</strong>، وفيه ما نقله المتقدّمون من نهضة العرب عن ألسنة الفرنج. وكتبُ الباب الأوّل مرتّبةٌ على الرفوف بقرون وفيات مؤلّفيها، ولكلّ كتابٍ خبرُه واسمُ مترجمه وسنةُ ترجمته. ونأمل أن تتَّسع الخزانةُ بما يُضاف إليها من نصوصٍ جديدة.</p>
+
     <h2>وجهُ المقابلة في الخزانة</h2>
-    <p>قُوبلت النصوصُ جملةً بجملة: فكلُّ سطرٍ عربيٌّ في جدول الرصائف يُحاذيه ما يقابله من الترجمة الإنجليزيّة. وقد تحقَّقنا أن يكون كلٌّ منهما ترجمةً حقيقيّةً للآخر، لا مجرَّدَ تقابلٍ عدديّ. والنقطةُ الذهبيّة (●) التي تراها بين كلّ سطرين دليلٌ على ذلك.</p>
+    <p>قُوبلت النصوصُ جملةً بجملة: فكلُّ سطرٍ عربيٌّ في جدول الرصائف يُحاذيه ما يقابله من الترجمة الإنجليزيّة. وقد تحقَّقنا أن يكون كلٌّ منهما ترجمةً حقيقيّةً للآخر، لا مجرَّدَ تقابلٍ عدديّ. والخطُّ الذهبيُّ الذي تراه بين العمودين في كلّ رصيفةٍ علامةُ ذلك.</p>
+
     <h2>كيف يعمل التفتيش</h2>
     <p>من أراد أن يتفتَّش عن لفظٍ في الخزانة فليكتبه، فتُعرض له كلُّ جملةٍ في النصوص يرد فيها ذلك اللفظُ أو ما تصرَّف منه. فمن سأل عن «كتب» جاءته الجملُ التي فيها كاتبٌ أو مكتوبٌ أو كتبتُ، لأنها كلَّها من معدنٍ واحد. ومن أراد العبارةَ بعينها كما هي فذلك إليه. وتأتي النتائجُ مرتَّبةً على قدر خصوصيَّة اللفظ: فما كان فيه اللفظُ أظهرَ وأخصَّ قُدِّم، وما كان عارضاً أُخِّر.</p>
-    <h2>أصولُ النصوص وطبعاتها</h2>
-    <table class="prov-table" id="prov-table-ar">
-      <thead><tr>
-        <th>المؤلِّف</th><th>عنوانُ الكتاب</th>
-        <th>الطبعةُ العربيّة</th><th>الترجمةُ الإنجليزيّة</th>
-        <th>البابُ والفصل</th>
-      </tr></thead>
-      <tbody id="prov-body-ar"><tr><td colspan="5" style="text-align:center;color:var(--ink-faint);padding:1rem">جارٍ التحميل…</td></tr></tbody>
-    </table>
-    <h2>إضافةُ نصوصٍ جديدة</h2>
-    <p>أعددنا في الخزانة أداةً تُيسِّر على صاحب النصّ إضافتَه: يُلقي ملفَّه — سواءٌ أكان جدولَ Word أم من صنف CSV — في تلك الأداة، فتستخرج منه النصَّ العربيَّ والإنجليزيَّ وتُهيِّئهما للرفع إلى الخزانة. ثم يُسجَّل خبرُ النصّ في قائمة الخزانة، ويُرفع الجميعُ إلى موضعه.</p>
-    <p><a href="converter.html" style="color:var(--gold)">أداةُ التحويل ←</a></p>
+    <p>وللتفتيش حِيَلٌ تضبط بها ما تطلب:</p>
+    <ul class="syntax">
+      <li><code dir="rtl">"بيت الحكمة"</code><span>ما جعلتَه بين علامتَي التنصيص طُلِب بلفظه ونَظْمه، لا يُقدَّم منه شيءٌ ولا يُؤخَّر.</span></li>
+      <li><code dir="rtl">كرم -الله</code><span>وما قدَّمتَ عليه علامةَ النقص (-) نُفِي، فلا تَرى رصيفةً هو فيها.</span></li>
+      <li><code dir="rtl">+مال (ذهب فضة)</code><span>وما قدَّمتَ عليه علامةَ الزيادة (+) لزِم، وما ضمَّه القوسان كفاك منه واحد.</span></li>
+      <li><code dir="ltr">govern*</code><span>وإذا ختمتَ اللفظَ بنجمةٍ (*) جاءك كلُّ لفظٍ يبتدئ به.</span></li>
+    </ul>
+    <p>وإذا وجدتَ الرصيفةَ فلك أن ترى سياقَها مما قبلها وما بعدها، وأن تفتح الكتابَ كلَّه فتقرأه وتفتّش فيه وحده، وأن تنسخها بعزوها إلى كتابها وموضعها منه.</p>
+
+    <h2>أصولُ النصوص وتراجمُها</h2>
   </div>
 
-  <div class="ornament" style="margin-top:3rem">◈ · ◈ · ◈</div>
-</div>
+  <div data-lang="en">
+    <p class="lead">Raṣāʾif is a corpus bringing together selected texts from the classical Arabic tradition — in scholarship and in letters — alongside their published English translations, presented sentence by sentence and paragraph by paragraph in a parallel table. It is built for researchers in Arabic language, translation studies, and the humanities.</p>
 
-<script src="js/i18n.js"></script>
-<script src="js/engine.js"></script>
+    <h2>The two sections</h2>
+    <p>The corpus has two sections: <strong>English translations of Arabic books</strong>, which make up the greater part, and <strong>Arabic translations of European books</strong>, made by writers of the Arab awakening. The books of the first section stand on shelves by the century in which their authors died, and each has its account, its translator and the year of its translation. Further texts will be added as the corpus grows.</p>
+
+    <h2>How texts are aligned</h2>
+    <p>Each Arabic unit is set beside its English translation equivalent. The alignment is manual: every pair has been verified to confirm genuine correspondence between original and translation, not merely positional matching. The gold rule between the two columns of every pair marks a verified pair.</p>
+
+    <h2>How search works</h2>
+    <p>Enter a word and every sentence in the corpus that contains it — or any of its derived forms — is returned. With search by derivation enabled, a query for <em>kataba</em> will also return <em>kātib</em>, <em>maktūb</em>, <em>katabtu</em>, since they share the same root. Results are ordered by specificity: sentences where the term is most distinctive and closely clustered come first.</p>
+    <p>A few devices make a search exact:</p>
+    <ul class="syntax">
+      <li><code dir="ltr">"house of wisdom"</code><span>Words between quotation marks are sought as written and in their order.</span></li>
+      <li><code dir="ltr">generous -god</code><span>A word preceded by the minus sign is excluded: no pair containing it will appear.</span></li>
+      <li><code dir="ltr">+wealth (gold silver)</code><span>A word preceded by the plus sign is required; of the words within parentheses, any one suffices.</span></li>
+      <li><code dir="ltr">govern*</code><span>End a word with an asterisk and every word that begins with it is found.</span></li>
+    </ul>
+    <p>Once a pair is found you can see the sentences around it, open the whole book to read and search it on its own, and copy the pair with its citation.</p>
+
+    <h2>Sources and translations</h2>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl src" id="srcTbl"><tbody><tr><td data-t="loading"></td></tr></tbody></table></div>
+  </div>
+</main>
 <script>
-function toggleLang(){ setLang(LANG==='en'?'ar':'en'); applyI18n(); populateProv(); }
-
-function applyI18n(){
-  document.getElementById('hd-name').textContent=t('site_name');
-  document.getElementById('hd-tag').textContent=t('site_subtitle');
-  document.getElementById('nav-s').textContent=t('nav_search');
-  document.getElementById('nav-a').textContent=t('nav_analysis');
-  document.getElementById('nav-b').textContent=t('nav_about');
-  document.getElementById('nav-c').textContent=t('nav_cite');
-  document.getElementById('lang-btn').textContent=t('toggle_lang');
-  document.getElementById('about-h1').textContent=t('about_heading');
-  document.getElementById('about-en').style.display=LANG==='en'?'block':'none';
-  document.getElementById('about-ar').style.display=LANG==='ar'?'block':'none';
-}
-
-async function populateProv(){
-  const cat=await RasaifEngine.loadCatalogue();
-  const texts=RasaifEngine.allTexts(cat);
-  const catMap={};
-  for(const category of cat.categories)
-    for(const sub of(category.subcategories||[]))
-      for(const txt of(sub.texts||[]))
-        catMap[txt.id]={catEn:category.en,catAr:category.ar,subEn:sub.en||'',subAr:sub.ar||''};
-
-  const rowsEn=texts.map(txt=>{
-    const c=catMap[txt.id]||{};
-    return `<tr>
-      <td>${RasaifEngine.esc(txt.author_en)}<br><small style="color:var(--ink-faint)">${RasaifEngine.esc(txt.author_ar)}</small></td>
-      <td class="ar-cell">${RasaifEngine.esc(txt.title_ar)}</td>
-      <td style="font-size:12px;color:var(--ink-mid)">${RasaifEngine.esc(txt.source_ar||'—')}</td>
-      <td style="font-size:12px;color:var(--ink-mid)">${RasaifEngine.esc(txt.source_en||'—')}</td>
-      <td style="font-size:11px;color:var(--ink-faint)">${RasaifEngine.esc(c.subEn||c.catEn||'—')}</td>
-    </tr>`;
-  });
-  const pb=document.getElementById('prov-body');
-  if(pb) pb.innerHTML=rowsEn.join('');
-
-  const rowsAr=texts.map(txt=>{
-    const c=catMap[txt.id]||{};
-    return `<tr>
-      <td class="ar-cell">${RasaifEngine.esc(txt.author_ar)}</td>
-      <td class="ar-cell">${RasaifEngine.esc(txt.title_ar)}</td>
-      <td style="font-size:12px;color:var(--ink-mid)">${RasaifEngine.esc(txt.source_ar||'—')}</td>
-      <td style="font-size:12px;color:var(--ink-mid)">${RasaifEngine.esc(txt.source_en||'—')}</td>
-      <td class="ar-cell" style="font-size:13px;color:var(--ink-faint)">${RasaifEngine.esc(c.subAr||c.catAr||'—')}</td>
-    </tr>`;
-  });
-  const pba=document.getElementById('prov-body-ar');
-  if(pba) pba.innerHTML=rowsAr.join('');
-}
-
-setLang(LANG); applyI18n(); populateProv();
+window.PAGE_T = {
+  ar: { title: 'خَبَرُ الرَّصائف', subtitle: 'خزانةُ التراجم: ما فيها، وكيف قُوبِلت، وكيف يُفتَّش فيها.', loading: 'جارٍ التحميل…',
+        c_author: 'المؤلِّف', c_title: 'الكتاب', c_tr: 'الترجمة', c_year: 'سنتُها', c_pairs: 'الرصائف', sec_ar: 'تراجمُ الإنجليز لكتب العرب', sec_xx: 'تراجمُ العرب لكتب الإفرنج' },
+  en: { title: 'About the Corpus', subtitle: 'A corpus of translations: what it holds, how it was aligned, and how to search it.', loading: 'Loading…',
+        c_author: 'Author', c_title: 'Title', c_tr: 'Translation', c_year: 'Year', c_pairs: 'Pairs', sec_ar: 'English translations of Arabic books', sec_xx: 'Arabic translations of European books' }
+};
+addEventListener('DOMContentLoaded', () => {
+  let D = null;
+  const esc = SITE.esc, t = SITE.t, fmt = n => Number(n).toLocaleString('en-US');
+  function render() {
+    if (!D) return;
+    const ar = SITE.lang === 'ar', B = Object.values(D.books);
+    const group = dir => B.filter(b => b.dir === dir).sort((a, b) => (a.death || 9999) - (b.death || 9999) || (a.year_ce || 0) - (b.year_ce || 0));
+    const row = b => `<tr><td>${esc(ar ? b.author_ar : b.author_en)}<small>${esc(ar ? b.death_label_ar || '' : b.death_label_en || '')}</small></td>
+      <td><span class="t-ar">${esc(b.title_ar)}</span><small>${esc(b.title_en)}</small></td>
+      <td>${esc(ar ? b.tr_ar || b.tr_en || '—' : b.tr_en || '—')}${b.title_tr ? `<small>${esc(b.title_tr)}</small>` : ''}</td>
+      <td class="num">${esc(b.tr_year || b.year_ce || '—')}</td><td class="num">${fmt(b.pairs)}</td></tr>`;
+    const head = `<tr><th>${esc(t('c_author'))}</th><th>${esc(t('c_title'))}</th><th>${esc(t('c_tr'))}</th><th class="num">${esc(t('c_year'))}</th><th class="num">${esc(t('c_pairs'))}</th></tr>`;
+    const sep = k => `<tr><td colspan="5" style="background:var(--stone);font-weight:700;color:var(--lapis)">${esc(t(k))}</td></tr>`;
+    document.getElementById('srcTbl').innerHTML = `<thead>${head}</thead><tbody>${sep('sec_ar')}${group('ar').map(row).join('')}${sep('sec_xx')}${group('xx').map(row).join('')}</tbody>`;
+  }
+  window.onSiteLang = render;
+  fetch('stats.json').then(r => r.json()).then(j => { D = j; render(); }).catch(() => {});
+});
 </script>
+<script src="js/site.js"></script>
 </body>
 </html>

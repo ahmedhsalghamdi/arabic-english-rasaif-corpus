@@ -1760,6 +1760,7 @@ document.addEventListener('keydown', e => {
 (async () => {
   const p = new URLSearchParams(location.search);
   $('q').value = p.get('q') || '';
+  if (p.get('morph') === '1') $('morph').checked = true;   // links from the statistics page search by derivation
   applyLang();
   await loadBooks();
   if (p.get('book')) openReader(p.get('book'), +p.get('at') || 1);

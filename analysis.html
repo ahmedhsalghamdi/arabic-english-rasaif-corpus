@@ -1,465 +1,399 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Raṣāʾif — Analysis</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&family=Scheherazade+New:wght@400;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وجوه الإحصاء — الرصائف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-.an-wrap { max-width: 900px; margin: 0 auto; padding: 28px 22px 80px; }
-.an-title { font-size: 1.1rem; font-weight: normal; color: var(--ink); margin-bottom: 1.5rem; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
-body.rtl .an-title { font-family: var(--arabic); font-size: 1.3rem; }
+:root{--bar:#1E3A5F;--bar-soft:#C9D4E3;--mean:#B8862B}
+html.night{--bar:#7FA3CF;--bar-soft:#2B3A50;--mean:#D2A54A}
+.tiles{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.tile{background:var(--slab);padding:22px 22px 18px;flex:1 1 170px}
+.tile b{display:block;font-family:var(--en);font-weight:500;font-size:34px;line-height:1.1;color:var(--lapis);font-variant-numeric:tabular-nums}
+html.night .tile b{color:#C9D8EE}
+.tile span{display:block;color:var(--ink-3);font-size:13.5px;margin-top:8px}
+body:not(.en) .tile span{font-size:16.5px}
+section.sec{margin-top:88px}
+section.sec>h2{font-family:var(--ar);font-weight:700;color:var(--lapis);font-size:32px;line-height:1.45;margin-bottom:10px}
+html.night section.sec>h2{color:#9FB6D6}
+body.en section.sec>h2{font-family:var(--en);font-weight:600;font-size:27px}
+.sec .lede{max-width:760px;color:var(--ink-2);font-size:16px;line-height:1.8;margin-bottom:28px}
+body:not(.en) .sec .lede{font-size:20px;line-height:2}
+.fig{background:var(--slab);border:1px solid var(--line);border-radius:3px;padding:26px 26px 20px}
+.fig h3{font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:18px}
+body:not(.en) .fig h3{font-size:17px;font-weight:700}
+.fig .note{font-size:12.5px;color:var(--ink-3);margin-top:16px;line-height:1.7}
+body:not(.en) .fig .note{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
 
-/* Tabs */
-.tab-bar { display: flex; border-bottom: 1px solid var(--rule-strong); margin-bottom: 20px; flex-wrap: wrap; }
-.tab { font-family: var(--serif); font-size: 12px; padding: 5px 14px; border: none;
-  border-bottom: 2px solid transparent; background: none; cursor: pointer; color: var(--ink-soft); white-space: nowrap; }
-body.rtl .tab { font-family: var(--arabic); font-size: 14px; }
-.tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: bold; }
-.tab:hover:not(.active) { color: var(--ink-mid); }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+/* horizontal bars, in HTML so that they follow the page's direction */
+.hb{display:grid;grid-template-columns:minmax(150px,240px) 1fr 54px;gap:6px 14px;align-items:center}
+.hb .lb{font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+body:not(.en) .hb .lb{font-size:16px}
+.hb .lb small{color:var(--ink-3);font-size:.85em}
+.hb .tr{position:relative;height:22px;cursor:default}
+.hb .tr i{position:absolute;inset-block:4px;inset-inline-start:0;background:var(--bar);border-start-end-radius:4px;border-end-end-radius:4px;transition:opacity .15s}
+.hb .tr.alt i{background:var(--gold)}
+.hb .tr:hover i{opacity:.8}
+.hb .tr .mean{position:absolute;inset-block:-3px;width:0;border-inline-start:1.5px dashed var(--mean)}
+.hb .v{font-family:var(--en);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:end}
+.hb .axis{grid-column:2;display:flex;justify-content:space-between;font-family:var(--en);font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:4px}
+@media (max-width:640px){.hb{grid-template-columns:110px 1fr 44px}}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:-6px 0 16px}
+body:not(.en) .legend{font-size:15.5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.legend i.dash{width:16px;height:0;border-top:1.5px dashed var(--mean);border-radius:0;vertical-align:3px}
 
-/* Stats grid */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 10px; margin-bottom: 1.5rem; }
-.stat-box { border: 1px solid var(--rule-strong); padding: 12px 14px; background: var(--paper-2); border-radius: var(--r); }
-.stat-val { font-size: 1.6rem; font-weight: normal; color: var(--ink); line-height: 1; margin-bottom: 4px; }
-.stat-lbl { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-body.rtl .stat-lbl { font-family: var(--arabic); text-transform: none; font-size: 12px; letter-spacing: 0; }
-.stat-sub { font-size: 9px; color: var(--ink-faint); margin-top: 2px; }
+svg.chart{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
+svg.chart text{font-family:var(--en);font-size:11.5px;fill:var(--ink-3)}
+svg.chart .grid{stroke:var(--line);stroke-width:1}
+svg.chart .bar{fill:var(--bar)}
+svg.chart .bar:hover,svg.chart .dot:hover{opacity:.75}
+svg.chart .dot{fill:var(--bar);stroke:var(--slab);stroke-width:2}
+svg.chart .dot.xx{fill:var(--gold)}
+svg.chart .fit{stroke:var(--mean);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+svg.chart .hit{fill:transparent;cursor:default}
 
-/* Tables */
-.an-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: .75rem 0 1.5rem; }
-.an-table thead th { text-align: left; font-size: 10px; font-weight: bold; letter-spacing: .07em;
-  text-transform: uppercase; color: var(--ink-soft); background: var(--paper-2);
-  border-bottom: 2px solid var(--rule-strong); padding: 6px 9px; }
-body.rtl .an-table thead th { font-family: var(--arabic); text-transform: none; letter-spacing: 0; font-size: 12px; text-align: right; }
-.an-table tbody tr { border-bottom: 1px solid var(--rule); }
-.an-table tbody tr:hover { background: var(--paper-3); }
-.an-table td { padding: 5px 9px; vertical-align: middle; }
-.td-r { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
-.td-ar-w { font-family: var(--arabic); font-size: 15px; direction: rtl; text-align: right; }
-.bar-cell { width: 100px; padding: 5px 9px; }
-.bar { height: 6px; background: var(--ink-mid); display: inline-block; min-width: 2px; border-radius: 1px; }
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--stone);font-size:13px;line-height:1.6;padding:9px 12px;border-radius:3px;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transition:opacity .1s}
+body:not(.en) .tip{font-size:15.5px}
+.tip.on{opacity:1}
+.tip b{font-weight:600}
 
-/* Book filter */
-.book-sel { padding: 4px 8px; font-family: var(--serif); font-size: 12px;
-  border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink);
-  border-radius: var(--r); cursor: pointer; outline: none; margin-bottom: 1rem; }
-body.rtl .book-sel { font-family: var(--arabic); font-size: 14px; }
+/* two translations */
+.twin{margin-bottom:28px}
+.twin .tiles{margin-bottom:18px}
+.samples{display:grid;gap:14px}
+.sample{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.sample>div{background:var(--slab);padding:14px 16px}
+.sample .ar{font-family:var(--ar);font-size:20px;line-height:1.9;direction:rtl;text-align:right}
+.sample .en{font-family:var(--en);font-size:15px;line-height:1.7;direction:ltr;text-align:left;color:var(--ink)}
+.sample .who{display:block;font-family:var(--ui);font-size:11.5px;color:var(--ink-3);margin-bottom:6px;direction:ltr}
+@media (max-width:860px){.sample{grid-template-columns:1fr}}
 
-/* Note */
-.an-note { font-size: 11px; color: var(--ink-faint); font-style: italic; margin-bottom: 10px; line-height: 1.6; }
-body.rtl .an-note { font-family: var(--arabic); font-size: 13px; font-style: normal; }
-
-/* Section heading */
-.an-sec { font-size: 10px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink-mid); border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin: 1.5rem 0 .75rem; }
-body.rtl .an-sec { font-family: var(--arabic); text-transform: none; letter-spacing: 0; font-size: 13px; }
-
-.spinner-wrap { text-align:center; padding: 40px; color: var(--ink-faint); font-size: 13px; }
+/* the lexicon */
+.lex-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.lex-tools input{font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);background:var(--slab);color:var(--ink);border-radius:3px;width:280px}
+body:not(.en) .lex-tools input{font-size:18px}
+.lex-tools input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.lex-tools span{color:var(--ink-3);font-size:14px}
+.lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.lx{background:var(--slab);border:1px solid var(--line);border-radius:3px;padding:14px 16px 12px}
+.lx a{font-family:var(--ar);font-weight:700;font-size:25px;line-height:1.4;color:var(--lapis);text-decoration:none;display:inline-block}
+html.night .lx a{color:#C9D8EE}
+.lx a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.lx .n{font-family:var(--en);font-size:12px;color:var(--ink-3);margin-inline-start:8px}
+.lx ul{list-style:none;margin-top:8px;direction:ltr}
+.lx li{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-family:var(--en);font-size:14.5px;padding:2px 0}
+.lx li i{height:6px;background:var(--bar-soft);border-radius:3px;position:relative;overflow:hidden}
+.lx li i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--bar);border-radius:3px}
+.lx li em{font-style:normal;font-size:11.5px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.more{margin-top:18px}
+.loading{color:var(--ink-3);padding:40px 0;text-align:center}
+.tbl .t-ar{font-family:var(--ar);font-size:18px;font-weight:700;white-space:nowrap}
+.tbl .t-sub{display:block;font-size:12.5px;color:var(--ink-3);font-weight:400;font-family:var(--ui)}
+body:not(.en) .tbl .t-sub{font-family:var(--ar);font-size:14.5px}
+.tbl-wrap.tall{max-height:640px;overflow:auto}
+.method dt{font-weight:700;color:var(--lapis);margin-top:18px;font-size:17px}
+html.night .method dt{color:#9FB6D6}
+body:not(.en) .method dt{font-size:20px}
+.method dd{color:var(--ink-2);line-height:1.85;font-size:16px}
+body:not(.en) .method dd{font-size:19px;line-height:2}
 </style>
 </head>
-<body>
+<body data-page="analysis">
+<main class="page wide" id="main">
+  <div class="loading" id="loading" data-t="loading"></div>
+  <div id="content" hidden>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="index.html">
-      <span class="site-name" id="hd-name">Raṣāʾif</span>
-      <span class="site-tagline" id="hd-tag">Arabic–English Parallel Corpus</span>
-    </a>
-    <nav class="site-nav">
-      <a href="index.html"     class="nav-link"        id="nav-s">Search</a>
-      <a href="analysis.html"  class="nav-link active" id="nav-a">Analysis</a>
-      <a href="lataif.html"    class="nav-link"        id="nav-l">Lāṭāʾif</a>
-      <a href="about.html"     class="nav-link"        id="nav-b">About</a>
-      <a href="cite.html"      class="nav-link"        id="nav-c">Cite</a>
-      <a href="aranjiyya.html" class="nav-link"        id="nav-e">al-ʿAranijiyya</a>
-      <button class="nav-lang-btn" id="lang-btn" onclick="toggleLang()">العربية</button>
-    </nav>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="sec" id="s-ratio">
+      <h2 data-t="h_ratio"></h2>
+      <p class="lede" data-t="p_ratio"></p>
+      <div class="fig">
+        <h3 data-t="f_ratio"></h3>
+        <div class="legend"><span><i style="background:var(--bar)"></i><span data-t="lg_book"></span></span><span><i class="dash"></i><span data-t="lg_mean"></span></span></div>
+        <div class="hb" id="ratioBars"></div>
+        <p class="note" id="xxNote"></p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="h_dist"></h2>
+      <p class="lede" data-t="p_dist"></p>
+      <div class="two">
+        <div class="fig"><h3 data-t="f_hist"></h3><div id="hist"></div><p class="note" data-t="n_hist"></p></div>
+        <div class="fig"><h3 data-t="f_year"></h3><div id="years"></div><p class="note" id="yearNote"></p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="h_wa"></h2>
+      <p class="lede" data-t="p_wa"></p>
+      <div class="tiles" id="waTiles"></div>
+      <div class="fig" style="margin-top:20px">
+        <h3 data-t="f_wa"></h3>
+        <div class="hb" id="waBars"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="h_twin"></h2>
+      <p class="lede" data-t="p_twin"></p>
+      <div id="twins"></div>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="h_lex"></h2>
+      <p class="lede" data-t="p_lex"></p>
+      <div class="lex-tools"><input type="search" id="lexQ" dir="auto" data-tp="lex_ph" aria-label="filter"><span id="lexCount"></span></div>
+      <div class="lex" id="lex"></div>
+      <button class="btn more" id="lexMore" data-t="lex_more"></button>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="h_tbl"></h2>
+      <p class="lede" data-t="p_tbl"></p>
+      <div class="tbl-wrap tall"><table class="tbl" id="bookTbl"></table></div>
+      <p style="margin-top:14px"><a class="btn" id="csvBtn" download="rasaif-statistics.csv" href="#" data-t="csv"></a></p>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="h_method"></h2>
+      <dl class="method">
+        <dt data-t="m1t"></dt><dd data-t="m1"></dd>
+        <dt data-t="m2t"></dt><dd data-t="m2"></dd>
+        <dt data-t="m3t"></dt><dd data-t="m3"></dd>
+        <dt data-t="m4t"></dt><dd data-t="m4"></dd>
+        <dt data-t="m5t"></dt><dd data-t="m5"></dd>
+      </dl>
+    </section>
   </div>
-</header>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
 
-<div class="an-wrap">
-
-  <!-- Book selector -->
-  <select class="book-sel" id="book-sel" onchange="loadAnalysis()">
-    <option value="all">All texts (combined)</option>
-  </select>
-
-  <!-- Tabs -->
-  <div class="tab-bar">
-    <button class="tab active" onclick="showTab('overview')"  id="tab-overview">Overview</button>
-    <button class="tab"        onclick="showTab('corpus')"    id="tab-corpus">Corpus</button>
-    <button class="tab"        onclick="showTab('chrono')"    id="tab-chrono">Chronology</button>
-    <button class="tab"        onclick="showTab('download')"  id="tab-download">Download</button>
-  </div>
-
-  <div id="an-content">
-    <div class="spinner-wrap"><span class="spinner"></span> Loading…</div>
-  </div>
-
-</div>
-
-<script src="js/i18n.js"></script>
-<script src="js/engine.js"></script>
 <script>
-const WORKER = 'https://rasaif-search.ahmed-hs-alghamdi.workers.dev';
-let currentTab = 'overview';
-let corpusStats = null; // cached
-
-function toggleLang() { setLang(LANG==='en'?'ar':'en'); applyI18n(); }
-
-function applyI18n() {
-  const ar = LANG==='ar';
-  document.getElementById('hd-name').textContent  = t('site_name');
-  document.getElementById('hd-tag').textContent   = t('site_subtitle');
-  document.getElementById('nav-s').textContent    = t('nav_search');
-  document.getElementById('nav-a').textContent    = t('nav_analysis');
-  document.getElementById('nav-b').textContent    = t('nav_about');
-  document.getElementById('nav-c').textContent    = t('nav_cite');
-  document.getElementById('nav-e').textContent    = t('nav_aranjiyya');
-  document.getElementById('lang-btn').textContent = t('toggle_lang');
-
-  // Tab labels
-  document.getElementById('tab-overview').textContent  = ar ? 'نظرة عامة'   : 'Overview';
-  document.getElementById('tab-corpus').textContent    = ar ? 'الكتب'        : 'Corpus';
-  document.getElementById('tab-chrono').textContent    = ar ? 'التسلسل الزمني' : 'Chronology';
-  document.getElementById('tab-download').textContent  = ar ? 'التنزيل'      : 'Download';
-
-  loadAnalysis();
-}
-
-function showTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  loadAnalysis();
-}
-
-/* ── Fetch corpus stats from Typesense ── */
-async function fetchCorpusStats(filterBook) {
-  const url = new URL(WORKER);
-  url.searchParams.set('q', '*');
-  url.searchParams.set('per_page', '0');
-  url.searchParams.set('facet_by', 'source');
-  if (filterBook && filterBook !== 'all') {
-    url.searchParams.set('filter_by', `source:[\`${filterBook}\`]`);
+/* every sentence below is new to the site: the Arabic was written to stand beside the English in meaning */
+window.PAGE_T = {
+  ar: {
+    title: 'وُجوهُ الإحصاء', subtitle: 'ما تكشفه الخزانةُ لمن ينظر في صَنعة الترجمة، وفي مقابلة الألسن والآداب.',
+    loading: 'ريثما يُجمَع الإحصاء…',
+    t_books: 'كتابًا', t_pairs: 'رصيفةً متقابلة', t_ar: 'كلمةً عربيّة', t_en: 'كلمةً إنجليزيّة', t_ratio: 'كلمةً إنجليزيّة لكلّ كلمةٍ عربيّة',
+    h_ratio: 'البَسْطُ والإيجاز',
+    p_ratio: 'نقسم عددَ كلمات الترجمة على عدد كلمات الأصل، فما زاد على الواحد فهو بسطٌ، وما نقص عنه فهو إيجاز. والعربيّةُ تَصِل الضمائرَ وحروفَ المعاني بالكلمة، فتقابِلُ الكلمةَ العربيّةَ الواحدةَ في الإنجليزيّة كلماتٌ؛ فبعضُ البسط طبعُ اللسانين قبل أن يكون صنعةَ المترجم، وإنما يتفاضل المترجمون فيما جاوز هذا الطبعَ أو قصُر عنه.',
+    f_ratio: 'كلماتُ الترجمة لكلّ كلمةٍ من الأصل، في كلّ كتابٍ من تراجم الإنجليز لكتب العرب',
+    lg_book: 'الكتاب', lg_mean: 'متوسّطُ الخزانة',
+    xx: (a, b) => `وأمّا تراجمُ العرب لكتب الإفرنج فالأمرُ فيها مقلوب: ففي «${a.t}» ${a.v} كلمةٌ عربيّةٌ لكلّ كلمةٍ إنجليزيّة، وفي «${b.t}» ${b.v}؛ وهو شاهدٌ على أنّ العربيّة أوجزُ لفظًا في الجملة.`,
+    h_dist: 'تفاوتُ البسط وزمانُ الترجمة',
+    p_dist: 'لكلّ رصيفةٍ نسبتُها، والذي في اليمين توزيعُها كلِّها: ما تكاثف حول الوسط فهو المعتاد، وما شذّ في الطرفين ففيه زيادةُ شرحٍ أو حذف. والذي في اليسار كلُّ كتابٍ نقطةٌ، موضعُها سنةُ ترجمته ومقدارُ بسطه، ليُنظَر أيَبسُط المحدَثون أكثرَ من المتقدّمين أم أقلّ.',
+    f_hist: 'توزيعُ النسبة في الرصائف كلِّها', n_hist: 'المحور على مقياسٍ لوغاريتميّ: ×١ تساوي الأصلَ والترجمة، و×٢ ضِعفُه.',
+    f_year: 'سنةُ الترجمة ومقدارُ البسط',
+    yr: r => `معاملُ الارتباط بين سنة الترجمة ومقدار البسط ${r}؛ ${Math.abs(+r) < 0.2 ? 'وهو ضعيفٌ لا يكاد يُعتدّ به، فالبسطُ صنعةُ المترجم لا صنعةُ زمانه' : r > 0 ? 'فالمحدَثون أميلُ إلى البسط' : 'فالمتقدّمون أميلُ إلى البسط'}. ونُحّيت الكتبُ التي ترجمها جماعةٌ في سنين شتّى.`,
+    h_wa: 'الواوُ والفاءُ في النقل',
+    p_wa: 'تَصِل العربيّةُ الجملَ بالواو والفاء وصلًا متتابعًا، والإنجليزيّةُ أميلُ إلى ربط الجمل بأدواتٍ أخرى، أو إلى قطعها بعلامات الترقيم. فقابلنا عددَ الواوات والفاءات المتّصلة بأوائل الكلم في الأصل بعدد and في الترجمة، فتبيّن كم يبقى من الوصل العربيّ على صورته.',
+    w_wa: 'واوًا متّصلةً في كلّ ألف كلمةٍ عربيّة', w_fa: 'فاءً متّصلةً في كلّ ألف كلمةٍ عربيّة', w_and: 'and في كلّ ألف كلمةٍ إنجليزيّة', w_keep: 'من الواو والفاء يبقى and في الترجمة',
+    f_wa: 'كم and في الترجمة لكلّ واوٍ وفاءٍ في الأصل',
+    h_twin: 'ترجمتان لنصٍّ واحد',
+    p_twin: 'حيث تُرجم الكتابُ مرّتين قابلنا الرصائفَ التي اتّفق أصلُها العربيُّ في الترجمتين حرفًا بحرف، فظهر كيف يختلف مترجمان أمام عبارةٍ واحدة: هذا يشرح ويفصّل، وذاك يوجز ويُجمِل.',
+    tw_shared: 'جملةً اتّفق أصلُها', tw_words: n => `كلمةً في ترجمة ${n}`, tw_diff: (a, b, p) => `ترجمةُ ${a} أطولُ من ترجمة ${b} بنحو ${p}٪`,
+    tw_samples: 'شواهدُ من الجمل المتّفقة، ممّا اشتدّ فيه الخلافُ في الطول',
+    h_lex: 'مُعجَمُ المقابلة',
+    p_lex: 'لكلّ لفظٍ عربيٍّ كثيرِ الورود في الخزانة ما يغلب أن يقابله في الترجمة الإنجليزيّة، مستخرَجًا من اقتران اللفظين في الرصيفة الواحدة، مقيسًا بمعامل دايس. وهو استقراءٌ آليّ، فيه ما يقع للآلة من الخطأ في ردّ الألفاظ إلى أصولها، فليُتّخذ دليلًا إلى المواضع لا حكمًا عليها. وإذا ضغطتَ على اللفظ فتّشتَ عنه في الخزانة بالاشتقاق.',
+    lex_ph: 'اقصُر المعجمَ على لفظٍ عربيٍّ أو إنجليزيّ…', lex_more: 'زِدني من المعجم', lex_n: (a, b) => `${a} من ${b} لفظًا`, lex_pairs: 'رصيفة',
+    h_tbl: 'ثَبَتُ الكتب',
+    p_tbl: 'مقاييسُ كلّ كتابٍ في موضعٍ واحد، يُرتَّب الجدولُ بأيّ عمودٍ شئت. والارتباطُ مقدارُ ما يتبع طولُ الترجمة طولَ الأصل في الرصيفة، فما قارب الواحدَ فالترجمةُ لازمةٌ لجُمل الأصل. والتنوّعُ نسبةُ الألفاظ المختلفة إلى جملة الألفاظ.',
+    c_book: 'الكتاب', c_tr: 'المترجم', c_year: 'سنةُ الترجمة', c_pairs: 'الرصائف', c_ar: 'كلماتُ العربيّة', c_en: 'كلماتُ الإنجليزيّة',
+    c_ratio: 'البسط', c_r: 'الارتباط', c_sttr_ar: 'تنوّعُ العربيّة', c_sttr_en: 'تنوّعُ الإنجليزيّة', c_wa: 'و+ف لكلّ ألف', c_and: 'and لكلّ ألف',
+    csv: 'احمِلِ الإحصاءَ جدولًا (CSV)',
+    h_method: 'طريقةُ الإحصاء',
+    m1t: 'الكلمة', m1: 'ما كان بين فراغين بعد حذف علامات الترقيم؛ فالكلمةُ العربيّة تشمل ما اتّصل بها من الضمائر وحروف المعاني.',
+    m2t: 'ردُّ الألفاظ إلى أصولها', m2: 'رُدّت الألفاظُ العربيّة إلى ألفاظها المعجميّة بأداة CAMeL Tools، بالنظر في سياق كلّ لفظ، ورُدّت الإنجليزيّة إلى جذورها بخوارزمية Porter.',
+    m3t: 'التنوّع اللفظيّ', m3: 'نسبةُ الألفاظ المختلفة إلى جملة الألفاظ، محسوبةً على قطعٍ متتابعةٍ من ألف كلمة ثم مأخوذًا متوسّطُها، ليصحّ أن يُقاس الكتابُ القصير بالطويل. وتنوّعُ العربيّة فيه محسوبٌ على الألفاظ المعجميّة.',
+    m4t: 'الارتباط', m4: 'معاملُ بيرسون بين عدد كلمات الأصل وعدد كلمات الترجمة في الرصائف كلّها من الكتاب الواحد.',
+    m5t: 'معجمُ المقابلة', m5: 'معاملُ دايس: ضِعفُ عدد الرصائف التي اجتمع فيها اللفظان، مقسومًا على مجموع ما ورد فيه كلٌّ منهما. وأُقصيت حروفُ المعاني، وما غلب عليه أن يكون اسمَ علم.',
+  },
+  en: {
+    title: 'Analysis', subtitle: 'What the corpus shows to students of translation, comparative linguistics and comparative literature.',
+    loading: 'Gathering the figures…',
+    t_books: 'books', t_pairs: 'aligned pairs', t_ar: 'Arabic words', t_en: 'English words', t_ratio: 'English words per Arabic word',
+    h_ratio: 'Expansion and concision',
+    p_ratio: 'Words in the translation divided by words in the original: above one is expansion, below one concision. Arabic joins pronouns and particles to the word, so a single Arabic word is met by several English ones; part of the expansion belongs to the two languages before it belongs to the translator, and translators differ in what goes beyond that, or falls short of it.',
+    f_ratio: 'Words of translation per word of original, for each English translation of an Arabic book',
+    lg_book: 'Book', lg_mean: 'Corpus mean',
+    xx: (a, b) => `For the Arabic translations of European books the relation is reversed: “${a.t}” has ${a.v} Arabic words for each English word, and “${b.t}” ${b.v} — Arabic is the more compact of the two.`,
+    h_dist: 'How expansion varies, and when the translations were made',
+    p_dist: 'Every pair has its own ratio. The first chart shows them all: what clusters around the middle is the norm; what lies at either end holds added explanation or omission. In the second each book is a point, placed by the year of its translation and the extent of its expansion, to ask whether recent translators expand more than earlier ones.',
+    f_hist: 'Distribution of the ratio across all pairs', n_hist: 'Logarithmic axis: ×1 means original and translation are equal in length, ×2 that the translation is twice as long.',
+    f_year: 'Year of translation and extent of expansion',
+    yr: r => `The correlation between year of translation and expansion is ${r}: ${Math.abs(+r) < 0.2 ? 'too weak to count — expansion belongs to the translator, not to the age' : r > 0 ? 'recent translators lean towards expansion' : 'earlier translators lean towards expansion'}. Books translated by several hands over many years are left out.`,
+    h_wa: 'Wa and fa in translation',
+    p_wa: 'Arabic links its clauses in an unbroken chain with wa and fa; English prefers other connectives, or breaks the chain with punctuation. We set the number of wa and fa joined to the start of a word in the original against the number of “and” in the translation, to see how much of the Arabic linking survives in its own shape.',
+    w_wa: 'joined wa per 1,000 Arabic words', w_fa: 'joined fa per 1,000 Arabic words', w_and: '“and” per 1,000 English words', w_keep: '“and” in the translation for each wa or fa',
+    f_wa: '“and” in the translation for each wa and fa in the original',
+    h_twin: 'Two translations of one text',
+    p_twin: 'Where a book was translated twice, we matched the pairs whose Arabic is identical, letter for letter, in both translations. They show how two translators differ before the same sentence: one explains and expands, the other condenses.',
+    tw_shared: 'sentences with the same Arabic', tw_words: n => `words in ${n}’s translation`, tw_diff: (a, b, p) => `${a}’s translation is about ${p}% longer than ${b}’s`,
+    tw_samples: 'Examples from the matched sentences, where the lengths differ most',
+    h_lex: 'A lexicon of correspondences',
+    p_lex: 'For each Arabic word frequent in the corpus, the English words most often set against it in translation, drawn from their co-occurrence in the same pair and measured by the Dice coefficient. It is a machine induction, with the machine’s errors in reducing words to their lemmas; take it as a guide to passages, not a verdict on them. Click a word to search the corpus for it by derivation.',
+    lex_ph: 'Filter by an Arabic or English word…', lex_more: 'Show more of the lexicon', lex_n: (a, b) => `${a} of ${b} words`, lex_pairs: 'pairs',
+    h_tbl: 'Table of books',
+    p_tbl: 'Every book’s measures in one place; sort by any column. Correlation is how closely the length of the translation follows the length of the original from pair to pair: near one, the translation keeps to the original’s sentences. Variety is the share of distinct words among all words.',
+    c_book: 'Book', c_tr: 'Translator', c_year: 'Year', c_pairs: 'Pairs', c_ar: 'Arabic words', c_en: 'English words',
+    c_ratio: 'Expansion', c_r: 'Correlation', c_sttr_ar: 'Arabic variety', c_sttr_en: 'English variety', c_wa: 'wa+fa /1000', c_and: 'and /1000',
+    csv: 'Download the figures (CSV)',
+    h_method: 'Method',
+    m1t: 'Word', m1: 'Whatever stands between two spaces once punctuation is removed; an Arabic word therefore includes the pronouns and particles joined to it.',
+    m2t: 'Lemmas and stems', m2: 'Arabic words were reduced to their dictionary lemmas with CAMeL Tools, taking each word’s context into account; English words were reduced to stems with the Porter algorithm.',
+    m3t: 'Lexical variety', m3: 'The share of distinct words among all words, computed over consecutive windows of 1,000 words and averaged, so that short books and long ones can be compared. Arabic variety is computed on lemmas.',
+    m4t: 'Correlation', m4: 'Pearson’s coefficient between the number of words in the original and in the translation, across all the pairs of a book.',
+    m5t: 'Lexicon', m5: 'The Dice coefficient: twice the number of pairs containing both words, divided by the sum of the pairs containing each. Function words, and words that are mostly proper names, are left out.',
   }
-  const r = await fetch(url.toString());
-  return r.json();
-}
-
-/* ── Book metadata hardcoded for analysis ── */
-const BOOKS_META = [
-  { key: 'Risala - Al-Shafii',                       title_en: 'The Epistle',               title_ar: 'الرسالة',              author_en: 'Al-Shāfiʿī',         death_ah: 204,  genre_en: 'Legal theory',       genre_ar: 'أصول الفقه' },
-  { key: 'Al-Asnam - Ibn al-Kalbi',                  title_en: 'The Book of Idols',          title_ar: 'كتاب الأصنام',         author_en: 'Ibn al-Kalbī',       death_ah: 204,  genre_en: 'History',            genre_ar: 'تاريخ' },
-  { key: 'Al-Amwal - Ibn Sallam',                    title_en: 'The Book of Revenue',        title_ar: 'كتاب الأموال',         author_en: 'Ibn Sallām',         death_ah: 224,  genre_en: 'Finance & law',      genre_ar: 'الفقه المالي' },
-  { key: 'Al-Bukhala - Al-Jahiz',                    title_en: 'The Book of Misers',         title_ar: 'البخلاء',              author_en: 'Al-Jāḥiẓ',          death_ah: 255,  genre_en: 'Adab',               genre_ar: 'أدب' },
-  { key: 'The Excellence of the Arabs - Ibn Qutaybah', title_en: 'The Excellence of the Arabs', title_ar: 'فضل العرب',         author_en: 'Ibn Qutayba',        death_ah: 276,  genre_en: 'Philology',          genre_ar: 'فقه اللغة' },
-  { key: 'Al-Iqd al-Farid - Ibn Abd Rabbih',         title_en: 'The Unique Necklace',        title_ar: 'العقد الفريد',         author_en: 'Ibn ʿAbd Rabbih',    death_ah: 328,  genre_en: 'Adab anthology',     genre_ar: 'أدب وموسوعة' },
-  { key: 'Akhbar Abi Tammam - Al-Suli',              title_en: 'Life of Abū Tammām',         title_ar: 'أخبار أبي تمام',       author_en: 'Al-Ṣūlī',           death_ah: 335,  genre_en: 'Biography',          genre_ar: 'تراجم' },
-  { key: 'Adab al-Ghuraba - Al-Isfahani',            title_en: 'The Manners of Strangers',   title_ar: 'أدب الغرباء',          author_en: 'Al-Iṣfahānī',        death_ah: 356,  genre_en: 'Adab',               genre_ar: 'أدب' },
-  { key: 'Nishwar al-Muhadara - al-Tanukhi',         title_en: 'Table-Talk of a Judge',      title_ar: 'نشوار المحاضرة',       author_en: 'Al-Tanūkhī',         death_ah: 384,  genre_en: 'Anecdotes',          genre_ar: 'أخبار وطرائف' },
-  { key: 'Tasrif - Al-Zahrawi',                      title_en: 'Method of Medicine',         title_ar: 'التصريف',              author_en: 'Al-Zahrāwī',         death_ah: 404,  genre_en: 'Medicine',           genre_ar: 'طب' },
-  { key: 'Nahj al-Balagha - ash-Sharif ar-Radi',     title_en: 'Peak of Eloquence',          title_ar: 'نهج البلاغة',          author_en: 'Comp. al-Sharīf al-Raḍī', death_ah: 406, genre_en: 'Rhetoric',      genre_ar: 'بلاغة' },
-  { key: 'Canon - Ibn Sina',                         title_en: 'The Canon of Medicine',      title_ar: 'القانون في الطب',      author_en: 'Ibn Sīnā',           death_ah: 428,  genre_en: 'Medicine',           genre_ar: 'طب' },
-  { key: 'Al-Farq bayn al-Firaq - Al-Baghdadi',      title_en: 'Muslim Schisms and Sects',   title_ar: 'الفرق بين الفرق',      author_en: 'Al-Baghdādī',        death_ah: 429,  genre_en: 'Theology',           genre_ar: 'علم الكلام' },
-  { key: 'Optics - Ibn al-Haytham',                  title_en: 'Book of Optics',             title_ar: 'كتاب المناظر',         author_en: 'Ibn al-Haytham',     death_ah: 430,  genre_en: 'Science',            genre_ar: 'علوم' },
-  { key: 'Al-Akhlaq wa al-Siyar - Ibn Hazm',         title_en: 'Morals and Behaviour',       title_ar: 'الأخلاق والسير',       author_en: 'Ibn Ḥazm',           death_ah: 456,  genre_en: 'Ethics',             genre_ar: 'أخلاق' },
-  { key: 'Tawq al-Hamama - Ibn Hazm',                title_en: 'The Ring of the Dove',       title_ar: 'طوق الحمامة',          author_en: 'Ibn Ḥazm',           death_ah: 456,  genre_en: 'Belles-lettres',     genre_ar: 'أدب' },
-  { key: 'Hayy ibn Yaqzan - Ibn Tufayl',             title_en: 'Ḥayy ibn Yaqẓān',           title_ar: 'حي بن يقظان',          author_en: 'Ibn Ṭufayl',         death_ah: 581,  genre_en: 'Philosophical tale', genre_ar: 'فلسفة' },
-  { key: 'Al-Itibar - Ibn Munqidh',                  title_en: 'The Book of Contemplation',  title_ar: 'كتاب الاعتبار',        author_en: 'Usāma ibn Munqidh', death_ah: 584,  genre_en: 'Memoir',             genre_ar: 'مذكرات' },
-  { key: 'Al-Nawadir al-Sultaniyya - Ibn Shaddad',   title_en: 'Rare History of Saladin',    title_ar: 'النوادر السلطانية',    author_en: 'Ibn Shaddād',        death_ah: 632,  genre_en: 'Biography',          genre_ar: 'تراجم' },
-  { key: 'Wafayat al-Ayan - Ibn Khallikan',          title_en: 'Deaths of Eminent Men',      title_ar: 'وفيات الأعيان',        author_en: 'Ibn Khallikān',      death_ah: 681,  genre_en: 'Biography',          genre_ar: 'تراجم' },
-  { key: 'Tafrij al-Kurub - Ibn Abi al-Rabi',        title_en: 'A Muslim Manual of War',     title_ar: 'تفريج الكروب',         author_en: 'Ibn Abī al-Rabīʿ',  death_ah: 688,  genre_en: 'Military science',   genre_ar: 'فن الحرب' },
-  { key: 'Al-Futuwwa - Al-Sulami',                   title_en: 'Book of Sufi Chivalry',      title_ar: 'كتاب الفتوة',          author_en: 'Al-Sulamī',          death_ah: 412,  genre_en: 'Sufism',             genre_ar: 'تصوف' },
-  { key: 'Rihla - Ibn Battuta',                      title_en: 'The Travels',                title_ar: 'رحلة ابن بطوطة',       author_en: 'Ibn Baṭṭūṭa',       death_ah: 779,  genre_en: 'Travel',             genre_ar: 'رحلة' },
-  { key: 'Muqaddima - Ibn Khaldun',                  title_en: 'The Muqaddimah',             title_ar: 'المقدمة',              author_en: 'Ibn Khaldūn',        death_ah: 808,  genre_en: 'Philosophy of history', genre_ar: 'فلسفة التاريخ' },
-  { key: 'Futuh ash-Sham - Pseudo-Waqidi',           title_en: 'The Conquests of Syria',     title_ar: 'فتوح الشام',           author_en: 'Pseudo-Wāqidī',      death_ah: 9999, genre_en: 'History',            genre_ar: 'تاريخ' },
-];
-
-const GENRE_COLORS = {
-  'Adab': '#8a6d2f', 'Medicine': '#2e7d32', 'History': '#1565c0',
-  'Biography': '#6a1b9a', 'Science': '#00695c', 'Sufism': '#ad1457',
-  'Legal theory': '#bf360c', 'Finance & law': '#bf360c', 'Theology': '#37474f',
-  'Philosophy of history': '#4527a0', 'Travel': '#00838f', 'Military science': '#558b2f',
-  'Rhetoric': '#f57f17', 'Ethics': '#4e342e', 'Philology': '#1b5e20',
-  'Belles-lettres': '#8a6d2f', 'Memoir': '#0d47a1', 'Philosophical tale': '#4527a0',
-  'Adab anthology': '#8a6d2f', 'Anecdotes': '#e65100',
 };
 
-/* ── Populate book selector ── */
-async function init() {
-  setLang(LANG); applyI18n();
-  const sel = document.getElementById('book-sel');
-  const ar = LANG === 'ar';
-  BOOKS_META.forEach(b => {
-    const opt = document.createElement('option');
-    opt.value = b.key;
-    opt.textContent = ar ? b.title_ar : b.title_en;
-    sel.appendChild(opt);
-  });
-  await loadAnalysis();
-}
+addEventListener('DOMContentLoaded', function () {   // after js/site.js has built the frame
+  const $ = id => document.getElementById(id);
+  const t = k => SITE.t(k), esc = SITE.esc;
+  const fmt = (n, d = 0) => n == null ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  let D = null, lexShown = 24;
+  const ar = () => SITE.lang === 'ar';
+  const name = b => ar() ? b.title_ar : b.title_en;
+  const trn = b => ar() ? (b.tr_ar || b.tr_en || '') : (b.tr_en || '');
+  const year1 = b => { const m = String(b.tr_year || '').match(/\d{4}/g); return m && m.length === 1 ? +m[0] : null; };
 
-async function loadAnalysis() {
-  const book = document.getElementById('book-sel').value;
-  const ar = LANG === 'ar';
-  const el = document.getElementById('an-content');
-  el.innerHTML = `<div class="spinner-wrap"><span class="spinner"></span> ${ar?'ريثما تُجلى…':'Loading…'}</div>`;
-
-  let data;
-  try {
-    data = await fetchCorpusStats(book);
-  } catch(e) {
-    el.innerHTML = `<div class="spinner-wrap">${e.message}</div>`;
-    return;
+  // a single tooltip, placed beside the pointer
+  const tip = $('tip');
+  function bindTip(el, html) {
+    el.addEventListener('mousemove', e => { tip.innerHTML = html(); tip.classList.add('on');
+      const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14;
+      if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px'; });
+    el.addEventListener('mouseleave', () => tip.classList.remove('on'));
   }
 
-  const total  = data.found || 0;
-  const facets = (data.facet_counts?.[0]?.counts || [])
-    .sort((a,b) => {
-      const ma = BOOKS_META.find(x=>x.key===a.value);
-      const mb = BOOKS_META.find(x=>x.key===b.value);
-      return (ma?.death_ah||9999) - (mb?.death_ah||9999);
-    });
-
-  switch (currentTab) {
-    case 'overview':  el.innerHTML = renderOverview(total, facets, book, ar); break;
-    case 'corpus':    el.innerHTML = renderCorpus(facets, ar); break;
-    case 'chrono':    el.innerHTML = renderChrono(facets, ar); break;
-    case 'download':  el.innerHTML = renderDownload(ar); break;
-  }
-}
-
-/* ── Overview tab ── */
-function renderOverview(total, facets, book, ar) {
-  const bookMeta = book !== 'all' ? BOOKS_META.find(b=>b.key===book) : null;
-  const title = bookMeta ? (ar ? bookMeta.title_ar : bookMeta.title_en) : (ar ? 'جميع الكتب' : 'All texts');
-  const genres = [...new Set(BOOKS_META.map(b=>b.genre_en))];
-  const genreCounts = {};
-  facets.forEach(f => {
-    const m = BOOKS_META.find(b=>b.key===f.value);
-    if (m) genreCounts[m.genre_en] = (genreCounts[m.genre_en]||0) + f.count;
-  });
-
-  let h = `<h2 class="an-title">${esc(title)}</h2>`;
-
-  // Key stats
-  h += `<div class="stats-grid">
-    <div class="stat-box">
-      <div class="stat-val">${total.toLocaleString()}</div>
-      <div class="stat-lbl">${ar?'أزواجُ الجمل':'Sentence Pairs'}</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val">${book==='all' ? facets.length : 1}</div>
-      <div class="stat-lbl">${ar?'الكُتُب':'Texts'}</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val">2nd–8th</div>
-      <div class="stat-lbl">${ar?'قرون هجرية':'Centuries AH'}</div>
-      <div class="stat-sub">${ar?'204–808 هـ':'204–808 AH'}</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val">${Object.keys(genreCounts).length}</div>
-      <div class="stat-lbl">${ar?'أبوابُ المعرفة':'Disciplines'}</div>
-    </div>
-  </div>`;
-
-  // Genre breakdown
-  if (book === 'all') {
-    h += `<div class="an-sec">${ar?'توزيعُ الكتب على أبواب المعرفة':'Distribution by Discipline'}</div>`;
-    h += `<table class="an-table"><thead><tr>
-      <th>${ar?'الباب':'Discipline'}</th>
-      <th class="td-r">${ar?'أزواجُ الجمل':'Pairs'}</th>
-      <th class="td-r">%</th>
-      <th class="bar-cell"></th>
-    </tr></thead><tbody>`;
-    const sorted = Object.entries(genreCounts).sort((a,b)=>b[1]-a[1]);
-    const maxG = sorted[0]?.[1] || 1;
-    sorted.forEach(([genre, count]) => {
-      const pct = ((count/total)*100).toFixed(1);
-      const bw = Math.round((count/maxG)*90);
-      const arGenre = BOOKS_META.find(b=>b.genre_en===genre)?.genre_ar || genre;
-      h += `<tr>
-        <td>${ar ? arGenre : genre}</td>
-        <td class="td-r">${count.toLocaleString()}</td>
-        <td class="td-r">${pct}%</td>
-        <td class="bar-cell"><span class="bar" style="width:${bw}px;background:${GENRE_COLORS[genre]||'var(--ink-mid)'}"></span></td>
-      </tr>`;
-    });
-    h += `</tbody></table>`;
+  function tiles(el, list) {
+    el.innerHTML = list.map(([v, k]) => `<div class="tile"><b>${v}</b><span>${esc(typeof k === 'string' ? t(k) : k)}</span></div>`).join('');
   }
 
-  // About this text (if single book selected)
-  if (bookMeta) {
-    h += `<div class="an-sec">${ar?'خبرُ هذا الكتاب':'About this text'}</div>`;
-    h += `<table class="an-table"><tbody>
-      <tr><td style="width:140px;color:var(--ink-faint);font-size:11px">${ar?'المؤلف':'Author'}</td>
-          <td class="${ar?'td-ar-w':''}">${ar?(BOOKS_META.find(b=>b.key===bookMeta.key)?.author_en||''):bookMeta.author_en}</td></tr>
-      <tr><td style="color:var(--ink-faint);font-size:11px">${ar?'الوفاة':'Death'}</td>
-          <td>${bookMeta.death_ah < 9000 ? (ar?`${bookMeta.death_ah} هـ`:`${bookMeta.death_ah} AH`) : (ar?'مجهول':'Unknown')}</td></tr>
-      <tr><td style="color:var(--ink-faint);font-size:11px">${ar?'الباب':'Genre'}</td>
-          <td>${ar?bookMeta.genre_ar:bookMeta.genre_en}</td></tr>
-      <tr><td style="color:var(--ink-faint);font-size:11px">${ar?'أزواجُ الجمل':'Pairs in corpus'}</td>
-          <td>${total.toLocaleString()}</td></tr>
-    </tbody></table>`;
+  function bars(el, rows, opt) {
+    const max = opt.max || Math.max(...rows.map(r => r.v)) * 1.05;
+    el.innerHTML = rows.map((r, i) => `<div class="lb" title="${esc(r.full || r.label)}">${esc(r.label)}${r.sub ? ` <small>${esc(r.sub)}</small>` : ''}</div>
+      <div class="tr${r.alt ? ' alt' : ''}" data-i="${i}"><i style="width:${(100 * r.v / max).toFixed(2)}%"></i>${opt.mean ? `<span class="mean" style="inset-inline-start:${(100 * opt.mean / max).toFixed(2)}%"></span>` : ''}</div>
+      <div class="v">${fmt(r.v, 2)}</div>`).join('') +
+      `<div></div><div class="axis"><span>0</span><span>${fmt(max / 2, 1)}</span><span>${fmt(max, 1)}</span></div><div></div>`;
+    el.querySelectorAll('.tr').forEach(tr => bindTip(tr, () => rows[+tr.dataset.i].tip));
   }
 
-  return h;
-}
+  function render() {
+    if (!D) return;
+    const B = Object.values(D.books), A = B.filter(b => b.dir === 'ar'), X = B.filter(b => b.dir === 'xx');
+    const O = D.overall, sA = A.reduce((s, b) => s + b.ar_tokens, 0), sE = A.reduce((s, b) => s + b.en_tokens, 0);
+    const mean = sE / sA;
+    tiles($('tiles'), [[fmt(O.books), 't_books'], [fmt(O.pairs), 't_pairs'], [fmt(O.ar_tokens), 't_ar'], [fmt(O.en_tokens), 't_en'], [fmt(mean, 2), 't_ratio']]);
 
-/* ── Corpus tab — full book list ── */
-function renderCorpus(facets, ar) {
-  const countMap = {};
-  facets.forEach(f => countMap[f.value] = f.count);
-  const maxC = Math.max(...Object.values(countMap), 1);
+    // expansion per book
+    const rows = A.slice().sort((a, b) => b.ratio - a.ratio).map(b => ({
+      label: name(b), sub: '', v: b.ratio, full: `${name(b)} — ${trn(b)}`,
+      tip: `<b>${esc(name(b))}</b><br>${esc(trn(b))}${b.tr_year ? '، ' + esc(b.tr_year) : ''}<br>${esc(t('c_ratio'))}: ${fmt(b.ratio, 2)} · ${esc(t('c_pairs'))}: ${fmt(b.pairs)}` }));
+    bars($('ratioBars'), rows, { mean, max: 2.4 });
+    if (X.length >= 2) $('xxNote').textContent = t('xx')({ t: name(X[0]), v: fmt(X[0].ratio, 2) }, { t: name(X[1]), v: fmt(X[1].ratio, 2) });
 
-  let h = `<div class="an-sec">${ar?'قائمةُ الكتب':'All texts in the corpus'}</div>`;
-  h += `<table class="an-table"><thead><tr>
-    <th>${ar?'الكتاب':'Title'}</th>
-    <th>${ar?'المؤلف':'Author'}</th>
-    <th>${ar?'الوفاة':'Death'}</th>
-    <th>${ar?'الباب':'Genre'}</th>
-    <th class="td-r">${ar?'الأزواج':'Pairs'}</th>
-    <th class="bar-cell"></th>
-  </tr></thead><tbody>`;
+    // histogram of log2 ratio (fixed bins from the data file), on a log axis
+    const H = D.hist.filter(([k]) => k >= -1 && k <= 2.5), W = 560, Ht = 230, pad = { l: 40, r: 10, t: 10, b: 30 };
+    const xs = k => pad.l + (k + 1) / 3.5 * (W - pad.l - pad.r), ymax = Math.ceil(Math.max(...H.map(h => h[1])) / 10000) * 10000, ys = v => Ht - pad.b - v / ymax * (Ht - pad.t - pad.b);
+    const bw = (W - pad.l - pad.r) / 14 - 2;
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(t('f_hist'))}">`;
+    for (let v = 0; v <= ymax; v += 10000) { const y = ys(v); svg += `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}"/><text x="${pad.l - 6}" y="${y + 4}" text-anchor="end">${v ? fmt(v / 1000, 0) + 'k' : '0'}</text>`; }
+    H.forEach(([k, v], i) => { const x = xs(k) - bw / 2, y = ys(v); svg += `<path class="bar" data-i="${i}" d="M${x},${Ht - pad.b} V${y + 3} q0,-3 3,-3 h${bw - 6} q3,0 3,3 V${Ht - pad.b} Z"/>`; });
+    [[-1, '×½'], [0, '×1'], [1, '×2'], [2, '×4']].forEach(([k, l]) => svg += `<text x="${xs(k)}" y="${Ht - 8}" text-anchor="middle">${l}</text>`);
+    $('hist').innerHTML = svg + '</svg>';
+    $('hist').querySelectorAll('.bar').forEach(p => bindTip(p, () => { const [k, v] = H[+p.dataset.i]; return `×${fmt(2 ** k, 2)}<br>${fmt(v)} ${esc(t('c_pairs'))}`; }));
 
-  BOOKS_META.filter(b=>b.death_ah<9000).forEach(b => {
-    const count = countMap[b.key] || 0;
-    const bw = Math.round((count/maxC)*80);
-    h += `<tr>
-      <td class="${ar?'td-ar-w':''}" style="font-size:${ar?'14px':'12px'}">${ar?b.title_ar:b.title_en}</td>
-      <td style="font-size:11px;color:var(--ink-soft)">${b.author_en}</td>
-      <td style="font-size:11px;color:var(--ink-faint)">${b.death_ah} AH</td>
-      <td style="font-size:11px"><span style="color:${GENRE_COLORS[b.genre_en]||'var(--ink-soft)'}">${ar?b.genre_ar:b.genre_en}</span></td>
-      <td class="td-r">${count.toLocaleString()}</td>
-      <td class="bar-cell"><span class="bar" style="width:${bw}px"></span></td>
-    </tr>`;
-  });
+    // year of translation vs expansion
+    const P = A.map(b => ({ b, y: year1(b) })).filter(p => p.y);
+    const yMin = 1840, yMax = 2030, rMin = 1.2, rMax = 2.4, W2 = 560, H2 = 230, p2 = { l: 40, r: 14, t: 10, b: 30 };
+    const X2 = y => p2.l + (y - yMin) / (yMax - yMin) * (W2 - p2.l - p2.r), Y2 = r => H2 - p2.b - (r - rMin) / (rMax - rMin) * (H2 - p2.t - p2.b);
+    let s2 = `<svg class="chart" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="${esc(t('f_year'))}">`;
+    [1.2, 1.6, 2.0, 2.4].forEach(r => s2 += `<line class="grid" x1="${p2.l}" x2="${W2 - p2.r}" y1="${Y2(r)}" y2="${Y2(r)}"/><text x="${p2.l - 6}" y="${Y2(r) + 4}" text-anchor="end">${r.toFixed(1)}</text>`);
+    [1850, 1900, 1950, 2000].forEach(y => s2 += `<text x="${X2(y)}" y="${H2 - 8}" text-anchor="middle">${y}</text>`);
+    // least-squares line, only as a guide to the eye
+    const n = P.length, mx = P.reduce((s, p) => s + p.y, 0) / n, my = P.reduce((s, p) => s + p.b.ratio, 0) / n;
+    const sxy = P.reduce((s, p) => s + (p.y - mx) * (p.b.ratio - my), 0), sxx = P.reduce((s, p) => s + (p.y - mx) ** 2, 0), syy = P.reduce((s, p) => s + (p.b.ratio - my) ** 2, 0);
+    const slope = sxy / sxx, rr = sxy / Math.sqrt(sxx * syy);
+    const x0 = Math.min(...P.map(p => p.y)), x1 = Math.max(...P.map(p => p.y));
+    s2 += `<line class="fit" x1="${X2(x0)}" x2="${X2(x1)}" y1="${Y2(my + slope * (x0 - mx))}" y2="${Y2(my + slope * (x1 - mx))}"/>`;
+    P.forEach((p, i) => s2 += `<circle class="dot" data-i="${i}" cx="${X2(p.y)}" cy="${Y2(Math.min(rMax, p.b.ratio))}" r="5.5"/><circle class="hit" data-i="${i}" cx="${X2(p.y)}" cy="${Y2(Math.min(rMax, p.b.ratio))}" r="12"/>`);
+    $('years').innerHTML = s2 + '</svg>';
+    $('years').querySelectorAll('.hit').forEach(c => bindTip(c, () => { const b = P[+c.dataset.i].b; return `<b>${esc(name(b))}</b><br>${esc(trn(b))}، ${esc(b.tr_year)}<br>${esc(t('c_ratio'))}: ${fmt(b.ratio, 2)}`; }));
+    $('yearNote').textContent = t('yr')(rr.toFixed(2));
 
-  // Unknown date last
-  BOOKS_META.filter(b=>b.death_ah>=9000).forEach(b => {
-    const count = countMap[b.key] || 0;
-    h += `<tr>
-      <td class="${ar?'td-ar-w':''}" style="font-size:${ar?'14px':'12px'}">${ar?b.title_ar:b.title_en}</td>
-      <td style="font-size:11px;color:var(--ink-soft)">${b.author_en}</td>
-      <td style="font-size:11px;color:var(--ink-faint)">${ar?'مجهول':'Unknown'}</td>
-      <td style="font-size:11px">${ar?b.genre_ar:b.genre_en}</td>
-      <td class="td-r">${count.toLocaleString()}</td>
-      <td class="bar-cell"><span class="bar" style="width:${Math.round((count/maxC)*80)}px"></span></td>
-    </tr>`;
-  });
+    // wa and fa
+    const wa = A.reduce((s, b) => s + b.wa_k * b.ar_tokens, 0) / sA, fa = A.reduce((s, b) => s + b.fa_k * b.ar_tokens, 0) / sA, and = A.reduce((s, b) => s + b.and_k * b.en_tokens, 0) / sE;
+    const keep = A.reduce((s, b) => s + b.and_k * b.en_tokens / 1000, 0) / A.reduce((s, b) => s + (b.wa_k + b.fa_k) * b.ar_tokens / 1000, 0);
+    tiles($('waTiles'), [[fmt(wa, 0), 'w_wa'], [fmt(fa, 0), 'w_fa'], [fmt(and, 0), 'w_and'], [fmt(keep, 2), 'w_keep']]);
+    bars($('waBars'), A.slice().sort((a, b) => b.and_per_coord - a.and_per_coord).map(b => ({ label: name(b), v: b.and_per_coord,
+      tip: `<b>${esc(name(b))}</b><br>${esc(trn(b))}<br>و: ${fmt(b.wa_k, 0)} · ف: ${fmt(b.fa_k, 0)} · and: ${fmt(b.and_k, 0)} (‰)` })), { mean: keep, max: 0.6 });
 
-  h += `</tbody></table>`;
+    // two translations
+    $('twins').innerHTML = D.twins.map(tw => {
+      const a = D.books[tw.a], b = D.books[tw.b], na = trn(a), nb = trn(b);
+      const [L, S, lw, sw] = tw.a_words >= tw.b_words ? [na, nb, tw.a_words, tw.b_words] : [nb, na, tw.b_words, tw.a_words];
+      return `<div class="twin"><h3 class="t-ar" style="font-size:26px;margin-bottom:14px;color:var(--ink)">${esc(ar() ? tw.title_ar : tw.title_en)}</h3>
+        <div class="tiles"><div class="tile"><b>${fmt(tw.shared)}</b><span>${esc(t('tw_shared'))}</span></div>
+          <div class="tile"><b>${fmt(tw.a_words)}</b><span>${esc(t('tw_words')(na))}</span></div>
+          <div class="tile"><b>${fmt(tw.b_words)}</b><span>${esc(t('tw_words')(nb))}</span></div>
+          <div class="tile"><b>${fmt(100 * (lw / sw - 1), 0)}٪</b><span>${esc(t('tw_diff')(L, S, fmt(100 * (lw / sw - 1), 0)))}</span></div></div>
+        <div class="box-label">${esc(t('tw_samples'))}</div>
+        <div class="samples">${tw.samples.map(s => `<div class="sample"><div class="ar" lang="ar">${esc(s.ar)}</div>
+          <div class="en" lang="en"><span class="who">${esc(a.tr_en)}</span>${esc(s.a)}</div><div class="en" lang="en"><span class="who">${esc(b.tr_en)}</span>${esc(s.b)}</div></div>`).join('')}</div></div>`;
+    }).join('');
 
-  // Genre key
-  h += `<div class="an-sec">${ar?'مفتاحُ الأبواب':'Genre key'}</div>`;
-  h += `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem">`;
-  Object.entries(GENRE_COLORS).forEach(([g,c]) => {
-    const arG = BOOKS_META.find(b=>b.genre_en===g)?.genre_ar||g;
-    h += `<span style="font-size:11px;display:flex;align-items:center;gap:4px">
-      <span style="width:10px;height:10px;border-radius:2px;background:${c};display:inline-block"></span>
-      ${ar?arG:g}
-    </span>`;
-  });
-  h += `</div>`;
-  return h;
-}
+    renderLex();
+    renderTable();
+  }
 
-/* ── Chronology tab ── */
-function renderChrono(facets, ar) {
-  const countMap = {};
-  facets.forEach(f => countMap[f.value] = f.count);
+  // ── the lexicon
+  const norm = s => s.replace(/[ً-ْٰ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().trim();
+  function renderLex() {
+    const q = norm($('lexQ').value || '');
+    const all = D.lexicon.filter(e => !q || norm(e.ar).includes(q) || e.eq.some(x => x.en.startsWith(q)));
+    const list = q ? all : all.slice(0, lexShown);
+    $('lex').innerHTML = list.map(e => `<div class="lx"><a href="index.html?q=${encodeURIComponent(e.ar)}&morph=1" lang="ar">${esc(e.ar)}</a><span class="n">${fmt(e.pairs)} ${esc(t('lex_pairs'))}</span>
+      <ul>${e.eq.slice(0, 4).map(x => `<li><span>${esc(x.en)}</span><i style="--w:${Math.min(100, x.dice / 0.8 * 100).toFixed(0)}%"></i><em>${x.dice.toFixed(2)}</em></li>`).join('')}</ul></div>`).join('');
+    $('lexCount').textContent = t('lex_n')(fmt(list.length), fmt(D.lexicon.length));
+    $('lexMore').hidden = !!q || lexShown >= D.lexicon.length;
+  }
+  $('lexQ').addEventListener('input', renderLex);
+  $('lexMore').addEventListener('click', () => { lexShown += 48; renderLex(); });
 
-  let h = `<div class="an-sec">${ar?'التسلسلُ الزمني للخزانة':'Timeline of the corpus'}</div>`;
-  h += `<p class="an-note">${ar
-    ? 'مرتَّبةٌ على سنة وفاة المؤلف بالتقويم الهجري. والرصائف تمتد من القرن الثاني إلى الثامن.'
-    : 'Ordered by the author\'s year of death (AH). The corpus spans the 2nd–8th centuries of the Islamic calendar.'
-  }</p>`;
+  // ── the table of books, sortable
+  const COLS = [['c_book', b => name(b), 'text'], ['c_tr', b => trn(b), 'text'], ['c_year', b => b.tr_year || '', 'text'], ['c_pairs', b => b.pairs, 0],
+    ['c_ar', b => b.ar_tokens, 0], ['c_en', b => b.en_tokens, 0], ['c_ratio', b => b.ratio, 2], ['c_r', b => b.r, 2],
+    ['c_sttr_ar', b => b.sttr_ar_lemma, 3], ['c_sttr_en', b => b.sttr_en, 3], ['c_wa', b => b.wa_k + b.fa_k, 0], ['c_and', b => b.and_k, 0]];
+  let sortBy = 6, sortDir = -1;
+  function renderTable() {
+    const B = Object.values(D.books).slice().sort((a, b) => { const f = COLS[sortBy][1], x = f(a), y = f(b);
+      return (typeof x === 'string' ? x.localeCompare(y, ar() ? 'ar' : 'en') : (x ?? -1) - (y ?? -1)) * sortDir; });
+    $('bookTbl').innerHTML = `<thead><tr>${COLS.map(([k, , d], i) => `<th class="${d === 'text' ? '' : 'num'}" aria-sort="${i === sortBy ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-c="${i}">${esc(t(k))}</button></th>`).join('')}</tr></thead>
+      <tbody>${B.map(b => `<tr>${COLS.map(([k, f, d], i) => i === 0 ? `<td><span class="t-ar">${esc(name(b))}</span><span class="t-sub">${esc(ar() ? b.author_ar : b.author_en)}${b.dir === 'xx' ? ' · ' + esc(t('c_tr')) + ': ' + esc(trn(b)) : ''}</span></td>`
+        : `<td class="${d === 'text' ? '' : 'num'}">${d === 'text' ? esc(f(b)) : fmt(f(b), d)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    $('bookTbl').querySelectorAll('th button').forEach(btn => btn.addEventListener('click', () => { const c = +btn.dataset.c; if (c === sortBy) sortDir = -sortDir; else { sortBy = c; sortDir = COLS[c][2] === 'text' ? 1 : -1; } renderTable(); }));
+    // the same figures as a file
+    const rows = [['source', 'direction', 'title_ar', 'title_en', 'translator', 'year', 'pairs', 'ar_words', 'en_words', 'ratio', 'ratio_median', 'r', 'sttr_ar_lemma', 'sttr_ar_form', 'sttr_en', 'wa_per_1000', 'fa_per_1000', 'and_per_1000', 'and_per_wa_fa']]
+      .concat(Object.entries(D.books).map(([s, b]) => [s, b.dir, b.title_ar, b.title_en, b.tr_en, b.tr_year, b.pairs, b.ar_tokens, b.en_tokens, b.ratio, b.ratio_median, b.r, b.sttr_ar_lemma, b.sttr_ar_form, b.sttr_en, b.wa_k, b.fa_k, b.and_k, b.and_per_coord]));
+    const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    $('csvBtn').href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  }
 
-  // Century grouping
-  const centuries = {};
-  BOOKS_META.filter(b=>b.death_ah<9000).forEach(b => {
-    const cent = Math.ceil(b.death_ah/100);
-    if (!centuries[cent]) centuries[cent] = [];
-    centuries[cent].push(b);
-  });
-
-  Object.keys(centuries).sort((a,b)=>a-b).forEach(cent => {
-    const label = ar ? `القرنُ ${toArabicOrdinal(parseInt(cent))} الهجري` : `${ordinal(parseInt(cent))} century AH`;
-    const range = `${(cent-1)*100+1}–${cent*100} AH`;
-    h += `<div style="margin-bottom:1.5rem">
-      <div style="font-size:11px;font-weight:bold;color:var(--gold);margin-bottom:6px;letter-spacing:.04em">${label} <span style="color:var(--ink-faint);font-weight:normal">(${range})</span></div>`;
-
-    centuries[cent].sort((a,b)=>a.death_ah-b.death_ah).forEach(b => {
-      const count = countMap[b.key] || 0;
-      const barW  = Math.min(Math.round((count/16000)*200), 200);
-      h += `<div style="display:grid;grid-template-columns:180px 60px 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--rule)">
-        <div style="font-size:${ar?'14px':'11px'};${ar?'font-family:var(--arabic);direction:rtl':''}">
-          ${ar?b.title_ar:b.title_en}
-          <span style="font-size:10px;color:var(--ink-faint);display:block">${b.author_en}</span>
-        </div>
-        <div style="font-size:10px;color:var(--ink-faint);text-align:right">${b.death_ah} AH</div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span class="bar" style="width:${barW}px;background:${GENRE_COLORS[b.genre_en]||'var(--ink-mid)'}"></span>
-          <span style="font-size:10px;color:var(--ink-faint)">${count.toLocaleString()}</span>
-        </div>
-      </div>`;
-    });
-    h += `</div>`;
-  });
-
-  return h;
-}
-
-/* ── Download tab ── */
-function renderDownload(ar) {
-  let h = `<div class="an-sec">${ar?'تنزيلُ الخزانة':'Download the corpus'}</div>`;
-  h += `<p class="an-note">${ar
-    ? 'يُتاح كلُّ كتاب على حدة بصيغة CSV. العمود الأول: المتتالي، الثاني: الإنجليزي، الثالث: العربي.'
-    : 'Each text is available as a UTF-8 CSV file with three columns: sequence ID, English, Arabic.'
-  }</p>`;
-
-  h += `<table class="an-table"><thead><tr>
-    <th>${ar?'الكتاب':'Title'}</th>
-    <th>${ar?'المؤلف':'Author'}</th>
-    <th class="td-r">${ar?'الأزواج':'Pairs'}</th>
-  </tr></thead><tbody>`;
-
-  // Note: in a real deployment these would be actual download links
-  BOOKS_META.forEach(b => {
-    const fname = b.key.replace(/ - /g,'_').replace(/[^a-zA-Z0-9_]/g,'_') + '.csv';
-    h += `<tr>
-      <td class="${ar?'td-ar-w':''}" style="font-size:${ar?'14px':'12px'}">
-        <a href="#" style="color:var(--gold);text-decoration:none" title="Coming soon">${ar?b.title_ar:b.title_en}</a>
-      </td>
-      <td style="font-size:11px;color:var(--ink-soft)">${b.author_en}</td>
-      <td class="td-r">—</td>
-    </tr>`;
-  });
-
-  h += `</tbody></table>`;
-  h += `<p class="an-note" style="margin-top:1rem">${ar
-    ? 'لتنزيل الخزانة كاملةً أو الاستفسار عن الترخيص، تواصل مع صاحب الخزانة عبر صفحة الاستشهاد.'
-    : 'For bulk download or licensing enquiries, contact the curator via the Cite page.'
-  }</p>`;
-  return h;
-}
-
-/* ── Helpers ── */
-function esc(t) { return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function ordinal(n) { return n+(n===1?'st':n===2?'nd':n===3?'rd':'th'); }
-function toArabicOrdinal(n) {
-  const ord = ['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-  return ord[n] || n;
-}
-
-init();
+  window.onSiteLang = () => render();
+  fetch('stats.json').then(r => r.json()).then(j => { D = j; $('loading').hidden = true; $('content').hidden = false; render(); })
+    .catch(() => { $('loading').textContent = SITE.lang === 'ar' ? 'تعذّر جمعُ الإحصاء.' : 'The figures could not be loaded.'; });
+});
 </script>
+<script src="js/site.js"></script>
 </body>
 </html>

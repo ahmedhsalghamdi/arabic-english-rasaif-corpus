@@ -6,9 +6,19 @@
 <title>كتابة اللطائف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&family=Scheherazade+New:wght@400;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
+/* the older names this page was written with, mapped onto the site's colours */
+:root,html.night{--arabic:var(--ar);--rule-strong:var(--line);--rule:var(--line);--ink-faint:var(--ink-3);--ink-mid:var(--ink-2);--ink-soft:var(--ink-2);
+  --paper:var(--slab);--paper-2:var(--stone);--r:3px;--rm:3px;--serif:var(--en);--gold-pale:var(--gold-soft);--gold-light:var(--gold)}
+.write-wrap{max-width:820px!important;margin:0 auto!important;padding:48px 24px 96px!important}
+.write-title{display:none}
+.field-input,.field-textarea{background:var(--slab)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:3px!important;font-family:var(--ar)!important;font-size:19px!important}
+.field-input:focus,.field-textarea:focus{outline:none;border-color:var(--gold)!important;box-shadow:0 0 0 3px var(--gold-soft)}
+.tb-btn{border:1px solid var(--line)!important;background:var(--slab)!important;color:var(--ink)!important;border-radius:3px!important;font-family:var(--ar)!important;font-size:16px!important;padding:6px 14px!important}
+.tb-btn:hover{border-color:var(--gold)!important}
+
 body { background: var(--paper); }
 .write-wrap { max-width: 860px; margin: 0 auto; padding: 28px 22px 80px; }
 
@@ -182,18 +192,9 @@ body { background: var(--paper); }
   font-family: var(--mono); background: var(--paper-3); direction: ltr; text-align: left; }
 </style>
 </head>
-<body class="rtl">
+<body data-page="lataif-write">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="index.html">
-      <span class="site-name">الرَّصائف</span>
-    </a>
-    <nav class="site-nav">
-      <a href="lataif.html" class="nav-link">← لطائف الرصائف</a>
-    </nav>
-  </div>
-</header>
+
 
 <div class="write-wrap">
   <h1 class="write-title">✦ كتابة لطيفة جديدة</h1>
@@ -543,5 +544,10 @@ function esc(t) {
 
 loadAdminPosts();
 </script>
+<script>
+window.PAGE_T = { ar: { title: 'كِتابةُ اللَّطائف', subtitle: 'ما تكتبه هنا يُنشر في «لطائف الرصائف».' },
+                  en: { title: 'Writing the Laṭāʾif', subtitle: 'What you write here is published in Laṭāʾif al-Raṣāʾif.' } };
+</script>
+<script src="js/site.js"></script>
 </body>
 </html>

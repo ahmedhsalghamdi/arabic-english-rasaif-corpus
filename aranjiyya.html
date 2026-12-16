@@ -2,105 +2,62 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>الرَّصائف — العَرَنْجِيَّة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العرنجية — الرصائف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-.aranjiyya-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
-.aranjiyya-title{font-family:'Amiri',serif;font-size:2.4rem;font-weight:400;text-align:center;margin-bottom:.25rem;line-height:1.5}
-.aranjiyya-subtitle{text-align:center;font-family:'Amiri',serif;font-size:1.1rem;color:var(--ink-soft);margin-bottom:2rem}
-.ornament{text-align:center;color:var(--gold-light);letter-spacing:.5em;margin:1.25rem 0;font-size:1rem}
-.two-col{display:grid;grid-template-columns:300px 1fr;gap:2rem;align-items:start}
-@media(max-width:760px){.two-col{grid-template-columns:1fr}}
-.book-card{background:var(--paper-2);border:1px solid var(--rule-strong);border-radius:var(--rm);padding:1.4rem 1.5rem;position:sticky;top:5rem}
-.book-card-title{font-family:'Amiri',serif;font-size:1.35rem;font-weight:700;margin-bottom:1rem;line-height:1.6;border-bottom:1px solid var(--rule);padding-bottom:.75rem}
-.book-row{display:flex;gap:.6rem;margin-bottom:.55rem;font-size:14px;align-items:flex-start}
-.book-key{font-size:10px;font-weight:bold;letter-spacing:.06em;color:var(--ink-faint);width:80px;flex-shrink:0;padding-top:2px;font-family:'Amiri',serif;font-size:12px;letter-spacing:0}
-.book-val{color:var(--ink-mid);font-family:'Amiri',serif;font-size:15px;line-height:1.7}
-.book-val.ltr{direction:ltr;text-align:left;font-family:var(--serif);font-size:13px}
-.archive-btn{display:block;margin-top:1.25rem;padding:.6rem 1rem;background:var(--ink);color:var(--paper);text-align:center;text-decoration:none;font-family:'Amiri',serif;font-size:15px;border-radius:var(--r);transition:background .15s}
-.archive-btn:hover{background:var(--ink-mid)}
-.reader-wrap{border:1px solid var(--rule-strong);border-radius:var(--rm);overflow:hidden;background:var(--paper-3)}
-.reader-wrap iframe{display:block;width:100%;height:780px;border:none}
-.reader-note{font-family:'Amiri',serif;font-size:13px;color:var(--ink-faint);text-align:center;padding:.5rem;border-top:1px solid var(--rule)}
+.wrap{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.bcard{position:sticky;top:24px}
+.bcard h2{font-family:var(--ar);font-weight:700;font-size:26px;line-height:1.55;color:var(--lapis);padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+html.night .bcard h2{color:#C9D8EE}
+.bcard dl{display:grid;grid-template-columns:84px 1fr;gap:10px 14px;font-size:15px}
+body:not(.en) .bcard dl{font-size:17.5px}
+.bcard dt{color:var(--ink-3)}
+.bcard dd{color:var(--ink);line-height:1.7}
+.bcard .ltr{direction:ltr;text-align:left;font-family:var(--en);font-style:italic}
+.bcard .btn{margin-top:22px;width:100%;justify-content:center}
+.viewer{background:var(--slab);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.viewer iframe{display:block;width:100%;height:min(80vh,820px);border:0}
+.viewer p{font-size:14px;color:var(--ink-3);text-align:center;padding:12px;border-top:1px solid var(--line)}
+body:not(.en) .viewer p{font-size:16px}
 </style>
 </head>
-<body class="rtl">
-
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="index.html">
-      <span class="site-name"  id="hd-name">الرَّصائف</span>
-      <span class="site-tagline" id="hd-tag">خزانةُ تراجمِ الإنجليز لكتب العرب</span>
-    </a>
-    <nav class="site-nav">
-      <a href="index.html"       class="nav-link" id="nav-s">التفتيش</a>
-      <a href="analysis.html"    class="nav-link" id="nav-a">وجوهُ الإحصاء</a>
-      <a href="about.html"       class="nav-link" id="nav-b">خبرُ الرصائف</a>
-      <a href="cite.html"        class="nav-link" id="nav-c">الاستشهادُ والعزو</a>
-      <a href="aranjiyya.html"   class="nav-link active">العَرَنْجِيَّة</a>
-      <button class="nav-lang-btn" id="lang-btn" onclick="toggleLang()">English</button>
-    </nav>
-  </div>
-</header>
-
-<div class="aranjiyya-wrap">
-  <div class="ornament">◈ · ◈ · ◈</div>
-  <h1 class="aranjiyya-title">العَرَنْجِيَّة</h1>
-  <p class="aranjiyya-subtitle">بلسانٍ عربيٍّ هجين</p>
-  <div class="ornament">◈ · ◈ · ◈</div>
-
-  <div class="two-col">
-
-    <!-- Book card -->
-    <aside>
-      <div class="book-card">
-        <div class="book-card-title">العَرَنْجِيَّة: بلسانٍ عربيٍّ هجين</div>
-        <div class="book-row"><span class="book-key">المؤلف</span><span class="book-val">الترجمان أحمد الغامدي</span></div>
-        <div class="book-row"><span class="book-key">الترجمة</span><span class="book-val ltr"><em>al-ʿAranijiyya: bi-lisānin ʿarabiyyin hajīn</em></span></div>
-        <div class="book-row"><span class="book-key">الطبعة</span><span class="book-val">الطبعة الثانية، ١٤٤٤هـ / ٢٠٢٢م</span></div>
-        <div class="book-row"><span class="book-key">الناشر</span><span class="book-val">تكوين للدراسات والأبحاث، لندن</span></div>
-        <div class="book-row"><span class="book-key">الحقوق</span><span class="book-val">حقوق الطبع والنشر محفوظة</span></div>
-        <div class="book-row"><span class="book-key">المصدر</span><span class="book-val ltr">Internet Archive</span></div>
-        <a class="archive-btn" href="https://archive.org/details/20241010_20241010_0359/mode/2up" target="_blank" rel="noopener">
-          افتح في أرشيف الإنترنت ←
-        </a>
-      </div>
+<body data-page="aranjiyya">
+<main class="page wide">
+  <div class="wrap">
+    <aside class="card bcard">
+      <h2 data-t="card_t"></h2>
+      <dl>
+        <dt data-t="k_author"></dt><dd data-t="v_author"></dd>
+        <dt data-t="k_tr"></dt><dd class="ltr">al-ʿAranjiyya: bi-lisānin ʿarabiyyin hajīn</dd>
+        <dt data-t="k_ed"></dt><dd data-t="v_ed"></dd>
+        <dt data-t="k_pub"></dt><dd data-t="v_pub"></dd>
+        <dt data-t="k_rights"></dt><dd data-t="v_rights"></dd>
+        <dt data-t="k_src"></dt><dd>Internet Archive</dd>
+      </dl>
+      <a class="btn primary" href="https://archive.org/details/20241010_20241010_0359/mode/2up" target="_blank" rel="noopener" data-t="open"></a>
     </aside>
-
-    <!-- Embedded reader -->
-    <div>
-      <div class="reader-wrap">
-        <iframe src="https://archive.org/embed/20241010_20241010_0359"
-                allowfullscreen
-                title="العرنجية — أرشيف الإنترنت">
-        </iframe>
-        <div class="reader-note">
-          إن لم يظهر الكتاب فانقر «افتح في أرشيف الإنترنت» أعلاه
-        </div>
-      </div>
+    <div class="viewer">
+      <iframe src="https://archive.org/embed/20241010_20241010_0359" allowfullscreen loading="lazy" title="العرنجية — أرشيف الإنترنت"></iframe>
+      <p data-t="note"></p>
     </div>
-
   </div>
-  <div class="ornament" style="margin-top:3rem">◈ · ◈ · ◈</div>
-</div>
-
-<script src="js/i18n.js"></script>
+</main>
 <script>
-function toggleLang(){
-  setLang(LANG==='ar'?'en':'ar');
-  document.getElementById('hd-name').textContent=t('site_name');
-  document.getElementById('hd-tag').textContent=t('site_subtitle');
-  document.getElementById('nav-s').textContent=t('nav_search');
-  document.getElementById('nav-a').textContent=t('nav_analysis');
-  document.getElementById('nav-b').textContent=t('nav_about');
-  document.getElementById('nav-c').textContent=t('nav_cite');
-  document.getElementById('lang-btn').textContent=t('toggle_lang');
-}
-setLang('ar');
+window.PAGE_T = {
+  ar: { title: 'العَرَنْجِيَّة', subtitle: 'بلسانٍ عربيٍّ هجين', card_t: 'العَرَنْجِيَّة: بلسانٍ عربيٍّ هجين',
+        k_author: 'المؤلف', v_author: 'الترجمان أحمد الغامدي', k_tr: 'الترجمة', k_ed: 'الطبعة', v_ed: 'الطبعة الثانية، ١٤٤٤هـ / ٢٠٢٢م',
+        k_pub: 'الناشر', v_pub: 'تكوين للدراسات والأبحاث، لندن', k_rights: 'الحقوق', v_rights: 'حقوق الطبع والنشر محفوظة', k_src: 'المصدر',
+        open: 'افتح في أرشيف الإنترنت', note: 'إن لم يظهر الكتاب فانقر «افتح في أرشيف الإنترنت».' },
+  en: { title: 'al-ʿAranjiyya', subtitle: 'In a hybrid Arabic tongue', card_t: 'al-ʿAranjiyya: In a Hybrid Arabic Tongue',
+        k_author: 'Author', v_author: 'al-Turjumān Ahmed Al-Ghamdi', k_tr: 'Title', k_ed: 'Edition', v_ed: 'Second edition, 1444 AH / 2022',
+        k_pub: 'Publisher', v_pub: 'Takween for Studies and Research, London', k_rights: 'Rights', v_rights: 'All rights reserved', k_src: 'Source',
+        open: 'Open in the Internet Archive', note: 'If the book does not appear, use “Open in the Internet Archive”.' }
+};
 </script>
+<script src="js/site.js"></script>
 </body>
 </html>
