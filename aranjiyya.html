@@ -8,55 +8,296 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-.wrap{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
-@media (max-width:900px){.wrap{grid-template-columns:1fr}}
-.bcard{position:sticky;top:24px}
-.bcard h2{font-family:var(--ar);font-weight:700;font-size:26px;line-height:1.55;color:var(--lapis);padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+:root{--calque:#9B2C2C;--calque-soft:#F6E7E4;--eloq:#1E3A5F}
+html.night{--calque:#E39A8F;--calque-soft:#3A2522;--eloq:#9FB6D6}
+
+/* the opening: the verse the book closes with, and the book itself */
+.open{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;margin-bottom:24px}
+@media (max-width:900px){.open{grid-template-columns:1fr}}
+.verse{font-family:var(--ar);font-size:30px;line-height:2;color:var(--ink);display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 48px;margin:6px 0 14px}
+@media (max-width:640px){.verse{grid-template-columns:1fr;font-size:24px;gap:0}}
+.verse-by{font-size:14px;color:var(--ink-3)}
+body:not(.en) .verse-by{font-size:16px}
+.intro{font-family:var(--ar);font-size:20px;line-height:2.05;color:var(--ink-2);max-width:760px;margin-top:22px}
+body.en .intro{font-family:var(--en);font-size:17px;line-height:1.75}
+.bcard{background:var(--slab);border:1px solid var(--line);border-radius:3px;padding:22px 22px 20px}
+.bcard h2{font-family:var(--ar);font-weight:700;font-size:23px;line-height:1.6;color:var(--lapis);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 html.night .bcard h2{color:#C9D8EE}
-.bcard dl{display:grid;grid-template-columns:84px 1fr;gap:10px 14px;font-size:15px}
-body:not(.en) .bcard dl{font-size:17.5px}
+.bcard dl{display:grid;grid-template-columns:72px 1fr;gap:8px 12px;font-size:14.5px}
+body:not(.en) .bcard dl{font-size:16.5px}
 .bcard dt{color:var(--ink-3)}
 .bcard dd{color:var(--ink);line-height:1.7}
-.bcard .ltr{direction:ltr;text-align:left;font-family:var(--en);font-style:italic}
-.bcard .btn{margin-top:22px;width:100%;justify-content:center}
+.bcard .btn{margin-top:18px;width:100%;justify-content:center}
+
+/* sections */
+section.sec{margin-top:84px}
+section.sec>h2{font-family:var(--ar);font-weight:700;color:var(--lapis);font-size:32px;line-height:1.45;margin-bottom:10px}
+html.night section.sec>h2{color:#9FB6D6}
+body.en section.sec>h2{font-family:var(--en);font-weight:600;font-size:27px}
+.lede{max-width:760px;color:var(--ink-2);font-size:16px;line-height:1.8;margin-bottom:26px}
+body:not(.en) .lede{font-size:20px;line-height:2}
+
+/* the glossary, set like the book's notes */
+.tools{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.tools input{font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);background:var(--slab);color:var(--ink);border-radius:3px;width:270px}
+body:not(.en) .tools input{font-size:18px}
+.tools input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.tools .cnt{color:var(--ink-3);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;padding:8px 14px;background:var(--slab);color:var(--ink-2);border:0;cursor:pointer}
+body:not(.en) .seg button{font-size:16px}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:#fff}
+html.night .seg button[aria-pressed="true"]{background:#3A5A85}
+.gl{columns:2 420px;column-gap:44px}
+.ent{break-inside:avoid;padding:18px 0 20px;border-top:1px solid var(--line)}
+.ent .eh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.ent .no{font-family:var(--ar);color:var(--ink-3);font-size:17px}
+.ent .cq{font-family:var(--ar);font-size:22px;line-height:1.7;color:var(--calque)}
+.ent .fg{font-family:var(--en);font-style:italic;font-size:15.5px;color:var(--ink-2);direction:ltr;unicode-bidi:isolate}
+.ent .pg{margin-inline-start:auto;font-size:13px;color:var(--ink-3);white-space:nowrap}
+body:not(.en) .ent .pg{font-size:15px}
+.ent .al{font-family:var(--ar);font-size:20px;line-height:1.95;color:var(--eloq);margin-top:4px}
+.ent .al .k{color:var(--ink-3);font-size:16px;margin-inline-end:6px}
+.ent .fn{font-family:var(--ar);font-size:16.5px;line-height:1.95;color:var(--ink-2);margin-top:6px}
+.ent .rs{margin-top:10px;font-size:14px;line-height:1.85;color:var(--ink-2);background:var(--stone);border-inline-start:3px solid var(--gold);padding:8px 12px;border-radius:2px}
+body:not(.en) .ent .rs{font-family:var(--ar);font-size:16.5px}
+.ent .rs a{color:var(--lapis)}
+html.night .ent .rs a{color:#C9D8EE}
+.more{margin-top:20px}
+body.en .ent .al,body.en .ent .fn,body.en .counsel p{direction:rtl;text-align:right}
+body.en .ent .al .k{display:block;direction:ltr;text-align:left;font-family:var(--en);font-size:13.5px}
+
+/* the tables: the original, its English, and the English turned back into Arabic */
+.tri-wrap{display:grid;gap:14px}
+.tri{background:var(--slab);border:1px solid var(--line);border-radius:3px}
+.tri summary{cursor:pointer;padding:16px 20px;list-style:none;display:flex;gap:12px;align-items:baseline}
+.tri summary::-webkit-details-marker{display:none}
+.tri summary::before{content:"+";color:var(--gold);font-weight:700;width:1em;flex:none}
+.tri[open] summary::before{content:"−"}
+.tri summary b{font-family:var(--ar);font-size:19px;font-weight:700;color:var(--ink)}
+.tri summary span{color:var(--ink-3);font-size:14px}
+body:not(.en) .tri summary span{font-size:16px}
+.tri .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.tri .cols>div{background:var(--slab);padding:16px 18px}
+.tri .cols h4{font-size:13px;color:var(--ink-3);font-weight:600;margin-bottom:8px}
+body:not(.en) .tri .cols h4{font-size:15px}
+.tri .a{font-family:var(--ar);font-size:19px;line-height:2;direction:rtl;text-align:right}
+.tri .e{font-family:var(--en);font-size:15px;line-height:1.75;direction:ltr;text-align:left;color:var(--ink)}
+.tri .b{font-family:var(--ar);font-size:19px;line-height:2;direction:rtl;text-align:right;color:var(--calque)}
+.tri .fnote{padding:12px 18px;font-size:14px;color:var(--ink-3);border-top:1px solid var(--line)}
+body:not(.en) .tri .fnote{font-size:16px}
+@media (max-width:860px){.tri .cols{grid-template-columns:1fr}}
+
+/* lessons drawn from the corpus, in the manner of the book's footnotes */
+.fw{list-style:none;counter-reset:fw;max-width:900px}
+.fw li{counter-increment:fw;position:relative;padding:16px 0 18px;border-top:1px solid var(--line);font-family:var(--ar);font-size:19px;line-height:2.05;color:var(--ink)}
+body.en .fw li{font-family:var(--en);font-size:16px;line-height:1.8}
+.fw li::before{content:"(" counter(fw, arabic-indic) ")";color:var(--ink-3);margin-inline-end:8px}
+body.en .fw li::before{content:"(" counter(fw) ")"}
+.fw .w{font-family:var(--en);direction:ltr;unicode-bidi:isolate;color:var(--lapis)}
+html.night .fw .w{color:#C9D8EE}
+.fw .c{color:var(--calque)}
+.fw .x{color:var(--eloq)}
+.fw blockquote{margin:8px 0 0;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+.fw blockquote .e{display:block;font-family:var(--en);font-size:15px;line-height:1.75;direction:ltr;text-align:left;color:var(--ink-2)}
+.fw blockquote .a{display:block;font-family:var(--ar);font-size:19px;line-height:2}
+.fw blockquote .src{display:block;font-size:14px;color:var(--ink-3)}
+.fw mark{background:var(--gold-soft);color:inherit;padding:0 2px;border-radius:2px}
+
+/* the book's own counsel, in short */
+.counsel{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.counsel div{background:var(--slab);border:1px solid var(--line);border-radius:3px;padding:18px 20px}
+.counsel p{font-family:var(--ar);font-size:18.5px;line-height:2;color:var(--ink)}
+.counsel small{display:block;margin-top:8px;color:var(--ink-3);font-size:14px}
+
 .viewer{background:var(--slab);border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .viewer iframe{display:block;width:100%;height:min(80vh,820px);border:0}
 .viewer p{font-size:14px;color:var(--ink-3);text-align:center;padding:12px;border-top:1px solid var(--line)}
 body:not(.en) .viewer p{font-size:16px}
+.loading{color:var(--ink-3);padding:30px 0}
 </style>
 </head>
 <body data-page="aranjiyya">
 <main class="page wide">
-  <div class="wrap">
-    <aside class="card bcard">
+  <div class="open">
+    <div>
+      <div class="verse" lang="ar"><span>رصائفُ خُطَّت للمترجم منهجًا</span><span>تُثَقِّفُ من أقلامه ما تعوَّجا</span></div>
+      <div class="verse-by" data-t="verse_by"></div>
+      <p class="intro" data-t="intro"></p>
+    </div>
+    <aside class="bcard">
       <h2 data-t="card_t"></h2>
       <dl>
         <dt data-t="k_author"></dt><dd data-t="v_author"></dd>
-        <dt data-t="k_tr"></dt><dd class="ltr">al-ʿAranjiyya: bi-lisānin ʿarabiyyin hajīn</dd>
         <dt data-t="k_ed"></dt><dd data-t="v_ed"></dd>
         <dt data-t="k_pub"></dt><dd data-t="v_pub"></dd>
         <dt data-t="k_rights"></dt><dd data-t="v_rights"></dd>
-        <dt data-t="k_src"></dt><dd>Internet Archive</dd>
       </dl>
-      <a class="btn primary" href="https://archive.org/details/20241010_20241010_0359/mode/2up" target="_blank" rel="noopener" data-t="open"></a>
+      <a class="btn primary" href="#s-book" data-t="read"></a>
     </aside>
+  </div>
+
+  <div class="loading" id="loading" data-t="loading"></div>
+  <div id="content" hidden>
+    <section class="sec" id="s-gl">
+      <h2 data-t="h_gl"></h2>
+      <p class="lede" data-t="p_gl"></p>
+      <div class="tools">
+        <input type="search" id="q" dir="auto" data-tp="ph" aria-label="filter">
+        <span class="seg" role="group" id="kinds">
+          <button data-k="" aria-pressed="true" data-t="k_all"></button><button data-k="lexis" aria-pressed="false" data-t="k_lexis"></button><button data-k="grammar" aria-pressed="false" data-t="k_grammar"></button><button data-k="morph" aria-pressed="false" data-t="k_morph"></button><button data-k="style" aria-pressed="false" data-t="k_style"></button>
+        </span>
+        <span class="cnt" id="cnt"></span>
+      </div>
+      <div class="gl" id="gl"></div>
+      <button class="btn more" id="more" data-t="more"></button>
+    </section>
+
+    <section class="sec" id="s-tri">
+      <h2 data-t="h_tri"></h2>
+      <p class="lede" data-t="p_tri"></p>
+      <div class="tools"><span class="seg" role="group" id="dirs"><button data-d="far" aria-pressed="true" data-t="d_far"></button><button data-d="near" aria-pressed="false" data-t="d_near"></button></span></div>
+      <div class="tri-wrap" id="tri"></div>
+    </section>
+
+    <section class="sec" id="s-fw">
+      <h2 data-t="h_fw"></h2>
+      <p class="lede" data-t="p_fw"></p>
+      <ol class="fw" id="fw"></ol>
+      <p style="margin-top:18px"><a class="btn" href="analysis.html#s-aranj" data-t="to_stats"></a></p>
+    </section>
+
+    <section class="sec" id="s-counsel">
+      <h2 data-t="h_cn"></h2>
+      <p class="lede" data-t="p_cn"></p>
+      <div class="counsel" id="cn"></div>
+    </section>
+  </div>
+
+  <section class="sec" id="s-book">
+    <h2 data-t="h_book"></h2>
     <div class="viewer">
       <iframe src="https://archive.org/embed/20241010_20241010_0359" allowfullscreen loading="lazy" title="العرنجية — أرشيف الإنترنت"></iframe>
-      <p data-t="note"></p>
+      <p><a href="https://archive.org/details/20241010_20241010_0359/mode/2up" target="_blank" rel="noopener" data-t="open"></a></p>
     </div>
-  </div>
+  </section>
 </main>
 <script>
+// how many times, said as Arabic says it
+function TIMES(k){ const ar = document.documentElement.lang === 'ar', n = ar ? Number(k).toLocaleString('ar-EG') : String(k);
+  if (!ar) return k === 1 ? 'once' : k === 2 ? 'twice' : `${n} times`;
+  return k === 1 ? 'مرّةً واحدة' : k === 2 ? 'مرّتين' : k <= 10 ? `${n} مرّات` : `${n} مرّة`; }
+/* every sentence below is new to the site: the Arabic was written to stand beside the English in meaning */
 window.PAGE_T = {
-  ar: { title: 'العَرَنْجِيَّة', subtitle: 'بلسانٍ عربيٍّ هجين', card_t: 'العَرَنْجِيَّة: بلسانٍ عربيٍّ هجين',
-        k_author: 'المؤلف', v_author: 'الترجمان أحمد الغامدي', k_tr: 'الترجمة', k_ed: 'الطبعة', v_ed: 'الطبعة الثانية، ١٤٤٤هـ / ٢٠٢٢م',
-        k_pub: 'الناشر', v_pub: 'تكوين للدراسات والأبحاث، لندن', k_rights: 'الحقوق', v_rights: 'حقوق الطبع والنشر محفوظة', k_src: 'المصدر',
-        open: 'افتح في أرشيف الإنترنت', note: 'إن لم يظهر الكتاب فانقر «افتح في أرشيف الإنترنت».' },
-  en: { title: 'al-ʿAranjiyya', subtitle: 'In a hybrid Arabic tongue', card_t: 'al-ʿAranjiyya: In a Hybrid Arabic Tongue',
-        k_author: 'Author', v_author: 'al-Turjumān Ahmed Al-Ghamdi', k_tr: 'Title', k_ed: 'Edition', v_ed: 'Second edition, 1444 AH / 2022',
-        k_pub: 'Publisher', v_pub: 'Takween for Studies and Research, London', k_rights: 'Rights', v_rights: 'All rights reserved', k_src: 'Source',
-        open: 'Open in the Internet Archive', note: 'If the book does not appear, use “Open in the Internet Archive”.' }
+  ar: { title: 'العَرَنْجِيَّة', subtitle: 'بلسانٍ عربيٍّ هجين',
+        verse_by: 'للشاعر أيوب الجهني، ختم به الكتاب',
+        intro: 'كتابٌ في الألفاظ والتراكيب والأساليب التي دخلت العربيّةَ من كلام الإفرنج، فأماتت من كلام العرب ما أماتت. وهذه الصفحةُ تجمع ما يُنتفع به منه: مسردٌ لما ذكره من العرنجيّة وما يقوم مقامها من كلام العرب، ونصوصٌ عُرضت فيه على الترجمة ثم رُدّت إلى العربيّة، وفوائدُ استُخرجت من الرصائف على طريقته.',
+        card_t: 'العَرَنْجِيَّة: بلسانٍ عربيٍّ هجين', k_author: 'المؤلف', v_author: 'الترجمان أحمد الغامدي', k_ed: 'الطبعة', v_ed: 'الثانية، ١٤٤٤هـ / ٢٠٢٢م',
+        k_pub: 'الناشر', v_pub: 'تكوين للدراسات والأبحاث، لندن', k_rights: 'الحقوق', v_rights: 'محفوظة', read: 'اقرأ الكتاب',
+        loading: 'ريثما تُجمَع الفوائد…',
+        h_gl: 'مَسرَدُ العرنجيّة',
+        p_gl: 'ما ذكره الكتابُ من الألفاظ والتراكيب المتفرنجة، وما ترجمه أهلُ العصر من كلام الإفرنج، وإلى جانب كلٍّ منها ما كانت العربُ تقوله في موضعه، مع خلاصة ما في حواشيه. وحيث فتّشنا عن اللفظ في الرصائف ذكرنا ما وجدنا.',
+        ph: 'فتّش في المسرد…', k_all: 'الكلّ', k_lexis: 'الألفاظ', k_grammar: 'النحو والتراكيب', k_morph: 'الصيغ', k_style: 'الأساليب',
+        cnt: n => `${n} مدخلًا`, more: 'زِدني من المسرد', pg: p => `ص ${p}`, arab: 'وفي كلام العرب:',
+        rs: (w, n, c, k, top) => `وفي الرصائف: كتب المترجمون ${w} في ${n} موضعًا، ${k ? `فلم يرد «${c}» في أصولها إلا ${TIMES(k)}` : `فلم يرد «${c}» في أصولها قطّ`}؛ وأكثرُ ما قابلها: ${top}.`,
+        h_tri: 'ترجمةُ الترجمة',
+        p_tri: 'يعرض الكتابُ النصَّ العربيّ، ثم ترجمتَه الإنجليزيّة، ثم يردّ الترجمةَ إلى العربيّة ردًّا لفظيًّا: فما كان من كلام الأوائل تباعد عن أصله حتى لا يكاد يُعرف، وما كان من كلام المعاصرين رجع إلى أصله أو كاد، فيُعلم أنه كلامٌ إنجليزيٌّ في ألفاظٍ عربيّة.',
+        d_far: 'البُعد: من كلام الأوائل', d_near: 'القُرب: من كلام المعاصرين', c_orig: 'الأصل', c_en: 'الترجمة', c_back: 'ترجمةُ الترجمة', c_en2: 'ترجمةٌ أخرى',
+        h_fw: 'فوائدُ من الرصائف',
+        p_fw: 'وهذه فوائدُ استخرجناها من الرصائف على طريقة حواشي الكتاب: لفظٌ إنجليزيٌّ يُترجمه المعاصرون بالعرنجيّة، فنُريك ما في أصول العرب حيث كتبه المترجمون، وشاهدًا من الخزانة.',
+        fw: (w, n, c, k, top) => `<span class="w">${w}</span>: كتبها المترجمون في ${n} موضعًا من الرصائف، ${k ? `ولم يرد «<span class="c">${c}</span>» في أصولها إلا ${TIMES(k)}` : `ولم يرد «<span class="c">${c}</span>» في أصولها قطّ`}؛ وأكثرُ ما قابلها: <span class="x">${top}</span>. ومن شواهدها:`,
+        to_stats: 'إلى تمامها في صفحة الإحصاء',
+        h_cn: 'من مسائل الكتاب', p_cn: 'خلاصاتٌ من أبوابه في الدُّربة والنظر، بإيجاز؛ والقولُ ما في الكتاب.',
+        h_book: 'الكتاب', open: 'افتح الكتاب في أرشيف الإنترنت' },
+  en: { title: 'al-ʿAranjiyya', subtitle: 'In a hybrid Arabic tongue',
+        verse_by: 'By the poet Ayyūb al-Juhanī; the book closes with it',
+        intro: 'A book on the words, constructions and turns of phrase that entered Arabic from the languages of Europe and displaced the Arabic they replaced. This page gathers what can be used from it: a glossary of the calques it records with what Arabic says in their place; passages it set out in translation and turned back into Arabic; and lessons drawn from Raṣāʾif in its manner.',
+        card_t: 'al-ʿAranjiyya: In a Hybrid Arabic Tongue', k_author: 'Author', v_author: 'al-Turjumān Ahmed Al-Ghamdi', k_ed: 'Edition', v_ed: 'Second, 1444 AH / 2022',
+        k_pub: 'Publisher', v_pub: 'Takween for Studies and Research, London', k_rights: 'Rights', v_rights: 'Reserved', read: 'Read the book',
+        loading: 'Gathering the lessons…',
+        h_gl: 'A glossary of al-ʿAranjiyya',
+        p_gl: 'The Europeanised words and constructions the book records, and the modern renderings of European expressions, each beside what the Arabs said in its place, with the substance of the book’s notes. Where we looked a word up in Raṣāʾif, we give what we found.',
+        ph: 'Search the glossary…', k_all: 'All', k_lexis: 'Words', k_grammar: 'Syntax', k_morph: 'Word forms', k_style: 'Style',
+        cnt: n => `${n} entries`, more: 'Show more of the glossary', pg: p => `p. ${p}`, arab: 'In Arabic usage:',
+        rs: (w, n, c, k, top) => `In Raṣāʾif: translators wrote ${w} in ${n} pairs; the Arabic originals ${k ? `have “${c}” only ${TIMES(k)}` : `never have “${c}”`}, and set against it most often: ${top}.`,
+        h_tri: 'Translation, and translation back',
+        p_tri: 'The book gives an Arabic passage, then its English translation, then turns the English back into Arabic word for word. Passages of the classical authors drift so far from the original that they can hardly be recognised; passages of modern writers return to their original, or nearly, which shows them to be English in Arabic words.',
+        d_far: 'Distance: the classical authors', d_near: 'Nearness: modern writers', c_orig: 'Original', c_en: 'Translation', c_back: 'Translated back', c_en2: 'Another translation',
+        h_fw: 'Lessons from Raṣāʾif',
+        p_fw: 'Lessons drawn from Raṣāʾif in the manner of the book’s notes: an English word that modern Arabic renders with a calque, what the Arabic originals hold where translators wrote it, and an example from the corpus.',
+        fw: (w, n, c, k, top) => `<span class="w">${w}</span>: translators wrote it in ${n} pairs of Raṣāʾif; the Arabic originals ${k ? `have “<span class="c">${c}</span>” only ${TIMES(k)}` : `never have “<span class="c">${c}</span>”`}, and set against it most often: <span class="x">${top}</span>. For example:`,
+        to_stats: 'The full figures on the Analysis page',
+        h_cn: 'From the book’s chapters', p_cn: 'Short summaries of its counsel on training and method; the book itself is the authority.',
+        h_book: 'The book', open: 'Open the book in the Internet Archive' }
 };
+
+addEventListener('DOMContentLoaded', function () {
+  const $ = id => document.getElementById(id), t = k => SITE.t(k), esc = SITE.esc;
+  const ar = () => SITE.lang === 'ar';
+  const num = n => ar() ? Number(n).toLocaleString('ar-EG') : Number(n).toLocaleString('en-US');
+  const norm = s => String(s || '').replace(/[ً-ْٰـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+  let B = null, G = null, S = null, kind = '', shown = 30, dir = 'far';
+
+  // a calque weighed in the corpus, matched to a glossary entry by page and by its English word
+  const statFor = e => G && G.items.find(i => i.page === e.p && (e.foreign || '').toLowerCase().includes(i.word.split(/[ /]/)[0]));
+  const topOf = i => i.top.filter(p => p.rows).slice(0, 3).map(p => `${p.shown} (${num(p.rows)})`).join(ar() ? '، ' : ', ');
+  const bookName = s => { const b = S && S.books[s]; return b ? (ar() ? b.title_ar : b.title_en) : s; };
+
+  function renderGl() {
+    const q = norm($('q').value);
+    const L = B.entries.filter(e => (!kind || e.kind === kind) && (!q || norm([e.modern, e.foreign, (e.alt || []).join(' '), e.note].join(' ')).includes(q)));
+    const list = q ? L : L.slice(0, shown);
+    $('gl').innerHTML = list.map((e, n) => {
+      const st = statFor(e);
+      return `<article class="ent">
+        <div class="eh"><span class="cq" lang="ar">${esc(e.modern)}</span>${e.foreign ? `<span class="fg" lang="en">${esc(e.foreign)}</span>` : ''}<span class="pg">${esc(t('pg')(num(e.p)))}</span></div>
+        ${e.alt && e.alt.length ? `<div class="al" lang="ar"><span class="k">${esc(t('arab'))}</span>${esc(e.alt.join('، '))}</div>` : ''}
+        ${e.note ? `<p class="fn" lang="ar">${esc(e.note)}</p>` : ''}
+        ${st ? `<div class="rs">${esc(t('rs')(st.word, num(st.rows), st.calque, st.calque_rows, topOf(st)))} <a href="index.html?q=${encodeURIComponent(st.word.split(' / ')[0])}">↗</a></div>` : ''}
+      </article>`;
+    }).join('');
+    $('cnt').textContent = t('cnt')(num(L.length));
+    $('more').hidden = !!q || shown >= L.length;
+    document.querySelectorAll('#kinds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
+  }
+
+  function renderTri() {
+    const L = B.tables.filter(x => x.dir === dir);
+    $('tri').innerHTML = L.map((x, i) => `<details class="tri"${i === 0 ? ' open' : ''}>
+      <summary><b lang="ar">${esc((x.orig || '').split(/\s+/).slice(0, 7).join(' '))}…</b><span>${esc(x.note || '')} · ${esc(t('pg')(num(x.p)))}</span></summary>
+      <div class="cols">
+        <div><h4>${esc(t('c_orig'))}</h4><div class="a" lang="ar">${esc(x.orig)}</div></div>
+        <div><h4>${esc(t('c_en'))}</h4><div class="e" lang="en">${esc(x.en)}</div></div>
+        <div><h4>${esc(t(x.en2 ? 'c_en2' : 'c_back'))}</h4>${x.en2 ? `<div class="e" lang="en">${esc(x.en2)}</div>` : `<div class="b" lang="ar">${esc(x.back || '')}</div>`}</div>
+      </div></details>`).join('');
+    document.querySelectorAll('#dirs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === dir));
+  }
+
+  function renderFw() {
+    if (!G) return;
+    const L = G.items.filter(i => i.rows >= 40 && (i.calque_share || 0) < 0.05 && i.top.some(p => p.ex_ar)).sort((a, b) => a.page - b.page);
+    $('fw').innerHTML = L.map(i => { const ex = i.top.find(p => p.ex_ar);
+      const hl = s => { try { return esc(s).replace(new RegExp(i.en_rx, 'gi'), m => `<mark>${m}</mark>`); } catch (e) { return esc(s); } };
+      return `<li>${t('fw')(esc(i.word), num(i.rows), esc(i.calque), i.calque_rows, esc(topOf(i)))}
+        <blockquote><span class="e" lang="en">${hl(ex.ex_en)}</span><span class="a" lang="ar">${esc(ex.ex_ar)}</span><span class="src">${esc(bookName(ex.ex_src))}</span></blockquote></li>`; }).join('');
+  }
+
+  const PICK = [145, 146, 174, 182, 188, 198, 200, 210, 214, 218, 221];
+  function renderCn() {
+    $('cn').innerHTML = B.quotes.filter(q => PICK.includes(q.p)).map(q => `<div><p lang="ar">${esc(q.text)}</p><small>${esc(t('pg')(num(q.p)))}</small></div>`).join('');
+  }
+
+  function render() { if (!B) return; renderGl(); renderTri(); renderFw(); renderCn(); }
+  $('q').addEventListener('input', renderGl);
+  $('more').addEventListener('click', () => { shown += 30; renderGl(); });
+  document.querySelectorAll('#kinds button').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; shown = 30; renderGl(); }));
+  document.querySelectorAll('#dirs button').forEach(b => b.addEventListener('click', () => { dir = b.dataset.d; renderTri(); }));
+  window.onSiteLang = () => render();
+  Promise.all([fetch('aranj-book.json').then(r => r.json()), fetch('aranj-stats.json').then(r => r.json()).catch(() => null), fetch('stats.json').then(r => r.json()).catch(() => null)])
+    .then(([b, g, s]) => { B = b; G = g; S = s; $('loading').hidden = true; $('content').hidden = false; render(); })
+    .catch(() => { $('loading').hidden = true; });
+});
 </script>
 <script src="js/site.js"></script>
 </body>

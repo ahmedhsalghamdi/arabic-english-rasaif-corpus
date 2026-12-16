@@ -102,6 +102,71 @@ html.night .method dt{color:#9FB6D6}
 body:not(.en) .method dt{font-size:20px}
 .method dd{color:var(--ink-2);line-height:1.85;font-size:16px}
 body:not(.en) .method dd{font-size:19px;line-height:2}
+
+/* al-ʿAranjiyya weighed against the corpus */
+.ag-tools{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ag-tools input{font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);background:var(--slab);color:var(--ink);border-radius:3px;width:260px}
+body:not(.en) .ag-tools input{font-size:18px}
+.ag-tools input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;padding:8px 14px;background:var(--slab);color:var(--ink-2);border:0;cursor:pointer}
+body:not(.en) .seg button{font-size:16px}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:#fff}
+html.night .seg button[aria-pressed="true"]{background:#3A5A85}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.agc{background:var(--slab);border:1px solid var(--line);border-radius:3px;padding:18px 20px 14px;display:flex;flex-direction:column}
+.agc .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.agc .w{font-family:var(--en);font-size:24px;font-weight:500;color:var(--lapis);direction:ltr;text-decoration:none}
+html.night .agc .w{color:#C9D8EE}
+.agc .w:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.agc .pg{font-size:13px;color:var(--ink-3);text-decoration:none;white-space:nowrap}
+body:not(.en) .agc .pg{font-size:15px}
+.agc .pg:hover{color:var(--gold)}
+.agc .cq{font-size:14px;color:var(--ink-2);margin-top:2px}
+body:not(.en) .agc .cq{font-family:var(--ar);font-size:18px}
+.agc .cq q{font-family:var(--ar);font-size:1.15em;color:var(--ink);quotes:"«" "»"}
+.agc .st{font-size:13.5px;color:var(--ink-3);line-height:1.75;margin:10px 0 12px}
+body:not(.en) .agc .st{font-size:16px;line-height:1.9}
+.agc .st b{font-family:var(--en);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rb{display:grid;grid-template-columns:minmax(88px,auto) 1fr 52px;gap:5px 12px;align-items:center}
+.rb .l{font-family:var(--ar);font-size:18px;line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb .l.cq-l{color:var(--gold)}
+.rb .b{height:8px;background:var(--bar-soft);border-radius:4px;position:relative;overflow:hidden}
+.rb .b i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);min-width:2px;background:var(--bar);border-radius:4px}
+.rb .b.cq-b i{background:var(--gold)}
+.rb .b.zero i{min-width:0}
+.rb .n{font-family:var(--en);font-size:12px;color:var(--ink-3);text-align:end;font-variant-numeric:tabular-nums}
+.agc details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.agc summary{cursor:pointer;font-size:14px;color:var(--ink-2);list-style:none}
+body:not(.en) .agc summary{font-size:16px}
+.agc summary::-webkit-details-marker{display:none}
+.agc summary::before{content:"+";display:inline-block;width:1em;color:var(--gold);font-weight:700}
+.agc details[open] summary::before{content:"−"}
+.agc .ex{margin-top:10px;display:grid;gap:8px}
+.agc .ex .a{font-family:var(--ar);font-size:19px;line-height:1.9;direction:rtl;text-align:right}
+.agc .ex .e{font-family:var(--en);font-size:14.5px;line-height:1.7;direction:ltr;text-align:left;color:var(--ink-2)}
+.agc .ex .src{font-size:12.5px;color:var(--ink-3)}
+body:not(.en) .agc .ex .src{font-size:14.5px}
+.agc .alt{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.8}
+body:not(.en) .agc .alt{font-family:var(--ar);font-size:17px}
+.agc .nt{font-size:13px;color:var(--ink-3);margin-top:8px;line-height:1.75}
+body:not(.en) .agc .nt{font-size:15.5px}
+.agc mark{background:var(--gold-soft);color:inherit;padding:0 2px;border-radius:2px}
+.dumb{display:grid;grid-template-columns:minmax(110px,170px) 1fr 92px;gap:8px 14px;align-items:center}
+.dumb .lb{font-family:var(--en);font-size:15px;direction:ltr;text-align:start;color:var(--ink)}
+body:not(.en) .dumb .lb{text-align:right}
+.dumb .lb small{font-family:var(--ar);font-size:15px;color:var(--ink-3);margin-inline-start:6px}
+.dumb .tr{position:relative;height:26px;cursor:default}
+.dumb .tr::before{content:"";position:absolute;inset-inline:0;top:50%;border-top:1px solid var(--line)}
+.dumb .tr .ln{position:absolute;top:calc(50% - 1px);height:2px;background:var(--bar-soft)}
+.dumb .tr .d{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;margin-inline-start:-6px;border-radius:50%;border:2px solid var(--slab)}
+.dumb .tr .d.o{background:var(--bar)}
+.dumb .tr .d.x{background:var(--gold)}
+.dumb .v{font-family:var(--en);font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:end;direction:ltr}
+.dumb .axis{grid-column:2;display:flex;justify-content:space-between;font-family:var(--en);font-size:11.5px;color:var(--ink-3);padding-top:4px}
+@media (max-width:640px){.dumb{grid-template-columns:96px 1fr 70px}.ag{grid-template-columns:1fr}}
+.ag-link{margin-top:22px}
 </style>
 </head>
 <body data-page="analysis">
@@ -155,6 +220,30 @@ body:not(.en) .method dd{font-size:19px;line-height:2}
       <button class="btn more" id="lexMore" data-t="lex_more"></button>
     </section>
 
+
+    <section class="sec" id="s-aranj">
+      <h2 data-t="h_ag"></h2>
+      <p class="lede" id="agLede"></p>
+      <div class="tiles" id="agTiles"></div>
+      <div class="fig" style="margin-top:20px">
+        <h3 data-t="f_ag"></h3>
+        <div class="legend"><span><i style="background:var(--gold)"></i><span data-t="lg_calque"></span></span><span><i style="background:var(--bar)"></i><span data-t="lg_arab"></span></span></div>
+        <div class="ag-tools"><input type="search" id="agQ" dir="auto" data-tp="ag_ph" aria-label="filter">
+          <span class="seg" role="group"><button data-s="rows" aria-pressed="true" data-t="ag_s_rows"></button><button data-s="page" aria-pressed="false" data-t="ag_s_page"></button><button data-s="calque" aria-pressed="false" data-t="ag_s_calque"></button></span></div>
+        <div class="ag" id="ag"></div>
+        <button class="btn more" id="agMore" data-t="ag_more"></button>
+        <p class="note" data-t="n_ag"></p>
+      </div>
+      <div class="fig" style="margin-top:20px">
+        <h3 data-t="f_nahda"></h3>
+        <p class="note" id="nahdaLede" style="margin:-8px 0 18px"></p>
+        <div class="legend"><span><i style="background:var(--bar)"></i><span data-t="lg_old"></span></span><span><i style="background:var(--gold)"></i><span data-t="lg_nahda"></span></span></div>
+        <div class="dumb" id="nahda"></div>
+        <p class="note" data-t="n_nahda"></p>
+      </div>
+      <p class="ag-link"><a class="btn" href="aranjiyya.html" data-t="ag_book"></a></p>
+    </section>
+
     <section class="sec">
       <h2 data-t="h_tbl"></h2>
       <p class="lede" data-t="p_tbl"></p>
@@ -170,6 +259,7 @@ body:not(.en) .method dd{font-size:19px;line-height:2}
         <dt data-t="m3t"></dt><dd data-t="m3"></dd>
         <dt data-t="m4t"></dt><dd data-t="m4"></dd>
         <dt data-t="m5t"></dt><dd data-t="m5"></dd>
+        <dt data-t="m6t"></dt><dd data-t="m6"></dd>
       </dl>
     </section>
   </div>
@@ -214,6 +304,26 @@ window.PAGE_T = {
     m2t: 'ردُّ الألفاظ إلى أصولها', m2: 'رُدّت الألفاظُ العربيّة إلى ألفاظها المعجميّة بأداة CAMeL Tools، بالنظر في سياق كلّ لفظ، ورُدّت الإنجليزيّة إلى جذورها بخوارزمية Porter.',
     m3t: 'التنوّع اللفظيّ', m3: 'نسبةُ الألفاظ المختلفة إلى جملة الألفاظ، محسوبةً على قطعٍ متتابعةٍ من ألف كلمة ثم مأخوذًا متوسّطُها، ليصحّ أن يُقاس الكتابُ القصير بالطويل. وتنوّعُ العربيّة فيه محسوبٌ على الألفاظ المعجميّة.',
     m4t: 'الارتباط', m4: 'معاملُ بيرسون بين عدد كلمات الأصل وعدد كلمات الترجمة في الرصائف كلّها من الكتاب الواحد.',
+    m6t: 'فوائدُ الرصائف على العرنجيّة', m6: 'عُدّت الرصائفُ من تراجم الإنجليز لكتب العرب التي ورد في ترجمتها اللفظُ الإنجليزيُّ كلمةً تامّة، ثم نُظر في أصلها العربيّ: أفيه المقابلُ العرنجيّ، بما يتّصل به من السوابق واللواحق؟ ثم استُخرجت الألفاظُ المعجميّة التي يكثر ورودها في تلك الرصائف على عادتها في الخزانة، بمقياس نسبة الأرجحيّة، فاخترنا منها ما يؤدّي المعنى، وعددنا الرصائفَ التي ورد فيها كلٌّ منها؛ فالعددُ آليّ، والاختيارُ نظر.',
+    h_ag: 'فوائدُ الرصائف على العَرَنجيّة',
+    ag_lede: (n, r) => `في كتاب «العرنجيّة» ألفاظٌ كثيرةٌ شاعت في كلام المعاصرين ترجمةً لألفاظ الإنجليز، وإلى جانب كلٍّ منها ما كانت العربُ تقوله في موضعه. فأخذنا من حواشيه ${n} لفظًا إنجليزيًّا، وتتبّعناها في تراجم الإنجليز لكتب العرب: فحيثما كتب المترجمُ اللفظَ الإنجليزيّ نظرنا في الأصل العربيّ، أفيه المقابلُ الذي يضعه المعاصرون أم غيرُه؟ وما الذي قالته العربُ مكانه؟ فكانت المواضعُ ${r}، وهذه حصيلتُها.`,
+    ag_t_words: 'لفظًا إنجليزيًّا من حواشي العرنجيّة', ag_t_rows: 'موضعًا كتب فيه المترجمُ أحدَها', ag_t_zero: 'لفظًا لم يرد مقابلُه العرنجيّ في أصولها قطّ', ag_t_med: 'وسيطُ ما يرد فيه المقابلُ العرنجيّ من المواضع',
+    f_ag: 'ما كتبه المترجم، وما في الأصل العربيّ', lg_calque: 'المقابلُ العرنجيّ', lg_arab: 'ما قالته العرب',
+    ag_ph: 'اقصُر على لفظٍ إنجليزيٍّ أو عربيّ…', ag_s_rows: 'بكثرة المواضع', ag_s_page: 'بترتيب الكتاب', ag_s_calque: 'بنصيب العرنجيّة', ag_more: 'زِدني',
+    ag_cq: 'عند المعاصرين:', ag_pg: p => `العرنجيّة، ص ${p}`,
+    ag_st: (n, c, k, p) => k ? `في ${n} رصيفةً كتب المترجمُ هذا اللفظ، فورد في أصلها العربيّ «${c}» في ${k.toLocaleString('en-US')} منها، أي ${p}.` : `في ${n} رصيفةً كتب المترجمُ هذا اللفظ، ولم يرد في أصلها العربيّ «${c}» مرّةً واحدة.`,
+    ag_ex: 'شاهدٌ من الخزانة', ag_alt: 'ومن بدائله في العرنجيّة:', ag_where: l => `وأكثرُ ما ورد فيه المقابلُ العرنجيّ من: ${l}.`,
+    ag_note_reflect: 'والانعكاسُ في كتاب المناظر انعكاسُ الضوء عن الأجسام الصقيلة، وهو معناه الحسّيّ؛ وإنما أنكرت العرنجيّةُ «يعكس» بمعنى يدلّ وينبئ.',
+    ag_note_challenge: 'والتحدّي في كلامهم تحدّي النبيّ قومَه بالمعجزة، والبِرازُ في الحرب؛ لا «التحدّيات» بمعنى الشدائد.',
+    ag_note_called: 'و«يُدعى» أكثرُ ما ورد في تاريخ الطبري، و«يقال له» أكثرُ منه في هذه المواضع أضعافًا.',
+    n_ag: 'المقابلاتُ تحت كلّ لفظٍ مختارةٌ ممّا يكثر ورودُه في تلك الرصائف، والعددُ عددُ الرصائف التي ورد فيها؛ وقد يجتمع لفظان في رصيفةٍ واحدة، وقد يرد اللفظُ فيها لغير المعنى المقصود. وإذا ضغطتَ على اللفظ الإنجليزيّ فتّشتَ عنه في الخزانة.',
+    f_nahda: 'بين المتقدّمين ومترجمي النهضة',
+    nahda_lede: (a, b) => `وفي الخزانة كتابان نقلهما عن الإنجليزيّة رجلان من أوائل مترجمي النهضة: ${a}، و${b}. فقابلنا ما وضعاه بإزاء هذه الألفاظ بما في أصول المتقدّمين، فعددنا كم مرّةً يرد المقابلُ العرنجيّ في كلّ مئة موضعٍ يرد فيه اللفظُ الإنجليزيّ.`,
+    nahda_b: b => `${b.tr} في «${b.t}» (${b.y}م)`,
+    lg_old: 'أصولُ المتقدّمين', lg_nahda: 'ترجمتا الشدياق والبستاني',
+    n_nahda: 'لا يُعرض إلا ما ورد في الترجمتين خمسَ عشرةَ مرّةً فصاعدًا. والكتابان قليلا الرصائف، فما فيهما أمارةٌ لا قضاء؛ غير أنها تشهد لما في العرنجيّة من أنّ التفرنج عريقٌ في عصر الترجمة، لا حادثٌ في السنين القريبة.',
+    nahda_tip: (w, c, o, x) => `<b dir="ltr">${w}</b> «${c}»<br>في أصول المتقدّمين: ${o}<br>في الترجمتين: ${x}<br>لكلّ مئة موضع`,
+    ag_book: 'إلى كتاب العرنجيّة وفوائده',
     m5t: 'معجمُ المقابلة', m5: 'معاملُ دايس: ضِعفُ عدد الرصائف التي اجتمع فيها اللفظان، مقسومًا على مجموع ما ورد فيه كلٌّ منهما. وأُقصيت حروفُ المعاني، وما غلب عليه أن يكون اسمَ علم.',
   },
   en: {
@@ -251,6 +361,26 @@ window.PAGE_T = {
     m2t: 'Lemmas and stems', m2: 'Arabic words were reduced to their dictionary lemmas with CAMeL Tools, taking each word’s context into account; English words were reduced to stems with the Porter algorithm.',
     m3t: 'Lexical variety', m3: 'The share of distinct words among all words, computed over consecutive windows of 1,000 words and averaged, so that short books and long ones can be compared. Arabic variety is computed on lemmas.',
     m4t: 'Correlation', m4: 'Pearson’s coefficient between the number of words in the original and in the translation, across all the pairs of a book.',
+    m6t: 'What Raṣāʾif adds to al-ʿAranjiyya', m6: 'We counted the pairs, among the English translations of Arabic books, whose English contains the word as a whole word, and looked in their Arabic for the modern calque, with whatever prefixes and suffixes attach to it. We then drew out the Arabic lemmas that occur in those pairs more often than their usual rate in the corpus, by log-likelihood, kept those that carry the meaning, and counted the pairs that contain each: the counts are mechanical, the choice is a reader’s.',
+    h_ag: 'What Raṣāʾif adds to al-ʿAranjiyya',
+    ag_lede: (n, r) => `The book al-ʿAranjiyya catalogues words and phrases that spread through modern Arabic as translations of English, and sets beside each what the Arabs used to say in its place. We took ${n} English words from its notes and followed them through the English translations of Arabic books: wherever the translator wrote the English word, we looked at the Arabic original. Does it hold the calque that modern writers set against that word, or something else? And what did the Arabs say instead? That came to ${r} passages; here is what they show.`,
+    ag_t_words: 'English words from the notes of al-ʿAranjiyya', ag_t_rows: 'passages where the translator wrote one of them', ag_t_zero: 'words whose modern calque never occurs in the originals', ag_t_med: 'median share of passages holding the calque',
+    f_ag: 'What the translator wrote, and what the Arabic original says', lg_calque: 'The modern calque', lg_arab: 'What the Arabs said',
+    ag_ph: 'Filter by an English or Arabic word…', ag_s_rows: 'Most passages', ag_s_page: 'Order of the book', ag_s_calque: 'Share of the calque', ag_more: 'Show more',
+    ag_cq: 'Modern calque:', ag_pg: p => `al-ʿAranjiyya, p. ${p}`,
+    ag_st: (n, c, k, p) => k ? `In ${n} pairs the translator wrote this word; the Arabic original has “${c}” in ${k.toLocaleString('en-US')} of them (${p}).` : `In ${n} pairs the translator wrote this word; the Arabic original never has “${c}”.`,
+    ag_ex: 'An example from the corpus', ag_alt: 'Alternatives given in al-ʿAranjiyya:', ag_where: l => `The calque occurs mostly in: ${l}.`,
+    ag_note_reflect: 'In Ibn al-Haytham’s Optics, inʿikās is the reflection of light from polished bodies, its literal sense; what al-ʿAranjiyya objects to is yaʿkis in the sense of “to indicate”.',
+    ag_note_challenge: 'In these texts taḥaddī is a prophet’s challenge to his people by a miracle, and birāz is single combat in war — not “challenges” in the sense of hardships.',
+    ag_note_called: 'Yudʿā occurs mostly in al-Ṭabarī’s History; yuqālu lahu is many times more frequent in these passages.',
+    n_ag: 'The equivalents under each word were chosen from the lemmas frequent in those pairs; the figure is the number of pairs that contain each. Two of them may share a pair, and a lemma may occur in a pair in another sense. Click the English word to search the corpus for it.',
+    f_nahda: 'The classical authors and the translators of the Nahḍa',
+    nahda_lede: (a, b) => `The corpus holds two books translated from English by two of the first translators of the Nahḍa: ${a}, and ${b}. We set what they wrote for these words against the classical originals, counting how often the modern calque appears for every hundred occurrences of the English word.`,
+    nahda_b: b => `${b.tr}’s “${b.t}” (${b.y})`,
+    lg_old: 'Classical originals', lg_nahda: 'al-Shidyāq and al-Bustānī',
+    n_nahda: 'Only words that occur at least fifteen times in the two translations are shown. The two books are short, so what they show is an indication, not a verdict; but it bears out al-ʿAranjiyya’s claim that this Europeanised Arabic is as old as the age of translation, not a thing of recent years.',
+    nahda_tip: (w, c, o, x) => `<b>${w}</b> “${c}”<br>Classical originals: ${o}<br>The two translations: ${x}<br>per hundred occurrences`,
+    ag_book: 'To the book al-ʿAranjiyya and its lessons',
     m5t: 'Lexicon', m5: 'The Dice coefficient: twice the number of pairs containing both words, divided by the sum of the pairs containing each. Function words, and words that are mostly proper names, are left out.',
   }
 };
@@ -353,6 +483,7 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
     }).join('');
 
     renderLex();
+    renderAg();
     renderTable();
   }
 
@@ -388,6 +519,67 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
     const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
     $('csvBtn').href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   }
+
+
+  // ── al-ʿAranjiyya weighed against the corpus
+  let G = null, agShown = 12, agSort = 'rows';
+  const pct = v => v == null ? '—' : (v * 100 < 1 && v > 0 ? fmt(v * 100, 1) : fmt(v * 100, v * 100 < 10 ? 1 : 0)) + (ar() ? '٪' : '%');
+  const bookName = s => { const b = D.books[s]; return b ? name(b) : s; };
+  function renderAg() {
+    if (!G || !D) return;
+    const I = G.items, rowsAll = I.reduce((s, i) => s + i.rows, 0), zero = I.filter(i => !i.calque_rows).length;
+    const shares = I.map(i => i.calque_share || 0).sort((a, b) => a - b), med = shares[Math.floor(shares.length / 2)];
+    $('agLede').textContent = t('ag_lede')(fmt(I.length), fmt(rowsAll));
+    tiles($('agTiles'), [[fmt(I.length), 'ag_t_words'], [fmt(rowsAll), 'ag_t_rows'], [fmt(zero), 'ag_t_zero'], [pct(med), 'ag_t_med']]);
+    const q = norm($('agQ').value || '');
+    let L = I.filter(i => !q || i.key.includes(q) || (i.en_rx || '').includes(q) || norm(i.calque).includes(q) || i.top.some(p => norm(p.shown).includes(q)));
+    L = L.slice().sort(agSort === 'page' ? (a, b) => a.page - b.page : agSort === 'calque' ? (a, b) => b.calque_share - a.calque_share || b.rows - a.rows : (a, b) => b.rows - a.rows);
+    const list = q ? L : L.slice(0, agShown);
+    $('ag').innerHTML = list.map(i => {
+      const word = i.word || i.key;
+      const picks = i.top.filter(p => p.rows > 0).slice(0, 5);
+      const ex = i.top.find(p => p.ex_ar);
+      const hl = s => { try { return esc(s).replace(new RegExp(i.en_rx, 'gi'), m => `<mark>${m}</mark>`); } catch (e) { return esc(s); } };
+      const where = i.calque_rows >= 5 && i.calque_in_books ? t('ag_where')(i.calque_in_books.slice(0, 3).map(([s, n]) => `${bookName(s)} (${fmt(n)})`).join(ar() ? '، ' : ', ')) : '';
+      const note = SITE.t('ag_note_' + i.key);
+      return `<article class="agc">
+        <div class="hd"><a class="w" href="index.html?q=${encodeURIComponent(word.split(' / ')[0])}" lang="en">${esc(word)}</a><a class="pg" href="aranjiyya.html">${esc(t('ag_pg')(fmt(i.page)))}</a></div>
+        <div class="cq">${esc(t('ag_cq'))} <q lang="ar">${esc(i.calque)}</q></div>
+        <p class="st">${esc(t('ag_st')(fmt(i.rows), i.calque, fmt(i.calque_rows), '\u2066' + pct(i.calque_share) + '\u2069'))}</p>
+        <div class="rb">
+          <span class="l cq-l" lang="ar">${esc(i.calque)}</span><span class="b cq-b${i.calque_rows ? '' : ' zero'}"><i style="--w:${(100 * (i.calque_share || 0)).toFixed(2)}%"></i></span><span class="n">${fmt(i.calque_rows)}</span>
+          ${picks.map(p => `<span class="l" lang="ar" title="${esc(p.shown)}">${esc(p.shown)}</span><span class="b"><i style="--w:${(100 * p.share).toFixed(2)}%"></i></span><span class="n">${fmt(p.rows)}</span>`).join('')}
+        </div>
+        <details><summary>${esc(t('ag_ex'))}</summary>
+          ${ex ? `<div class="ex"><div class="a" lang="ar">${esc(ex.ex_ar)}</div><div class="e" lang="en">${hl(ex.ex_en)}</div><div class="src">${esc(bookName(ex.ex_src))}</div></div>` : ''}
+          ${i.alts && i.alts !== '—' ? `<p class="alt">${esc(t('ag_alt'))} <span lang="ar">${esc(i.alts)}</span></p>` : ''}
+          ${where || (note && note !== 'ag_note_' + i.key) ? `<p class="nt">${esc([note && note !== 'ag_note_' + i.key ? note : '', where].filter(Boolean).join(' '))}</p>` : ''}
+        </details></article>`;
+    }).join('');
+    $('agMore').hidden = !!q || agShown >= L.length;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === agSort));
+
+    // the classical authors against the translators of the Nahda
+    const X = Object.values(D.books).filter(b => b.dir === 'xx').sort((a, b) => (+a.tr_year || 0) - (+b.tr_year || 0));
+    if (X.length >= 2) $('nahdaLede').textContent = t('nahda_lede')(...X.slice(0, 2).map(b => t('nahda_b')({ tr: trn(b), t: name(b), y: b.tr_year })));
+    const N = I.filter(i => i.xx_hits >= 15).map(i => ({ i, o: 100 * i.calque_tok_in / i.en_hits, x: 100 * i.xx_calque_tok / i.xx_hits }))
+      .sort((a, b) => b.x - a.x || b.o - a.o);
+    const mx = Math.max(10, Math.ceil(Math.max(...N.map(n => Math.max(n.o, n.x))) / 10) * 10);
+    $('nahda').innerHTML = N.map((n, k) => {
+      const w = n.i.word || n.i.key;
+      const a = 100 * n.o / mx, b = 100 * n.x / mx;
+      return `<div class="lb"><span lang="en">${esc(w)}</span><small lang="ar">${esc(n.i.calque)}</small></div>
+        <div class="tr" data-k="${k}"><span class="ln" style="inset-inline-start:${Math.min(a, b).toFixed(2)}%;width:${Math.abs(b - a).toFixed(2)}%"></span>
+          <span class="d o" style="inset-inline-start:${a.toFixed(2)}%"></span><span class="d x" style="inset-inline-start:${b.toFixed(2)}%"></span></div>
+        <div class="v">${fmt(n.o, 1)} · ${fmt(n.x, 1)}</div>`;
+    }).join('') + `<div></div><div class="axis"><span>0</span><span>${fmt(mx / 2)}</span><span>${fmt(mx)}</span></div><div></div>`;
+    $('nahda').querySelectorAll('.tr').forEach(el => bindTip(el, () => { const n = N[+el.dataset.k], w = n.i.word || n.i.key;
+      return t('nahda_tip')(esc(w), esc(n.i.calque), fmt(n.o, 1), fmt(n.x, 1)); }));
+  }
+  $('agQ').addEventListener('input', renderAg);
+  $('agMore').addEventListener('click', () => { agShown += 12; renderAg(); });
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { agSort = b.dataset.s; renderAg(); }));
+  fetch('aranj-stats.json').then(r => r.json()).then(j => { G = j; renderAg(); }).catch(() => { $('s-aranj').hidden = true; });
 
   window.onSiteLang = () => render();
   fetch('stats.json').then(r => r.json()).then(j => { D = j; $('loading').hidden = true; $('content').hidden = false; render(); })

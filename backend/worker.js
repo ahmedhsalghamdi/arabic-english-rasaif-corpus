@@ -186,7 +186,7 @@ export default {
       if (path === '/read') {
         const source = url.searchParams.get('source') || '';
         const from = Math.max(1, parseInt(url.searchParams.get('from') || '1') || 1);
-        const n = Math.min(200, Math.max(1, parseInt(url.searchParams.get('n') || '40') || 40));
+        const n = Math.min(40, Math.max(1, parseInt(url.searchParams.get('n') || '20') || 20));   // a leaf at most: the book is read a page at a time, never handed over whole
         const { results } = await db.prepare('SELECT seq, ar, en FROM pairs WHERE source = ? AND seq >= ? ORDER BY seq LIMIT ?').bind(source, from, n).all();
         const total = await db.prepare('SELECT n FROM books WHERE source = ?').bind(source).first('n');
         return cors(JSON.stringify({ source, from, total: total || 0, rows: results }), 200, origin, 86400);
