@@ -13,7 +13,7 @@
           foot: 'الرصائف، خزانةُ التراجم', foot_r: 'قامَ عليها الترجمانُ أحمد بن حسن الغامدي' },
     en: { site: 'Raṣāʾif', sub: 'A Corpus of Translations', nav_search: 'Search', nav_analysis: 'Analysis', nav_lataif: 'Laṭāʾif al-Raṣāʾif',
           nav_about: 'About', nav_cite: 'How to Cite', nav_aranjiyya: 'al-ʿAranjiyya', night: 'Night reading', toggle: 'العربية',
-          foot: 'Raṣāʾif — a corpus of translations', foot_r: 'Curated by al-Turjumān Ahmed ibn Hasan Al-Ghamdi' }
+          foot: 'Raṣāʾif — a corpus of translations', foot_r: 'Curated by al-Turjumān Ahmed Hasan Al-Ghamdi' }
   };
   const NAV = [['index.html', 'search'], ['analysis.html', 'analysis'], ['lataif.html', 'lataif'], ['about.html', 'about'], ['cite.html', 'cite'], ['aranjiyya.html', 'aranjiyya']];
   const page = document.body.dataset.page || '';

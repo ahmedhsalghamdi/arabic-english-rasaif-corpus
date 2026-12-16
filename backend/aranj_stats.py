@@ -66,6 +66,49 @@ T = [
  ('challenge',   r'\bchallenges?\b',                    P('تحدي','تحديات'), 'تحدٍّ', 'الخطوب، الشدائد، المحن', 111),
 # ('attitude',    r'\battitudes?\b',                     P('موقف'), 'موقف', 'حالٌ، شأنٌ، تغيّر له', 158),
  ('plan',        r'\bplan(?:s|ned|ning)?\b',            P('خطه','خطط','يخطط','تخطيط'), 'خُطّة، يخطّط', 'التدبير، الكيد، المكر، الحيلة', 131),
+ # ── more of the book's entries, read as a jurist reads: each with the English that calls it up
+ ('despite',     r'\b(?:despite|in spite of|notwithstanding)\b', re.compile(r'بالرغم|\bرغم\b|\bبرغم\b'), 'بالرغم من', 'على، مع، وإنْ', 54),
+ ('regarding',   r'\b(?:regarding|concerning|with regard to|in relation to)\b', re.compile(r'فيما يتعلق|بخصوص|\bبشان\b'), 'فيما يتعلّق بـ، بخصوص', 'في، عن، الباء', 54),
+ ('eachother',   r'\b(?:each other|one another)\b',     re.compile(r'بعض(?:هم|ها|نا|كم|هن) البعض'), 'بعضهم البعض', 'تفاعَلوا: تشاوروا، تعاونوا', 66),
+ ('exception',   r'\bexception(?:al|ally|s)?\b',         P('استثنايي','استثناييه','استثناييا'), 'استثنائيّ', 'عجيب، فذّ، نسيج وحده، إلا في الأقلّ', 80),
+ ('family',      r'\b(?:family members|members of (?:his|her|their|my|the|our) (?:family|household))\b', P('افراد','اعضاء'), 'أفراد الأسرة', 'أهله، أهل بيته', 82),
+ #('spirit',      r'\bspirit of\b',                      P('روح'), 'روح كذا', 'العصبيّة، الهمّة، المقاصد', 84),
+ ('consequently',r'\b(?:consequently|therefore|thus|hence|as a result)\b', re.compile(r'بالتالي'), 'وبالتالي', 'الفاء، لذلك، ولهذا', 101),
+ ('study',       r'\bstud(?:y|ies|ied)\b',               P('دراسه','دراسات'), 'دراسة', 'النظر، البحث، التحقيق، الطلب', 102),
+ ('objective',   r'\b(?:objective(?:ly)?|impartial(?:ly)?)\b', P('موضوعي','موضوعيه','موضوعيا'), 'موضوعيّ', 'منصف، يعدل، لا يحكّم هواه', 103),
+ ('enjoy',       r'\benjoy(?:s|ed|ing)?\b',              P('يتمتع','تمتع','تتمتع','يتمتعون','متمتع'), 'يتمتّع بـ', 'له، اجتمع له، نعِم', 104),
+ #('sorry',       r'\bsorry\b',                          P('اسف','اسفه','اسفون'), 'أنا آسف', 'معذرة، أعتذر، أسِفت', 105),
+ ('lady',        r'\blad(?:y|ies)\b',                   P('سيده','سيدات'), 'السيّدة', 'امرأة، نسوة، الحُرّة', 105),
+ ('extremist',   r'\b(?:extremists?|extremism|fanatic(?:s|al|ism)?)\b', P('متطرف','متطرفين','تطرف','متطرفه'), 'متطرّف', 'الغلوّ، الغلاة، المتنطّعون', 106),
+ ('control',     r'\bcontrol(?:s|led|ling)?\b',          P('سيطره','يسيطر','سيطر','تسيطر'), 'السيطرة', 'مَلَك أمره، غلب، استولى', 107),
+ ('professional',r'\bprofessional(?:s|ly)?\b',           P('محترف','محترفين','احترافي','احترافيه'), 'محترف', 'حاذق، بارع، متقن', 108),
+ #('superficial', r'\bsuperficial(?:ly)?\b',              P('سطحي','سطحيه','سطحيا'), 'سطحيّ', 'لا يعلم إلا ظاهرها', 108),
+ ('indicate',    r'\bindicat(?:e|es|ed|ing|ion|ions|or)\b', P('مؤشر','مؤشرات','يشير','تشير'), 'يشير إلى، مؤشّر', 'دلّ على، علامة، أمارة، آية', 109),
+ #('field',       r'\bfields? of\b',                     re.compile(r'\b(?:ال|في |و)?(?:حقل|مجال)\b'), 'حقل، مجال', 'علم، فنّ، باب', 109),
+ ('humanity',    r'\b(?:humanity|mankind|humankind)\b', P('انسانيه','بشريه'), 'الإنسانيّة، البشريّة', 'الناس، الخلق، بنو آدم', 110),
+ ('lesson',      r'\blessons?\b',                       P('درس','دروس'), 'درس', 'العبرة، العظة، اعتبر', 110),
+ ('healthy',     r'\bhealthy\b',                        P('صحي','صحيه'), 'صحّيّ', 'حسن، نافع، سليم، سويّ', 112),
+ ('late',        r'\b(?:late|delayed|took a long time)\b', P('متاخر','متاخرا','متاخره'), 'متأخّر', 'أبطأ', 123),
+ ('finish',      r'\bfinish(?:ed|es|ing)?\b',            V('انتهي','انتهوا','انتهت','ينتهي'), 'انتهى من', 'فرغ، قضى، استتمّ', 124),
+ ('instructions',r'\binstructions?\b',                  P('تعليمات'), 'تعليمات', 'أمر، أوصى، عهد إليه', 154),
+ #('otherwords',  r'\bin other words\b',                 re.compile(r'بعباره اخري|بكلمات اخري|بمعني اخر'), 'بعبارة أخرى', 'أي، والمعنى، يريد', 155),
+ ('turnedaway',  r'\bturned away\b',                    re.compile(r'بعيدا'), 'استدار بعيدًا', 'تولّى، أعرض، انصرف', 148),
+ ('main',        r'\b(?:main|principal|chief)\b',       P('رييسي','رييسيه'), 'رئيسيّ', 'الإضافة: أكابر، أكبر، رأس، أمّ', 142),
+ ('actually',    r'\b(?:literally|actually|in fact|in reality)\b', re.compile(r'حرفيا|فعليا|في الحقيقه|في الواقع'), 'فعليًّا، في الحقيقة', 'القسم، لام التوكيد، إنّ', 141),
+ #('worth',       r'\b(?:worth (?:mentioning|noting)|it is worth)\b', re.compile(r'جدير بالذكر|الجدير بالذكر'), 'جديرٌ بالذكر', 'اعلم، تأمّل', 142),
+ ('criticism',   r'\bcritici(?:sm|sms|se|sed|ze|zed)\b', P('انتقاد','انتقادات','انتقد'), 'انتقاد', 'عاب، ذمّ، طعن، لمز', 143),
+ #('causative',   r'\bmade (?:him|her|them|me|us|people) (?:laugh|cry|weep|sleep|forget|happy|sad|leave|die|go|come)\b', re.compile(r'\bجعل(?:ه|ها|هم|ني|نا) ي'), 'جعله يضحك', 'أضحكه، أبكاه، أنساه، أخرجه', 65),
+ ('bepatient',   r'\bbe (?:patient|honest|truthful|content|kind|careful|grateful)\b', re.compile(r'\bكن(?:وا)? (?:صابر|صادق|راضي|حذر|شاكر)'), 'كُن صابرًا', 'اصبر، اصدق، ارضَ، اشكر', 64),
+ ('duration',    r'\bfor (?:two|three|four|five|six|seven|ten|several|many|some) (?:days|nights|years|months|weeks)\b', re.compile(r'\b(?:لمده|لفتره)\b'), 'لمدّة يومين', 'الظرف: ليلتين، ثلاث ليال، أيّامًا', 52),
+ ('moreadj',     r'\bmore (?:important|beautiful|difficult|merciful|severe|knowledgeable|intelligent|dangerous)\b', re.compile(r'\bاكثر (?:ال)?(?:اهميه|جمالا|صعوبه|رحمه|شده|ذكاء|خطوره)'), 'أكثر أهمّيّة', 'أهمّ، أجمل، أصعب، أرحم، أشدّ', 64),
+ ('material',    r'\b(?:silk|golden|gold|silver|wooden|iron|woollen) (?:garment|ring|rings|robe|robes|vessel|vessels|cup|plate|bowl|dish|chain)\b', P('حريري','ذهبي','فضي','خشبي','حديدي','صوفي','حريريه','ذهبيه','فضيه','خشبيه'), 'خاتم ذهبيّ', 'خاتم ذهب، آنية فضّة، قدح خشب', 52),
+ #('dream',       r'\bdream(?:s|ed)? of\b',              P('حلم','يحلم','احلام'), 'يحلم بـ', 'يطمع، أمنيّة، مطمع', 83),
+ #('trend',       r'\btrends?\b|\bcurrents? of\b|\bschools? of thought\b', P('اتجاه','اتجاهات','تيار','تيارات'), 'اتّجاه، تيّار', 'مذهب، نهج، طريقة', 89),
+ ('harmony',     r'\bharmon(?:y|ious|ize)\b|\bin tune with\b', P('تناغم','انسجام','منسجم'), 'تناغُم، انسجام', 'التوافق، الاتفاق، الموافقة', 90),
+ ('personality', r'\bpersonalit(?:y|ies)\b|\bcharacter\b', P('شخصيه','شخصيات'), 'شخصيّة', 'نفس، طبع، أخلاق', 92),
+ #('teachings',   r'\bteachings\b',                      P('تعاليم'), 'تعاليم', 'السنّة، الهدي، الشرع', 93),
+ ('humble',      r'\b(?:humble|modest)\b',              P('متواضع','متواضعه'), 'متواضع', 'يسير، زهيد، قليل، خامل', 94),
+ ('simple',      r'\bsimple\b',                         P('بسيط','بسيطه'), 'بسيط', 'يسير، سهل، ساذج', 95),
 ]
 
 STOPLEX = set('و ف ب ل ال _ x ك'.split())
@@ -96,6 +139,7 @@ def g2(a, b, c_, d_):   # a: count in subset, b: count in rest; c_: subset size,
     return 2 * s
 
 out = []
+DRILLS = {}
 for key, en_rx, ar_rx, calque, alts, page in T:
     erx = re.compile(en_rx)
     sub, books_hit = [], Counter()
@@ -130,8 +174,27 @@ for key, en_rx, ar_rx, calque, alts, page in T:
             ex = min(good, key=lambda s_: len(s_[1]) + len(s_[4]) / 2)
             p.update({'ex_ar': ex[1][:420], 'ex_en': ex[4][:520], 'ex_src': ex[0]})
         picks.append(p)
+    if not PICK.get(key) and n:
+        tok_sub = Counter(t for s_ in sub for t in s_[3].split() if t not in STOPLEX); n_tok = sum(tok_sub.values()) or 1
+        sc = Counter(); [sc.update(set(t for t in s_[3].split() if t not in STOPLEX)) for s_ in sub]
+        auto = sorted(((g2(a, AR_DIR_TOK[l] - a, n_tok, LEX_N - n_tok), l) for l, a in tok_sub.items()
+                       if sc[l] >= 3 and a / n_tok > (AR_DIR_TOK[l] - a + 1) / (LEX_N - n_tok)), reverse=True)[:12]
+        for _, l in auto:
+            picks.append({'lemma': l, 'shown': l, 'rows': sc[l], 'share': round(sc[l] / n, 4), 'auto': True})
     picks.sort(key=lambda p: -p['rows'])
     top = picks
+    # exercises: short pairs whose Arabic says it without the calque, and holds one of the chosen equivalents
+    keep = [p for p in PICK.get(key, []) if not p[0].startswith('~')]
+    drill, seen_books = [], Counter()
+    for s_ in sorted(sub, key=lambda s_: (len(s_[2].split()), s_[0])):
+        if not (6 <= len(s_[2].split()) <= 26 and len(s_[4].split()) <= 45) or has_calque(ar_rx, s_[2]): continue
+        lem = next((p for p in keep if p[0] in s_[3].split()), None)
+        if keep and not lem: continue
+        if seen_books[s_[0]] >= 2: continue
+        seen_books[s_[0]] += 1
+        drill.append({'ar': s_[1], 'en': s_[4], 'src': s_[0], 'shown': lem[1] if lem else '', 'hi': [i for i, t in enumerate(s_[3].split()) if lem and t == lem[0]]})
+        if len(drill) >= 10: break
+    DRILLS[key] = drill
     out.append({'key': key, 'en_rx': en_rx, 'calque': calque, 'alts': alts, 'page': page,
                 'rows': n, 'en_hits': en_hits, 'en_pm': round(en_hits / EN_TOTAL * 1e6, 1),
                 'calque_rows': calq_in, 'calque_share': round(calq_in / n, 4) if n else None,
@@ -144,4 +207,5 @@ for key, en_rx, ar_rx, calque, alts, page in T:
 
 W = json.load(open('/home/claude/build/aranj_words.json'))
 for it in out: it['word'] = W.get(it['key'], it['key'])
+json.dump(DRILLS, open(OUT.replace('aranj-stats.json', 'aranj-drills.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'ar_words': AR_TOTAL, 'en_words': EN_TOTAL, 'items': out}, open(OUT, 'w'), ensure_ascii=False)

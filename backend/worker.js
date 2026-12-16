@@ -204,7 +204,7 @@ export default {
         const lang = ['ar', 'en'].includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'both';
         const mode = ['any', 'phrase'].includes(url.searchParams.get('mode')) ? url.searchParams.get('mode') : 'all';
         const morph = url.searchParams.get('morph') === '1';
-        const page = Math.min(400, Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1));
+        const page = Math.max(1, parseInt(url.searchParams.get('page') || '1') || 1);   // every page of the results can be reached
         let books = (url.searchParams.get('books') || '').split('|').filter(Boolean).slice(0, 200);
         const dir = url.searchParams.get('dir');            // ar | xx | (empty = both)
         if (dir === 'ar' || dir === 'xx') {
