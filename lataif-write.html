@@ -542,7 +542,7 @@ function esc(t) {
   return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
-loadAdminPosts();
+if (SECRET) loadAdminPosts();
 </script>
 <script>
 window.PAGE_T = { ar: { title: 'كِتابةُ اللَّطائف', subtitle: 'ما تكتبه هنا يُنشر في «لطائف الرصائف».' },
