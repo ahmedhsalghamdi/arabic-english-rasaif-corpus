@@ -140,7 +140,7 @@ body.en .searchform input{font-family:var(--en)}
       <div class="og og-dir"><span class="ol" data-t="x_o_dir"></span>
         <div class="seg" id="dirSeg" role="group">
           <button type="button" data-v="ar" aria-pressed="true" data-t="x_dir_ar"></button>
-          <button type="button" data-v="xx" aria-pressed="true" data-t="x_dir_xx"></button>
+          <button type="button" data-v="xx" aria-pressed="false" data-t="x_dir_xx"></button>
         </div></div>
       <div class="og"><label class="ol" for="langSel" data-t="x_o_lang"></label>
         <select id="langSel">
@@ -1355,7 +1355,7 @@ const BOOK_INFO = {
 
 
 const S = { lang: (()=>{try{return localStorage.getItem('rasaif_lang')||'ar'}catch(e){return 'ar'}})(),
-  mode:'all', dirs:new Set(['ar','xx']), only:null, cent:null, facets:[], showAllF:false, view:'pairs', page:1, books:[], hits:[], total:0, state:'idle' };
+  mode:'all', dirs:new Set(['ar']), only:null, cent:null, facets:[], showAllF:false, view:'pairs', page:1, books:[], hits:[], total:0, state:'idle' };
 const $ = id => document.getElementById(id);
 const t = k => (UI_NEW[S.lang][k] ?? UI_SITE[S.lang][k] ?? UI[S.lang][k] ?? UI.en[k] ?? k);
 const fmt = n => Number(n).toLocaleString('en-US');
@@ -1914,6 +1914,9 @@ document.addEventListener('keydown', e => {
   const p = new URLSearchParams(location.search);
   $('q').value = p.get('q') || '';
   if (p.get('morph') === '1') $('morph').checked = true;   // links from the statistics page search by derivation
+  // the Arabic translations of European books are searched only when asked for: by the reader, or by a link with dir=all or dir=xx
+  if (p.get('dir') === 'all' || p.get('dir') === 'xx') { S.dirs = new Set(p.get('dir') === 'all' ? ['ar','xx'] : ['xx']);
+    document.querySelectorAll('#dirSeg button').forEach(b => b.setAttribute('aria-pressed', S.dirs.has(b.dataset.v))); }
   applyLang();
   await loadBooks();
   if (p.get('book')) openReader(p.get('book'), +p.get('at') || 1);

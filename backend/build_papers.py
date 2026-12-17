@@ -8,6 +8,8 @@ sys.path.insert(0, '/home/claude/build')
 OUT = sys.argv[1]
 H = json.load(open('/home/claude/build/calque_hits.json'))
 A = json.load(open('/home/claude/build/anach_hits.json'))
+import sqlite3
+DBC = sqlite3.connect('/home/claude/build/.wrangler/state/v3/d1/miniflare-D1DatabaseObject/0c21a280f8948177574d558e3463b0c7de8f190e274a19310e880b2dc64134e1.sqlite')
 C = json.load(open('/home/claude/build/colloc_hits.json'))
 D = re.compile(r'[\u064B-\u0652\u0640]')
 
@@ -61,27 +63,46 @@ ANACH = [
       old=('الرضا بالقَسْم', 'contentment with one’s lot'), late=('اليقينُ والاعتقاد', 'conviction')),
  dict(word='حكومة', en='government', src=('A', 'hukuma', [0]), ar_rx='حكومة', en_rx=r'government', paper=False,
       old=('الحُكمُ بين الخصمين', 'judging between two parties'), late=('القائمون بأمر البلاد', 'a government')),
- dict(word='تقليد', en='tradition', src=('A', 'tawarikh', [11]), ar_rx='التّ?قليد', en_rx=r'tradition', paper=False,
-      old=('اتّباعُ المجتهد من غير نظر', 'following an authority without inquiry'), late=('ما يتوارثه القومُ من العادات', 'tradition, custom')),
  dict(word='تجاهَل', en='ignored', src=('H', 'ignore', [0]), ar_rx='تَ?جَ?ا', en_rx=r'ignored', paper=False,
       old=('أظهر الجهلَ وهو عالم', 'feigned ignorance'), late=('أعرض عنه', 'ignored')),
  dict(word='إضافيّة', en='additional', src=('H', 'additional', [0]), ar_rx='إضافي', en_rx=r'additional', paper=False,
       old=('نِسبيّة', 'relative'), late=('زائدة', 'additional')),
- dict(word='المشاعر', en='feelings', src=('H', 'feelings', [2]), ar_rx='ومشاعره', en_rx=r'feelings', paper=False,
-      old=('الحواسّ', 'the senses'), late=('العواطف', 'feelings')),
+# rows chosen by id. n counts every row where the word stands against that rendering, all read; with found=True, only the rows found to carry the later sense
+ dict(word='الضمير', en='conscience', src=('ID', [16464, 15947, 16479]), ar_rx='ضمير|ضمائر|ضماير', en_rx=r'conscience', paper=False, n=(15, 5),
+      old=('ما يُضمره المرءُ في نفسه ويُسرّه', 'what one keeps hidden in one’s mind'), late=('الوازعُ الذي يميّز به المرءُ الخيرَ من الشرّ', 'conscience, the moral sense')),
+ dict(word='خريطة', en='map', src=('ID', [52720, 157484]), ar_rx='خرائط|خريطة', en_rx=r'maps?', paper=False, n=(2, 2),
+      old=('وعاءٌ من جلدٍ أو نحوه يُشرَج على ما فيه', 'a leather bag tied at the mouth'), late=('رسمُ البلاد وطرقها', 'a map')),
+ dict(word='جيب', en='pocket', src=('ID', [9866, 15448]), ar_rx='جيب', en_rx=r'pocket', paper=False, n=(6, 6),
+      old=('طوقُ القميص وفتحتُه عند العنق والصدر', 'the opening of a shirt at the neck and breast'), late=('كيسٌ يُخاط في الثوب', 'a pocket sewn into a garment')),
+ dict(word='عُمّال', en='workers', src=('ID', [9221, 130843]), ar_rx='العمال', en_rx=r'workers?', paper=False, n=(3, 2), found=True,
+      old=('الولاةُ وجُباةُ المال، واحدُهم عامل', 'governors and revenue officials'), late=('الأُجَراءُ وأهلُ المِهَن', 'labourers, workers')),
+ dict(word='الهندسة', en='engineering', src=('ID', [12069]), ar_rx='هندسة', en_rx=r'engineer', paper=False, n=(1, 1), found=True,
+      old=('علمُ المقادير والأشكال', 'geometry'), late=('صناعةُ البناء والآلات', 'engineering')),
+ dict(word='الكيمياء', en='chemistry', src=('ID', [115014]), ar_rx='الكيمياء', en_rx=r'chemistry', paper=False, n=(1, 1),
+      old=('صنعةُ قلب المعادن ذهبًا وفضّة', 'alchemy, the art of turning metals into gold and silver'), late=('علمُ العناصر وتركيبها', 'chemistry')),
+ dict(word='إقطاع', en='feudal grants', src=('ID', [21539]), ar_rx='إقطاع', en_rx=r'feudal', paper=False, n=(1, 1),
+      old=('ما يُقطعه السلطانُ الجنديَّ من أرضٍ أو خراجٍ رزقًا له', 'land or revenue assigned by the ruler to a soldier as his pay'), late=('نظامُ الإقطاع عند الإفرنج', 'the feudal system of Europe')),
+ dict(word='سُفرة', en='dining table', src=('ID', [18298]), ar_rx='سفرت|السفرة', en_rx=r'table', paper=False, n=(1, 1), found=True,
+      old=('ما يُبسط من جلدٍ ونحوه ليوضع عليه الطعام', 'a leather mat spread for food'), late=('المائدة', 'a dining table')),
+ dict(word='تفرّج', en='delighted in looking', src=('ID', [77739]), ar_rx='تفرج', en_rx=r'delighted in looking', paper=False, n=(1, 1), found=True,
+      old=('انفرج وانكشف', 'parted; was relieved'), late=('نظر إلى ما يُلهيه', 'watched a spectacle for amusement')),
 ]
 COUNTS = {'ghada': 'lunch', 'himar': 'zebra', 'fail': 'fail', 'conviction': 'conviction'}
 anach = []
 for a in ANACH:
-    s, k, idx = a['src']
-    pool = H[k] if s == 'H' else A[k]
+    s, k, *idx = a['src']; idx = idx[0] if idx else None
+    if s == 'ID':
+        pool = [dict(zip(('src', 'ar', 'en'), DBC.execute('select source, ar, en from pairs where id=?', (i,)).fetchone()), seq=None) for i in k]; idx = range(len(pool))
+    else: pool = H[k] if s == 'H' else A[k]
     exs = [ex(pool[i], a['ar_rx'], a['en_rx']) for i in idx]
     # counted only where every such row was read: غداء (one row is غدًا, tomorrow), حمار الوحش, الفشل, القناعة
-    keep = {'ghada': [i for i in range(len(pool)) if i != 6], 'himar': list(range(len(pool))), 'fail': list(range(len(pool))), 'conviction': list(range(len(pool)))}.get(k)
+    keep = {'ghada': [i for i in range(len(pool)) if i != 6], 'himar': list(range(len(pool))), 'fail': list(range(len(pool))), 'conviction': list(range(len(pool)))}.get(k) if s != 'ID' else None
     books = sorted(set(pool[i]['src'] for i in keep)) if keep else []
     n = len(keep) if keep else None
+    nb = len(books) if n else None
+    if a.get('n'): n, nb = a['n']
     anach.append({'word': a['word'], 'en': a['en'], 'paper': a['paper'], 'old_ar': a['old'][0], 'old_en': a['old'][1],
-                  'late_ar': a['late'][0], 'late_en': a['late'][1], 'n': n, 'n_books': len(books) if n else None, 'ex': exs})
+                  'late_ar': a['late'][0], 'late_en': a['late'][1], 'n': n, 'n_books': nb, 'found': bool(a.get('found')), 'ex': exs})
 
 # ── 2. English collocations in the Nahḍa translations: what the translator wrote, and what Arabic now writes
 COLL = [

@@ -10,6 +10,7 @@
 "late_en": "a plan",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "وهو من قول الأفوه الأودي في قصيدةٍ أولها: يا بَنيِ هَاجَرَ سَاءَتْ ⟦خُطَّةُ⟧ … أَنْ تَرُومُوا النِّصْفَ مِنَّا وَمَحَارْ فقال فيها: فَتَرى الطَّيْرَ على آثارِنَا … رَأىَ عَيْنٍ ثِقَةً أَنْ سَتُمارُ",
@@ -29,6 +30,7 @@
 "late_en": "the midday meal",
 "n": 30,
 "n_books": 10,
+"found": false,
 "ex": [
 {
 "ar": "غير أنه إذا كان في ⟦غداة⟧ كل جمعة حمل معه منديلا فيه جردقتان، وقطع لحم سكباج مبرّد، وقطع جبن، وزيتونات، وصرة فيها ملح، وأخرى فيها أشنان وأربع بيضات ليس منها بدّ، ومعه خلال.",
@@ -54,6 +56,7 @@
 "late_en": "the striped zebra",
 "n": 10,
 "n_books": 1,
+"found": false,
 "ex": [
 {
 "ar": "… فَمِنَّا الْـمُحْرِمُ وَمِنَّا غَيْرُ الْـمُحْرِمِ، إِذْ بَصُرْتُ بِأَصْحَابِي يَتَرَاءَوْنَ شَيْئًا، فَنَظَرْتُ فَإِذَا ⟦حِمَارُ⟧ وَحْشٍ. فَأَسْرَجْتُ فَرَسِي وَأَخَذْتُ رُمْحِي، ثُمَّ رَكِبْتُ، فَسَقَطَ مِنِّي سَوْطِي، فَقُلْتُ لأَصْحَابِي …",
@@ -73,6 +76,7 @@
 "late_en": "a state",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "فلما مات الحجاج وقام سليمان، قال الفرزدق: لئن نفّر الحجّاج آل معتّب... لقوا ⟦دولة⟧ كان العدوّ يدالها لقد أصبح الأحياء منهم أذلة... وموتاهم في النّار كلحا سبالها",
@@ -92,6 +96,7 @@
 "late_en": "a despot",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "لابن هبيرة يوصي ابنه : وأوصى ابن هبيرة ولده فقال: لا تكن أول مشير، وإياك والهوى والرأي الفطير. ولا تشيرنّ على ⟦مستبد⟧ [ولا على وغد ولا على مسكون ولا على لجوج، وخف الله في موافقة هوى المستشير]، فإن التماس موافقته لؤم، والاستماع منه خيانة.",
@@ -111,6 +116,7 @@
 "late_en": "a list",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "فكتب إلي: «الخصال التي تدعو إلى ذلك كثيرة، وهي ⟦قائمة⟧ معروفة من ذلك سرعة امتلاء البالوعة، وما في تنقيتها من شدة المؤنة، ومن ذلك أن الإقدام إذا كثرت، كثر المشي على ظهور السطوح المطيّنة، وعلى أرض البيوت المجصّصة، والصعود على الدرج الكثيرة.",
@@ -130,6 +136,7 @@
 "late_en": "a community, a society",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "ثمّ المعتدلون والمتّخذون البيوت للمأوى قد يتكاثرون في البسيط الواحد بحيث يتناكرون ولا يتعارفون فيخشون طرق بعضهم بعضا بياتا فيحتاجون إلى حفظ ⟦مجتمعهم⟧ بإدارة ماء أو أسوار تحوطهم",
@@ -149,6 +156,7 @@
 "late_en": "failure",
 "n": 6,
 "n_books": 5,
+"found": false,
 "ex": [
 {
 "ar": "قيل لأكثم بن صيفيّ: صف لنا العمل في الحرب. قال أقلّوا الخلاف على أمراتكم، فلا جماعة لمن اختلف عليه. واعلموا أن كثرة الصياح من ⟦الفشل⟧؛ فتثبّتوا؛ فإن أحزم الفريقين الرّكين.",
@@ -174,6 +182,7 @@
 "late_en": "conviction",
 "n": 4,
 "n_books": 2,
+"found": false,
 "ex": [
 {
 "ar": "… اعلم أنَّ الموثق بمودته قليل، وقد صار اليوم المعتمد عليه في صحَّة العقدة، وفي كرم الغيب والعشرة، عنقاء مُغْرِبٍ. ولا أعلم الكبريت الأحمر إلا أوجد منه. وإني لأظنُّ ⟦القناعة⟧ أكثر منه. وما أكثر من جعل انقطاع سببه وضعف طمعه لانقطاع سببه قناعةً.",
@@ -199,31 +208,13 @@
 "late_en": "a government",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "وقال النبي صلّى الله عليه وآله وسلّم: «عدل ساعة في ⟦حكومة⟧ خير من عبادة ستين سنة». وقال صلّى الله عليه وآله وسلّم: كلّكم راع، وكلّ راع مسئول عن رعيته.",
 "en": "The Prophet, may God’s blessing and peace be upon him, said, “Being just for one hour in ⟦government⟧ is better than worshiping for sixty years.” And he said, may God’s blessing and peace be upon him, “Each of you is a shepherd, and each shepherd is responsible for his flock.”",
 "src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
 "seq": 38
-}
-]
-},
-{
-"word": "تقليد",
-"en": "tradition",
-"paper": false,
-"old_ar": "اتّباعُ المجتهد من غير نظر",
-"old_en": "following an authority without inquiry",
-"late_ar": "ما يتوارثه القومُ من العادات",
-"late_en": "tradition, custom",
-"n": null,
-"n_books": null,
-"ex": [
-{
-"ar": "ووقف ⟦التّقليد⟧ في الأمصار عند هؤلاء الأربعة ودرس المقلّدون لمن سواهم. وسدّ النّاس باب الخلاف وطرقه لمّا كثر تشعّب الاصطلاحات في العلوم. ولما عاق عن الوصول إلى رتبة الاجتهاد",
-"en": "These four authorities are the ones recognized by ⟦tradition⟧ in the (Muslim) cities. Tradition-bound people obliterated all other (authorities), and scholars no longer admit any differences of opinion. The technical terminology of the sciences has become very diversified, and there are obstacles preventing …",
-"src": "Muqaddima - Ibn Khaldun",
-"seq": 5498
 }
 ]
 },
@@ -237,6 +228,7 @@
 "late_en": "ignored",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "⟦فَتَجَاهَلَ⟧ لَهُ عَمْرٌو، وَأَحَبَّ أَنْ يُرِيَهُ مِنْ نَفْسِهِ مَا يَعْرِفُ بِهِ عَقْلُهُ، وَيَسْتَدِلُّ بِهِ عَلَى صِحَّةِ مَا حَدَّثَهُ بِهِ،",
@@ -256,6 +248,7 @@
 "late_en": "additional",
 "n": null,
 "n_books": null,
+"found": false,
 "ex": [
 {
 "ar": "فعُلم أنَّ جهة الشرِّ فيه نسبةٌ ⟦إضافيَّةٌ⟧. ولهذا كانت العقوبات الموضوعة في محالِّها خيرًا في نفسها، وإن كانت شرًّا بالنِّسبة إلى المحلِّ الذي حلّت به لِما أحدثت فيه من الألم الذي كانت الطبيعة قابلةً لضدِّه من اللذَّة، مستعدَّةً له،",
@@ -266,20 +259,211 @@
 ]
 },
 {
-"word": "المشاعر",
-"en": "feelings",
+"word": "الضمير",
+"en": "conscience",
 "paper": false,
-"old_ar": "الحواسّ",
-"old_en": "the senses",
-"late_ar": "العواطف",
-"late_en": "feelings",
-"n": null,
-"n_books": null,
+"old_ar": "ما يُضمره المرءُ في نفسه ويُسرّه",
+"old_en": "what one keeps hidden in one’s mind",
+"late_ar": "الوازعُ الذي يميّز به المرءُ الخيرَ من الشرّ",
+"late_en": "conscience, the moral sense",
+"n": 15,
+"n_books": 5,
+"found": false,
 "ex": [
 {
-"ar": "… حالَ المراقبة والحضورِ مع الله، فإنَّ ذلك تعرُّضٌ منه لحجاب الحقِّ له عن كمال الشُّهود، لأنَّ بقاء العبد مع مداركه وحواسِّه ⟦ومشاعره⟧ وأفكاره وخواطره عند الحضور والمشاهدة هو تعرُّضٌ للحجاب، فينبغي أنّ تتخلَّص مراقبةُ نظر الحقِّ إليك من هذه الآفات.",
-"en": "… kind of opposition, and evidence of Truth’s veiling of Himself from him and depriving him of perfection of witnessing, for the persistence of a servant’s senses, ⟦feelings⟧, ideas, and thoughts when present before God, witnessing, is a kind of veil. Watchfulness must purify itself of these maladies.",
-"src": "Madarij al-Salikin (Volume Two) - Ibn Qayyim al-Jawziyya",
+"ar": "وقيل: البلاغة لمحة دالّة على ما في ⟦الضمير⟧.",
+"en": "It was said, “Eloquence is a flashing glance indicating what is in the ⟦conscience⟧.”",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": null
+},
+{
+"ar": "أين لي عنك إلى بدل ... لا بديل منك مقبول ما لداري منك مقفرة ... ⟦وضميري⟧ منك مأهول وبدت يوم الوداع لنا ... غادة كالشمس عطبول",
+"en": "What is forbidden to me is permitted to you. How can I have a substitute for you? No substitute for you is acceptable. Why is my home desolate without you When my ⟦conscience⟧ is inhabited by you? On the day of farewell, a young woman appeared To us like an evidently beautiful lady, like the sun.",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": null
+},
+{
+"ar": "وقال آخر: نطقت عينه بما في ⟦الضمير⟧",
+"en": "Another poet said: ... His eye spoke about what was in his ⟦conscience⟧.",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": null
+}
+]
+},
+{
+"word": "خريطة",
+"en": "map",
+"paper": false,
+"old_ar": "وعاءٌ من جلدٍ أو نحوه يُشرَج على ما فيه",
+"old_en": "a leather bag tied at the mouth",
+"late_ar": "رسمُ البلاد وطرقها",
+"late_en": "a map",
+"n": 2,
+"n_books": 2,
+"found": false,
+"ex": [
+{
+"ar": "… وعلى الجلود يعتمد في حساب الدواوين، وفي الصّكاك والعهود، وفي الشروط وصور العقارات. وفيها تكون نموذجات النقوش، ومنها تكون ⟦خرائط⟧ البرد. وهنَّ أصلح للجرب ولعفاص الجرَّة وسداد القارورة. وزعمَّت أنَّ الأرضة إلى الكاغد أسرع، وأنكرت أن تكون الفأرة …",
+"en": "You point out that vellum is the medium of choice for official accounts, contracts and cheques, legal documents, property deeds, blueprints and the ⟦maps⟧ used by the postal service. Leather is ideal for satchels and bottle-stops, you say. You claim that worms are more partial to parchment than leather. …",
+"src": "Rasa'il al-Jahiz - Al-Jahiz",
+"seq": null
+},
+{
+"ar": "وَأَمَّا مَا ذُكِرَ مِنْ جَرْحِهِ أَنَّهُ أَخَذَ ⟦خَرِيطَةً⟧ مِنْ بَيْتِ الْمَالِ فَقَدْ حَمَلَهُ الْعُلَمَاءُ الْمُحَقِّقُونَ عَلَى مَحْمَلٍ صَحِيحٍ وَقَوْلُ أَبِي حَاتِمِ بْنِ حَيَّانَ أَنَّهُ سَرَقَ مِنْ رَفِيقِهِ فِي الْحَجِّ عَيْبَةً غَيْرُ …",
+"en": "It is mentioned that he took a ⟦map⟧ from the state treasury, but scholars accept this as something he did legitimately. Abu Hatim ibn Hibban mentioned that he stole a bag from his travelling mate during pilgrimage, but this is rejected by scholars of repute. In fact, they totally discard this report. …",
+"src": "Sharh Sahih Muslim - Al-Nawawi",
+"seq": null
+}
+]
+},
+{
+"word": "جيب",
+"en": "pocket",
+"paper": false,
+"old_ar": "طوقُ القميص وفتحتُه عند العنق والصدر",
+"old_en": "the opening of a shirt at the neck and breast",
+"late_ar": "كيسٌ يُخاط في الثوب",
+"late_en": "a pocket sewn into a garment",
+"n": 6,
+"n_books": 6,
+"found": false,
+"ex": [
+{
+"ar": "وسمعت قول الشاعر: إلبس قميصك ما اهتديت ⟦لجيبه⟧... فإذا أضلّك جيبه فاستبدل فقالت: «إني إذن لخرقاء. أنا، والله، أحوص الفتق، وفتق الفتق، وأرقع الخرق، وخرق الخرق».",
+"en": "You see, she had once heard a poet say: Wear the same shirt for as long as you can, For as long as it still has a ⟦pocket⟧. When the pocket has gone, buy a new one, my man Or you ’ll have no place to keep safe your wallet. “How sloppy I’ve been,” she announced. “I’ll dam every rip and every darned rip …",
+"src": "Al-Bukhala - Al-Jahiz",
+"seq": null
+},
+{
+"ar": "فأخبرته خبر الرجل. فبكى، ثم رفع يديه إلى السماء فقال: اللهم إني لم آمرهم بظلم خلقك، ولا ترك حقّك. ثم أخرج من ⟦جيبه⟧ قطعة من جراب فكتب فيه: بِسْمِ اللَّهِ الرَّحْمنِ الرَّحِيمِ* ... قَدْ جاءَتْكُمْ بَيِّنَةٌ مِنْ رَبِّكُمْ، فَأَوْفُوا الْكَيْلَ …",
+"en": "… hands toward the sky, and said, ‘O God, I did not command them to wrong your creatures or to abandon your truth.’ He then took a piece of paper from his ⟦pocket⟧ and wrote on it, ‘In the name of God, the Compassionate, the Merciful. Evidence has come to you from your Lord: “Give full measure and full weight …",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": null
+}
+]
+},
+{
+"word": "عُمّال",
+"en": "workers",
+"paper": false,
+"old_ar": "الولاةُ وجُباةُ المال، واحدُهم عامل",
+"old_en": "governors and revenue officials",
+"late_ar": "الأُجَراءُ وأهلُ المِهَن",
+"late_en": "labourers, workers",
+"n": 3,
+"n_books": 2,
+"found": true,
+"ex": [
+{
+"ar": "وَلَكِنَّهُمْ عِنْدَنَا إِنَّمَا هُمْ وُلَاةٌ مِنْ وُلَاةِ الْمُسْلِمِينَ، كَسَائِرِ ⟦الْعُمَّالِ⟧ مِنَ الْأُمَرَاءِ وَالْحُكَّامِ وَجُبَاةِ الْفَيْءِ وَغَيْرِ ذَلِكَ،",
+"en": "In our view, they are officials among the various officials of the Muslims, like the remaining ⟦workers⟧ of the governors and rulers, and also like the collectors of booty as well as others.",
+"src": "Al-Amwal - Ibn Sallam",
+"seq": null
+},
+{
+"ar": "… السلطنة ينقسم أربعة أقسام: أحدها: ما يختص بالجيش من إثبات وعطاء. والثاني: ما يختص بالأعمال من رسوم وحقوق. والثالث: ما يختص ⟦بالعمال⟧ من تقليد وعزل. والرابع: ما يختص ببيت المال من دخل وخراج، فهذه أربعة أقسام تقتضيها أحكام الشرع، يتضمَّن تفصيلها …",
+"en": "… The first has to do with the records and pay of the army, the second with dues and taxes from the provinces, the third with appointment and dismissal of ⟦workers⟧, and the fourth with the revenue and land tax belonging to the treasury. These four sections are required by law, but their details include what …",
+"src": "Al-Ahkam al-Sultaniyya (Ordinances of Government) - Al-Mawardi",
+"seq": null
+}
+]
+},
+{
+"word": "الهندسة",
+"en": "engineering",
+"paper": false,
+"old_ar": "علمُ المقادير والأشكال",
+"old_en": "geometry",
+"late_ar": "صناعةُ البناء والآلات",
+"late_en": "engineering",
+"n": 1,
+"n_books": 1,
+"found": true,
+"ex": [
+{
+"ar": "… وَكَانَ زعيمهم الْمَعْرُوف بالمقنع رجلا اعور فصاروا بمرو من أهل قَرْيَة يُقَال لَهُم كازه كيمن دات وَكَانَ قد عرف شَيْئا من ⟦الهندسة⟧ والحيل والنيرنجات وَكَانَ على دين الرزامية بمرو ثمَّ ادّعى لنَفسِهِ الإلهية واحتجب عَن النَّاس ببرقع من حَرِير …",
+"en": "… the Jaihun. Their chief, known as al-Mukanna‘, was a blind fuller in Merw, native of a village called Kaza Kaimun Dat. He had acquired a smattering of ⟦engineering⟧ and mechanics and the art of incantations, and was of the persuasion of the Ruzamiyya in Merw. Subsequently he claimed divinity for himself …",
+"src": "Al-Farq bayn al-Firaq - Al-Baghdadi",
+"seq": null
+}
+]
+},
+{
+"word": "الكيمياء",
+"en": "chemistry",
+"paper": false,
+"old_ar": "صنعةُ قلب المعادن ذهبًا وفضّة",
+"old_en": "alchemy, the art of turning metals into gold and silver",
+"late_ar": "علمُ العناصر وتركيبها",
+"late_en": "chemistry",
+"n": 1,
+"n_books": 1,
+"found": false,
+"ex": [
+{
+"ar": "أبو هاشم خالد بن يزيد بن معاوية بن أبي سفيان الأموي؛ كان من أعلم قريش بفنون العلم، وله كلام في صناعة ⟦الكيمياء⟧ والطب، وكان بصيراً بهذين العلمين متقناً لهما، وله رسائل دالة على معرفته وبراعته،",
+"en": "… al-Amawi (member of the Omaiyide family), was the most learned of the tribe of Quraish in all the different branches of knowledge. He wrote a discourse on ⟦chemistry⟧ and on medicine, in which sciences he possessed great skill and solid information, and (on which) he composed some epistles which show his …",
+"src": "Wafayat al-Ayan - Ibn Khallikan",
+"seq": null
+}
+]
+},
+{
+"word": "إقطاع",
+"en": "feudal grants",
+"paper": false,
+"old_ar": "ما يُقطعه السلطانُ الجنديَّ من أرضٍ أو خراجٍ رزقًا له",
+"old_en": "land or revenue assigned by the ruler to a soldier as his pay",
+"late_ar": "نظامُ الإقطاع عند الإفرنج",
+"late_en": "the feudal system of Europe",
+"n": 1,
+"n_books": 1,
+"found": false,
+"ex": [
+{
+"ar": "وأمر السلطان العسكر بالحملة انتهازًا للفرصة، فأجابه بعض الأكراد بكلامٍ فيه خشونة تعتب لعدم التوفير في ⟦إقطاعه⟧،",
+"en": "The sultan ordered the troops to charge, to seize this opportunity, but some of the Kurdish emirs answered with rough words, the nub of which was a reproof because of the insufficiency of their ⟦feudal⟧ grants.",
+"src": "Al-Nawadir al-Sultaniyya - Ibn Shaddad",
+"seq": null
+}
+]
+},
+{
+"word": "سُفرة",
+"en": "dining table",
+"paper": false,
+"old_ar": "ما يُبسط من جلدٍ ونحوه ليوضع عليه الطعام",
+"old_en": "a leather mat spread for food",
+"late_ar": "المائدة",
+"late_en": "a dining table",
+"n": 1,
+"n_books": 1,
+"found": true,
+"ex": [
+{
+"ar": "فدعا الملك ⟦بسفرته⟧، فلما وضعت أقبلت سنانير بأيديها الشمع فوقفت حول السفرة، فقال للوزير: اعتبر خطأك وضعف مذهبك؛ متى كان أبو هذه السنانير شمّاعا؟ فسكت عنه الوزير وقال: أمهلني في الجواب إلى الليلة المقبلة. فقال: ذلك لك.",
+"en": "The king then ordered that his dining ⟦table⟧ be set; and when it was, cats came in carrying candles and stood around the table. The king said to the minister, “Think of your error and the weakness of your belief. When was these cats’ father a candle maker?” The minister kept silent, and then said, “Give …",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": null
+}
+]
+},
+{
+"word": "تفرّج",
+"en": "delighted in looking",
+"paper": false,
+"old_ar": "انفرج وانكشف",
+"old_en": "parted; was relieved",
+"late_ar": "نظر إلى ما يُلهيه",
+"late_en": "watched a spectacle for amusement",
+"n": 1,
+"n_books": 1,
+"found": true,
+"ex": [
+{
+"ar": "فلما خرج رسول الله ص ⟦تَفَرَّجَ⟧ النَّاسُ",
+"en": "When the Messenger of God came out, the people were ⟦delighted in looking⟧ at him.",
+"src": "Tarikh al-Tabari - Al-Tabari",
 "seq": null
 }
 ]

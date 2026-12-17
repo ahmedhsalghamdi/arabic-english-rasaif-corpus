@@ -717,7 +717,7 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
   function renderPapers() {
     if (!P || !D) return;
     $('anachTbl').innerHTML = `<thead><tr><th>${esc(t('h_lw'))}</th><th>${esc(t('h_lold'))}</th><th>${esc(t('h_ltr'))}</th><th>${esc(t('h_ln'))}</th><th>${esc(t('h_lb'))}</th></tr></thead><tbody>` +
-      P.anach.filter(a => a.n).map(a => `<tr><td lang="ar" class="w">${esc(a.word)}</td><td>${esc(ar() ? a.old_ar : a.old_en)}</td><td lang="en">${esc(a.en)}</td><td>${fmt(a.n)}</td><td>${fmt(a.n_books)}</td></tr>`).join('') + '</tbody>';
+      P.anach.filter(a => a.n && !a.found).map(a => `<tr><td lang="ar" class="w">${esc(a.word)}</td><td>${esc(ar() ? a.old_ar : a.old_en)}</td><td lang="en">${esc(a.en)}</td><td>${fmt(a.n)}</td><td>${fmt(a.n_books)}</td></tr>`).join('') + '</tbody>';
   }
   const REFS = {
     ar: [['الغامديّ، أحمد بن حسن. «العرنجيّة: بلسانٍ عربيٍّ هجين». ط٢. لندن: تكوين للدراسات والأبحاث، ١٤٤٤هـ / ٢٠٢٢م.', 'aranjiyya.html'],

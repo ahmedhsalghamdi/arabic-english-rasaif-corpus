@@ -344,7 +344,8 @@ window.PAGE_T = {
         p_an: 'في بحث صاحب الرصائف «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر» أنّ طائفةً من ألفاظ العرب تبدّلت دلالاتها، فصار المتأخّرون يفسّرونها في كلام الأوائل على معانيها الحادثة، والترجمةُ أظهرُ لذلك من غيرها، لأنّ المترجم لا بدّ له أن يفسّر كلّ لفظ. وهذه شواهدُ من الرصائف: لفظٌ في الأصل العربيّ بمعناه القديم، قرأه المترجمُ الإنجليزيّ بمعناه المحدث.',
         an_why: 'وأكثرُ ما يدخل منه الوهمُ ثلاثةُ أمورٍ ذكرها البحث: أن يقلّ استعمالُ المعنى القديم أو يَدرُس، وأن يغلب المعنى المحدثُ على الأفهام حتى لا يكاد اللفظُ يُعرف بغيره، وأن يحتمل السياقُ التأويلَ به فلا تنكره النفس. فمن أراد أن يقرأ كلام العرب على وجهه فليسأل عن كلّ لفظٍ من هذا الضرب: ما معناه في زمان قائله؟',
         an_old: 'معناه عند العرب:', an_late: 'وقرأه المترجم:', an_paper: 'ممّا ذكره البحث',
-        an_n: (n, b) => `وقد قرأنا كلَّ موضعٍ ورد فيه في أصول الرصائف بإزاء هذه الترجمة، فكانت ${n} في ${b}.`,
+        an_n: (n, b) => `وقد قرأنا كلَّ موضعٍ ورد فيه في أصول الرصائف بإزاء هذه الترجمة، وهي ${n} في ${b}.`,
+        an_found: (n, b) => `ووجدنا المترجمَ حمله على معناه المحدث في ${n}، في ${b}؛ ولم نعُدَّ سائرَ ما جاء بهذه الترجمة، لصحّته أو لاحتماله.`,
         h_co: 'ما يتصاحب من الألفاظ عند مترجمي النهضة',
         p_co: 'وفي بحثه الآخر نظر صاحبُ الرصائف في أربعين ترجمةً من الإنجليزيّة إلى العربيّة، فوجد ألفاظًا يصحب بعضُها بعضًا في الإنجليزيّة، صار لها اليومَ في العربيّة مقابلٌ حرفيٌّ لا يكاد يُعدَل عنه، كـ«يعطي فكرة» و«الحرب الأهليّة» و«الرأي العامّ»، ولم تكن كذلك عند مترجمي المئة التاسعة عشرة وأوائل العشرين: فما يوافق المقابلَ الحرفيّ الشائعَ اليوم لا يجاوز سبعةً ونصفًا من كلّ مئةٍ في تراجم المئة التاسعة عشرة، وأربعةَ عشرَ في أوائل العشرين، ثم غلب النقلُ الحرفيّ شيئًا فشيئًا، حتى بلغ ثلاثةً وثمانين من كلّ مئةٍ في آخرها. وفي الخزانة خمسٌ من تلك التراجم، وهذه شواهدُ منها: ما كتبه المترجم، وما يكتبه أهلُ العصر.',
         co_en: 'في الأصل', co_tr: 'كتب المترجم', co_now: 'ويكتب أهلُ العصر', co_lit: 'حرفيّ',
@@ -395,6 +396,7 @@ window.PAGE_T = {
         an_why: 'The paper names three things that let the mistake in: the old sense grows rare or dies out; the new sense so dominates that the word is hardly known otherwise; and the context admits the new reading, so nothing jars. Whoever would read the Arabs as they meant should ask of every such word: what did it mean in its speaker’s day?',
         an_old: 'Its sense in early Arabic:', an_late: 'Read by the translator as:', an_paper: 'Discussed in the paper',
         an_n: (n, b) => `We read every passage of the originals where it stands against this rendering: ${n} in ${b}.`,
+        an_found: (n, b) => `We found the translator reading it in its later sense in ${n}, in ${b}; the other passages with this rendering, correct or open to doubt, were not counted.`,
         h_co: 'Collocations in the Nahḍa translations',
         p_co: 'In his other paper the compiler of Raṣāʾif examined forty translations from English into Arabic. English collocations that now have a fixed literal Arabic equivalent — “give an idea”, “civil war”, “public opinion” — were not so rendered by the translators of the nineteenth and early twentieth centuries: renderings matching today’s literal equivalents were no more than 7.5 per cent in the nineteenth century and 14 per cent in the early twentieth, after which literal rendering spread until it reached 83 per cent by the century’s end. Five of those translations are in this corpus; here are cases from them: what the translator wrote, and what is written today.',
         co_en: 'In the source', co_tr: 'The translator wrote', co_now: 'Written today', co_lit: 'literal',
@@ -452,7 +454,7 @@ addEventListener('DOMContentLoaded', function () {
     return t('v_mod')(i.calque, v.M, v.O) + ((ar() ? v.mod_ar : v.mod_en) || '') + (v.O ? ' ' + ((ar() ? v.old_ar : v.old_en) || '') : '') + ' ';
   }
   const markHl = x => esc(x).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>');
-  const PLACES = n => ar() ? (n <= 10 ? `${num(n)} مواضع` : `${num(n)} موضعًا`) : `${num(n)} passages`;
+  const PLACES = (n, gen) => ar() ? (n === 1 ? (gen ? 'موضعٍ واحد' : 'موضعٌ واحد') : n === 2 ? (gen ? 'موضعين' : 'موضعان') : n <= 10 ? `${num(n)} مواضع` : `${num(n)} موضعًا`) : (n === 1 ? 'one passage' : `${num(n)} passages`);
   const BOOKS = n => ar() ? (n === 1 ? 'كتابٍ واحد' : n === 2 ? 'كتابين' : n <= 10 ? `${num(n)} كتب` : `${num(n)} كتابًا`) : (n === 1 ? 'one book' : `${num(n)} books`);
   const trOf = s => { const b = S && S.books[s]; return b ? `${ar() ? b.tr_ar : b.tr_en} (${ar() ? Number(b.tr_year).toLocaleString('ar-EG', { useGrouping: false }) + 'م' : b.tr_year})` : ''; };
   function renderPapers() {
@@ -461,7 +463,7 @@ addEventListener('DOMContentLoaded', function () {
         <div class="ah"><span class="aw" lang="ar">${esc(a.word)}</span><span class="ae" lang="en">${esc(a.en)}</span>${a.paper ? `<span class="badge">${esc(t('an_paper'))}</span>` : ''}</div>
         <p class="as"><b>${esc(t('an_old'))}</b> ${esc(ar() ? a.old_ar : a.old_en)}. <b>${esc(t('an_late'))}</b> ${esc(ar() ? a.late_ar : a.late_en)}.</p>
         ${a.ex.map(x => `<blockquote><span class="a" lang="ar">${markHl(x.ar)}</span><span class="e" lang="en">${markHl(x.en)}</span><span class="src">${esc(bookName(x.src))}</span></blockquote>`).join('')}
-        ${a.n ? `<p class="as">${esc(t('an_n')(PLACES(a.n), BOOKS(a.n_books)))}</p>` : ''}
+        ${a.n ? `<p class="as">${esc(a.found ? t('an_found')(PLACES(a.n, true), BOOKS(a.n_books)) : t('an_n')(PLACES(a.n), BOOKS(a.n_books)))}</p>` : ''}
       </article>`).join('');
     $('col').innerHTML = `<div class="crow head"><span>${esc(t('co_en'))}</span><span>${esc(t('co_tr'))}</span><span>${esc(t('co_now'))}</span></div>` +
       P.coll.map(c => `<details class="crow"><summary><span lang="en">${esc(c.phrase)}</span><span lang="ar" class="tr">${esc(c.tr)}<small>${esc(trOf(c.src))}</small></span><span lang="ar" class="now">${esc(c.now)}</span></summary>
