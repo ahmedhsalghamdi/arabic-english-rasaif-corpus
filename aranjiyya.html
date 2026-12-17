@@ -152,6 +152,38 @@ html.night .ent .go a,html.night .ent .go button{color:#C9D8EE}
 .viewer p{font-size:14px;color:var(--ink-3);text-align:center;padding:12px;border-top:1px solid var(--line)}
 body:not(.en) .viewer p{font-size:16px}
 .loading{color:var(--ink-3);padding:30px 0}
+.intro2{margin-top:14px}
+ul.works{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:14px}
+body:not(.en) ul.works{font-size:16px}
+ul.works a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+ul.works a:hover{color:var(--lapis)}
+.why{color:var(--ink-2);margin:4px 0 22px;padding-inline-start:16px;border-inline-start:3px solid var(--gold)}
+.anl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px}
+.an{background:var(--slab);border:1px solid var(--line);border-radius:3px;padding:18px 22px}
+.an .ah{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.an .aw{font-family:var(--ar);font-size:28px;color:var(--lapis);font-weight:700}
+html.night .an .aw{color:#C9D8EE}
+.an .ae{font-family:var(--en);font-style:italic;color:var(--gold);font-size:18px}
+.an .badge{font-size:12px;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:1px 10px}
+body:not(.en) .an .badge{font-size:14px}
+.an .as{margin:8px 0;color:var(--ink-2)}
+.an blockquote,.crow blockquote{margin:12px 0;padding:10px 14px;border-inline-start:3px solid var(--line);display:grid;gap:6px}
+.an blockquote .a,.crow blockquote .a{font-family:var(--ar);font-size:19px;line-height:1.9;direction:rtl;text-align:right}
+.an blockquote .e,.crow blockquote .e{font-family:var(--en);font-size:14.5px;line-height:1.7;direction:ltr;text-align:left;color:var(--ink-2)}
+.an blockquote .src,.crow blockquote .src{font-size:13px;color:var(--ink-3)}
+.an mark,.crow mark{background:var(--gold-soft);color:inherit;padding:0 2px}
+.col{display:grid;gap:0;border-top:1px solid var(--line)}
+.crow>summary,.crow.head{display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:16px;padding:12px 4px;border-bottom:1px solid var(--line);list-style:none;cursor:pointer;align-items:baseline}
+.crow>summary::-webkit-details-marker{display:none}
+.crow.head{cursor:default;color:var(--ink-3);font-size:13.5px}
+body:not(.en) .crow.head{font-size:15.5px}
+.crow summary [lang=en]{font-family:var(--en);font-style:italic;direction:ltr;text-align:left}
+.crow summary .tr{font-family:var(--ar);font-size:19px;color:var(--lapis)}
+html.night .crow summary .tr{color:#C9D8EE}
+.crow summary .tr small{display:block;font-size:12.5px;color:var(--ink-3);font-family:var(--disp)}
+.crow summary .now{font-family:var(--ar);font-size:18px;color:var(--ink-3)}
+.crow summary:hover .tr{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+@media (max-width:640px){.crow>summary,.crow.head{grid-template-columns:1fr 1fr}.crow summary [lang=en],.crow.head span:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body data-page="aranjiyya">
@@ -161,6 +193,8 @@ body:not(.en) .viewer p{font-size:16px}
       <div class="verse" lang="ar"><span>رصائفُ خُطَّت للمترجم منهجًا</span><span>تُثَقِّفُ من أقلامه ما تعوَّجا</span></div>
       <div class="verse-by" data-t="verse_by"></div>
       <p class="intro" data-t="intro"></p>
+      <p class="intro2" data-t="intro2"></p>
+      <ul class="works" id="works"></ul>
     </div>
     <aside class="bcard">
       <h2 data-t="card_t"></h2>
@@ -179,15 +213,16 @@ body:not(.en) .viewer p{font-size:16px}
     <a href="#s-gl"><b data-t="h_gl"></b><span data-t="toc_gl"></span></a>
     <a href="#s-dr"><b data-t="h_dr"></b><span data-t="toc_dr"></span></a>
     <a href="#s-fw"><b data-t="h_fw"></b><span data-t="toc_fw"></span></a>
+    <a href="#s-anach"><b data-t="h_an"></b><span data-t="toc_an"></span></a>
+    <a href="#s-coll"><b data-t="h_co"></b><span data-t="toc_co"></span></a>
     <a href="#s-tri"><b data-t="h_tri"></b><span data-t="toc_tri"></span></a>
     <a href="#s-counsel"><b data-t="h_cn"></b><span data-t="toc_cn"></span></a>
   </nav>
 
   <div class="loading" id="loading" data-t="loading"></div>
   <div id="content" hidden>
-    <section class="sec" id="s-gl">
-      <h2 data-t="h_gl"></h2>
-      <p class="lede" data-t="p_gl"></p>
+    <details class="sec fold" id="s-gl" open>
+      <summary><h2 data-t="h_gl"></h2><p class="lede" data-t="p_gl"></p></summary>
       <div class="tools">
         <input type="search" id="q" dir="auto" data-tp="ph" aria-label="filter">
         <span class="seg" role="group" id="kinds">
@@ -197,19 +232,17 @@ body:not(.en) .viewer p{font-size:16px}
       </div>
       <div class="gl" id="gl"></div>
       <button class="btn more" id="more" data-t="more"></button>
-    </section>
+    </details>
 
-    <section class="sec" id="s-tri">
-      <h2 data-t="h_tri"></h2>
-      <p class="lede" data-t="p_tri"></p>
+    <details class="sec fold" id="s-tri">
+      <summary><h2 data-t="h_tri"></h2><p class="lede" data-t="p_tri"></p></summary>
       <div class="tools"><span class="seg" role="group" id="dirs"><button data-d="far" aria-pressed="true" data-t="d_far"></button><button data-d="near" aria-pressed="false" data-t="d_near"></button></span></div>
       <div class="tri-wrap" id="tri"></div>
-    </section>
+    </details>
 
 
-    <section class="sec" id="s-dr">
-      <h2 data-t="h_dr"></h2>
-      <p class="lede" data-t="p_dr"></p>
+    <details class="sec fold" id="s-dr">
+      <summary><h2 data-t="h_dr"></h2><p class="lede" data-t="p_dr"></p></summary>
       <div class="dr">
         <div class="pick"><select id="drW" aria-label="word"></select></div>
         <p class="epi" lang="ar">«ولا تنظر إلى الأصل إلا بعد أن تأتي على الفقرة بتمامها <b>حتى لا تفسد على نفسك الدربة</b>». <span data-t="epi_pg"></span></p>
@@ -218,21 +251,31 @@ body:not(.en) .viewer p{font-size:16px}
         <div class="acts"><button class="btn primary" id="drShow" data-t="dr_show"></button><button class="btn" id="drNext" data-t="dr_next"></button><span class="n" id="drN"></span></div>
         <div class="ans" id="drAns" hidden></div>
       </div>
-    </section>
+    </details>
 
-    <section class="sec" id="s-fw">
-      <h2 data-t="h_fw"></h2>
-      <p class="lede" data-t="p_fw"></p>
+    <details class="sec fold" id="s-fw">
+      <summary><h2 data-t="h_fw"></h2><p class="lede" data-t="p_fw"></p></summary>
       <ol class="fw" id="fw"></ol>
       <button class="btn more" id="fwMore" data-t="more_fw"></button>
       <p style="margin-top:18px"><a class="btn" href="analysis.html#s-aranj" data-t="to_stats"></a></p>
-    </section>
+    </details>
 
-    <section class="sec" id="s-counsel">
-      <h2 data-t="h_cn"></h2>
-      <p class="lede" data-t="p_cn"></p>
+    <details class="sec fold" id="s-anach">
+      <summary><h2 data-t="h_an"></h2><p class="lede" data-t="p_an"></p></summary>
+      <p class="why" data-t="an_why"></p>
+      <div class="anl" id="anl"></div>
+    </details>
+
+    <details class="sec fold" id="s-coll">
+      <summary><h2 data-t="h_co"></h2><p class="lede" data-t="p_co"></p></summary>
+      <div class="col" id="col"></div>
+      <p class="why" data-t="co_end"></p>
+    </details>
+
+    <details class="sec fold" id="s-counsel">
+      <summary><h2 data-t="h_cn"></h2><p class="lede" data-t="p_cn"></p></summary>
       <div class="counsel" id="cn"></div>
-    </section>
+    </details>
   </div>
 
   <section class="sec" id="s-book">
@@ -256,6 +299,21 @@ window.PAGE_T = {
         card_t: 'العَرَنْجِيَّة: بلسانٍ عربيٍّ هجين', k_author: 'المؤلف', v_author: 'الترجمان أحمد الغامدي', k_ed: 'الطبعة', v_ed: 'الثانية، ١٤٤٤هـ / ٢٠٢٢م',
         k_pub: 'الناشر', v_pub: 'تكوين للدراسات والأبحاث، لندن', k_rights: 'الحقوق', v_rights: 'محفوظة', read: 'اقرأ الكتاب',
         loading: 'ريثما تُجمَع الفوائد…',
+        intro2: 'وبُنيت هذه الصفحة على كتاب «العرنجيّة» وعلى بحثين لصاحبه، وهو صاحب الرصائف: بحثٍ في تحميل اللفظ المتقدّم دلالةَ الاستعمال المتأخّر، وبحثٍ في نقل ما يتصاحب من الألفاظ الإنجليزيّة إلى العربيّة. فقابلنا ما فيها بما في الخزانة من الأصول وتراجمها، فكان كلٌّ منهما شاهدًا للآخر ومفسِّرًا له.',
+        rs_head: (w, n, top) => `وفي الرصائف: كتب المترجمون ${w} في ${n} موضعًا، وأكثرُ ما قابلها في أصول العرب: ${top}. `,
+        v_never: c => `ولم يرد «${c}» في أصولها قطّ.`,
+        v_old: (c, f, x) => `وورد «${c}» في أصولها ${TIMES(f)}${x ? `، منها ${TIMES(x)} من لفظٍ آخر يوافقه في الصورة` : ''}، ليس منها شيءٌ بمعناه المحدث. `,
+        v_mod: (c, m, o) => `وورد «${c}» في أصولها بمعناه المحدث ${TIMES(m)}${o ? `، وبمعنًى قديم ${TIMES(o)}` : ''}. `,
+        toc_an: 'ألفاظٌ قرأها المترجمون على غير زمانها', toc_co: 'كيف نقلوا ما صار اليوم يُنقل حرفًا بحرف',
+        h_an: 'اللفظُ القديم يُحمَّل معناه المحدث',
+        p_an: 'في بحث صاحب الرصائف «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر» أنّ طائفةً من ألفاظ العرب تبدّلت دلالاتها، فصار المتأخّرون يفسّرونها في كلام الأوائل على معانيها الحادثة، والترجمةُ أظهرُ لذلك من غيرها، لأنّ المترجم لا بدّ له أن يفسّر كلّ لفظ. وهذه شواهدُ من الرصائف: لفظٌ في الأصل العربيّ بمعناه القديم، قرأه المترجمُ الإنجليزيّ بمعناه المحدث.',
+        an_why: 'وأكثرُ ما يدخل منه الوهمُ ثلاثةُ أمورٍ ذكرها البحث: أن يقلّ استعمالُ المعنى القديم أو يَدرُس، وأن يغلب المعنى المحدثُ على الأفهام حتى لا يكاد اللفظُ يُعرف بغيره، وأن يحتمل السياقُ التأويلَ به فلا تنكره النفس. فمن أراد أن يقرأ كلام العرب على وجهه فليسأل عن كلّ لفظٍ من هذا الضرب: ما معناه في زمان قائله؟',
+        an_old: 'معناه عند العرب:', an_late: 'وقرأه المترجم:', an_paper: 'ممّا ذكره البحث',
+        an_n: (n, b) => `وقد قرأنا كلَّ موضعٍ ورد فيه في أصول الرصائف بإزاء هذه الترجمة، فكانت ${n} في ${b}.`,
+        h_co: 'ما يتصاحب من الألفاظ عند مترجمي النهضة',
+        p_co: 'وفي بحثه الآخر نظر صاحبُ الرصائف في أربعين ترجمةً من الإنجليزيّة إلى العربيّة، فوجد ألفاظًا يصحب بعضُها بعضًا في الإنجليزيّة، صار لها اليومَ في العربيّة مقابلٌ حرفيٌّ لا يكاد يُعدَل عنه، كـ«يعطي فكرة» و«الحرب الأهليّة» و«الرأي العامّ»، ولم تكن كذلك عند مترجمي المئة التاسعة عشرة وأوائل العشرين: فما يوافق المقابلَ الحرفيّ الشائعَ اليوم لا يجاوز سبعةً ونصفًا من كلّ مئةٍ في تراجم المئة التاسعة عشرة، وأربعةَ عشرَ في أوائل العشرين، ثم غلب النقلُ الحرفيّ شيئًا فشيئًا، حتى بلغ ثلاثةً وثمانين من كلّ مئةٍ في آخرها. وفي الخزانة خمسٌ من تلك التراجم، وهذه شواهدُ منها: ما كتبه المترجم، وما يكتبه أهلُ العصر.',
+        co_en: 'في الأصل', co_tr: 'كتب المترجم', co_now: 'ويكتب أهلُ العصر', co_lit: 'حرفيّ',
+        co_end: 'وفي ترجمة أبي حديد (١٩٣٣م) «الحرب الأهليّة» على المقابل الحرفيّ الذي استقرّ بعدُ، وفي ترجمة إبراهيم مصوّر «سلسلة من جبال»، وهي حرفيّةٌ على غير الصورة التي استقرّت؛ وذلك ما ذكره البحث: أنّ النقل الحرفيّ كان قليلًا قبل الثلاثينيّات، وأنّ ما جاء منه لم يكن على صورته اليوم. ولم يكن ترك الحرفيّة لقلّة علمٍ بالإنجليزيّة ولا لسهولةٍ في الفنّ: فإبراهيم مصوّر مترجمٌ في نظارة الأشغال بمصر، ينقل تقريرًا في الريّ، ومع ذلك جاء أكثرُ نقله على غير الحرف.',
         toc_gl: 'العرنجيّةُ وما يقوم مقامها من كلام العرب، مفتَّشًا عنها في الرصائف', toc_dr: 'تترجم الجملةَ في نفسك، ثم تنظر كيف قالتها العرب', toc_fw: 'ما في أصول العرب حيث كتب المترجمون اللفظَ الإنجليزيّ', toc_tri: 'الأصلُ وترجمته، ثم الترجمةُ مردودةً إلى العربيّة', toc_cn: 'خلاصاتٌ في الدربة والمنهج',
         h_dr: 'الدُّربة',
         p_dr: 'على طريقة الكتاب في تقويم لسان الترجمان: هذه جملةٌ إنجليزيّةٌ من تراجم الإنجليز لكتب العرب، فترجمها في نفسك أو اكتبها، ثم انظر في أصلها العربيّ، وتعلّم كيف عبّرت العربُ عن المعنى الذي يترجمه المعاصرون بالعرنجيّة.',
@@ -285,6 +343,21 @@ window.PAGE_T = {
         card_t: 'al-ʿAranjiyya: In a Hybrid Arabic Tongue', k_author: 'Author', v_author: 'al-Turjumān Ahmed Al-Ghamdi', k_ed: 'Edition', v_ed: 'Second, 1444 AH / 2022',
         k_pub: 'Publisher', v_pub: 'Takween for Studies and Research, London', k_rights: 'Rights', v_rights: 'Reserved', read: 'Read the book',
         loading: 'Gathering the lessons…',
+        intro2: 'This page rests on al-ʿAranjiyya and on two papers by its author, who compiled Raṣāʾif: one on reading later meanings into earlier words, and one on how English collocations have been carried into Arabic. We set what they say against the originals and translations in the corpus, so that each bears witness to the other and explains it.',
+        rs_head: (w, n, top) => `In Raṣāʾif: translators wrote ${w} in ${n} pairs; the Arabic originals most often set against it: ${top}. `,
+        v_never: c => `“${c}” never occurs in the originals.`,
+        v_old: (c, f, x) => `“${c}” occurs in the originals ${TIMES(f)}${x ? ` (${TIMES(x)} as another word spelt the same)` : ''}, never in its modern sense. `,
+        v_mod: (c, m, o) => `“${c}” occurs in the originals in its modern sense ${TIMES(m)}${o ? `, and in an older sense ${TIMES(o)}` : ''}. `,
+        toc_an: 'Words the translators read out of their time', toc_co: 'How they rendered what is now rendered word for word',
+        h_an: 'Old words read in their later sense',
+        p_an: 'The compiler’s paper on reading later meanings into earlier words shows that some Arabic words have changed their sense, and that later readers explain the early texts by the new meanings; translation shows this more plainly than anything, since a translator must commit himself on every word. Here are cases from Raṣāʾif: a word in the Arabic original in its old sense, read by the English translator in its later one.',
+        an_why: 'The paper names three things that let the mistake in: the old sense grows rare or dies out; the new sense so dominates that the word is hardly known otherwise; and the context admits the new reading, so nothing jars. Whoever would read the Arabs as they meant should ask of every such word: what did it mean in its speaker’s day?',
+        an_old: 'Its sense in early Arabic:', an_late: 'Read by the translator as:', an_paper: 'Discussed in the paper',
+        an_n: (n, b) => `We read every passage of the originals where it stands against this rendering: ${n} in ${b}.`,
+        h_co: 'Collocations in the Nahḍa translations',
+        p_co: 'In his other paper the compiler of Raṣāʾif examined forty translations from English into Arabic. English collocations that now have a fixed literal Arabic equivalent — “give an idea”, “civil war”, “public opinion” — were not so rendered by the translators of the nineteenth and early twentieth centuries: renderings matching today’s literal equivalents were no more than 7.5 per cent in the nineteenth century and 14 per cent in the early twentieth, after which literal rendering spread until it reached 83 per cent by the century’s end. Five of those translations are in this corpus; here are cases from them: what the translator wrote, and what is written today.',
+        co_en: 'In the source', co_tr: 'The translator wrote', co_now: 'Written today', co_lit: 'literal',
+        co_end: 'Abū Ḥadīd (1933) already writes al-ḥarb al-ahliyya, the literal equivalent that later became fixed, and Ibrāhīm Muṣawwar writes silsila min jibāl, a literal rendering in a shape that did not become fixed — as the paper found: literal rendering was rare before the 1930s, and what there was of it did not yet take today’s form. Nor was free rendering a matter of weak English or an easy subject: Muṣawwar was a translator in the Egyptian Ministry of Public Works, rendering a report on irrigation, and still most of his renderings are free.',
         toc_gl: 'The calques, and what Arabic says in their place, looked up in Raṣāʾif', toc_dr: 'Translate the sentence yourself, then see how Arabic put it', toc_fw: 'What the Arabic originals hold where translators wrote the English word', toc_tri: 'An original and its translation, then the translation turned back', toc_cn: 'Short summaries on training and method',
         h_dr: 'Practice',
         p_dr: 'In the manner the book recommends for training a translator’s tongue: here is an English sentence from an English translation of an Arabic book. Translate it in your head, or write it down, then look at the Arabic original, and learn how Arabic expressed the meaning that modern writers render with a calque.',
@@ -315,7 +388,7 @@ addEventListener('DOMContentLoaded', function () {
   const ar = () => SITE.lang === 'ar';
   const num = n => ar() ? Number(n).toLocaleString('ar-EG') : Number(n).toLocaleString('en-US');
   const norm = s => String(s || '').replace(/[ً-ْٰـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
-  let B = null, G = null, S = null, D = null, kind = '', shown = 30, dir = 'far', fwShown = 15;
+  let B = null, G = null, S = null, D = null, P = null, kind = '', shown = 30, dir = 'far', fwShown = 15;
   // the English word of an entry, when it is a plain word or two that the corpus can be searched for
   const enWord = e => { const f = (e.foreign || '').split(/[;،,(]/)[0].trim(); return /^[a-z][a-z' -]{1,30}$/i.test(f) && f.split(' ').length <= 3 ? f : ''; };
 
@@ -323,6 +396,39 @@ addEventListener('DOMContentLoaded', function () {
   const statFor = e => G && G.items.find(i => i.page === e.p && (e.foreign || '').toLowerCase().includes(i.word.split(/[ /]/)[0]));
   const topOf = i => i.top.filter(p => p.rows).slice(0, 3).map(p => `${p.shown} (${num(p.rows)})`).join(ar() ? '، ' : ', ');
   const bookName = s => { const b = S && S.books[s]; return b ? (ar() ? b.title_ar : b.title_en) : s; };
+  // what the corpus says of the calque in the originals, read hit by hit
+  function verLine(i) {
+    const v = i.ver; if (!v) return '';
+    const f = v.M + v.O + v.X;
+    if (!f) return t('v_never')(i.calque);
+    if (!v.M) return t('v_old')(i.calque, f, v.X) + ((ar() ? v.old_ar : v.old_en) || '') + ' ';
+    return t('v_mod')(i.calque, v.M, v.O) + ((ar() ? v.mod_ar : v.mod_en) || '') + (v.O ? ' ' + ((ar() ? v.old_ar : v.old_en) || '') : '') + ' ';
+  }
+  const markHl = x => esc(x).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>');
+  const PLACES = n => ar() ? (n <= 10 ? `${num(n)} مواضع` : `${num(n)} موضعًا`) : `${num(n)} passages`;
+  const BOOKS = n => ar() ? (n === 1 ? 'كتابٍ واحد' : n === 2 ? 'كتابين' : n <= 10 ? `${num(n)} كتب` : `${num(n)} كتابًا`) : (n === 1 ? 'one book' : `${num(n)} books`);
+  const trOf = s => { const b = S && S.books[s]; return b ? `${ar() ? b.tr_ar : b.tr_en} (${ar() ? Number(b.tr_year).toLocaleString('ar-EG', { useGrouping: false }) + 'م' : b.tr_year})` : ''; };
+  function renderPapers() {
+    if (!P) return;
+    $('anl').innerHTML = P.anach.map(a => `<article class="an">
+        <div class="ah"><span class="aw" lang="ar">${esc(a.word)}</span><span class="ae" lang="en">${esc(a.en)}</span>${a.paper ? `<span class="badge">${esc(t('an_paper'))}</span>` : ''}</div>
+        <p class="as"><b>${esc(t('an_old'))}</b> ${esc(ar() ? a.old_ar : a.old_en)}. <b>${esc(t('an_late'))}</b> ${esc(ar() ? a.late_ar : a.late_en)}.</p>
+        ${a.ex.map(x => `<blockquote><span class="a" lang="ar">${markHl(x.ar)}</span><span class="e" lang="en">${markHl(x.en)}</span><span class="src">${esc(bookName(x.src))}</span></blockquote>`).join('')}
+        ${a.n ? `<p class="as">${esc(t('an_n')(PLACES(a.n), BOOKS(a.n_books)))}</p>` : ''}
+      </article>`).join('');
+    $('col').innerHTML = `<div class="crow head"><span>${esc(t('co_en'))}</span><span>${esc(t('co_tr'))}</span><span>${esc(t('co_now'))}</span></div>` +
+      P.coll.map(c => `<details class="crow"><summary><span lang="en">${esc(c.phrase)}</span><span lang="ar" class="tr">${esc(c.tr)}<small>${esc(trOf(c.src))}</small></span><span lang="ar" class="now">${esc(c.now)}</span></summary>
+        <blockquote><span class="a" lang="ar">${markHl(c.ar)}</span><span class="e" lang="en">${markHl(c.en)}</span><span class="src">${esc(bookName(c.src))}</span></blockquote></details>`).join('');
+  }
+  const WORKS = {
+    ar: [['الغامديّ، أحمد بن حسن. «العرنجيّة: بلسانٍ عربيٍّ هجين». ط٢. لندن: تكوين للدراسات والأبحاث، ١٤٤٤هـ / ٢٠٢٢م.', '#s-book'],
+         ['الغامديّ، أحمد بن حسن. «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر». مجلّة المجمع الجزائريّ للّغة العربيّة، المجلّد ٢٢، العدد ١ (٢٠٢٦م)، ص ١١–٣٦.', 'https://asjp.cerist.dz/en/article/298700'],
+         ['الغامديّ، أحمد بن حسن. «نقلُ ما يتصاحب من الألفاظ الإنجليزيّة إلى العربيّة، وتبدُّلُ مذاهب المترجمين فيه في المئة العشرين للميلاد»، بالإنجليزيّة. مجلّة العالم العربيّ الإنجليزيّة للترجمة والدراسات الأدبيّة (AWEJ)، المجلّد ١٠، العدد ١ (٢٠٢٦م)، ص ١١–٣٤.', 'https://doi.org/10.24093/awejtls/vol10no1.2']],
+    en: [['Al-Ghamdi, Ahmed Hasan. al-ʿAranjiyya: bi-lisānin ʿarabiyyin hajīn [In a Hybrid Arabic Tongue]. 2nd ed. London: Takween, 2022.', '#s-book'],
+         ['Al-Ghamdi, Ahmed Hasan. “Taḥmīl al-lafẓ al-mutaqaddim dalālat al-istiʿmāl al-mutaʾakhkhir” [Anachronistic Assignment of Later Usage-Based Meanings to Earlier Lexical Forms]. Journal of the Algerian Academy of the Arabic Language 22, no. 1 (2026): 11–36.', 'https://asjp.cerist.dz/en/article/298700'],
+         ['Al-Ghamdi, Ahmed Hasan. “Translating Collocations: Evolving Trends and Practices in Twentieth-Century English-to-Arabic Translation.” Arab World English Journal for Translation & Literary Studies 10, no. 1 (2026): 11–34.', 'https://doi.org/10.24093/awejtls/vol10no1.2']]
+  };
+  function renderWorks() { $('works').innerHTML = WORKS[ar() ? 'ar' : 'en'].map(([c, u]) => `<li><a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(c)}</a></li>`).join(''); }
 
   function renderGl() {
     const q = norm($('q').value);
@@ -336,7 +442,7 @@ addEventListener('DOMContentLoaded', function () {
         <div class="eh"><span class="cq" lang="ar">${esc(e.modern)}</span>${e.foreign ? `<span class="fg" lang="en">${esc(e.foreign)}</span>` : ''}<span class="pg">${esc(t('pg')(num(e.p)))}</span></div>
         ${e.alt && e.alt.length ? `<div class="al" lang="ar"><span class="k">${esc(t('arab'))}</span>${esc(e.alt.join('، '))}</div>` : ''}
         ${e.note ? `<p class="fn" lang="ar">${esc(e.note)}</p>` : ''}
-        ${st ? `<div class="rs">${esc(t('rs')(st.word, num(st.rows), st.calque, st.calque_rows, topOf(st)) + (st.xx_rows ? t('rsx')(num(st.xx_rows), st.calque, st.xx_calque) : ''))}</div>` : ''}
+        ${st ? `<div class="rs">${esc(t('rs_head')(st.word, num(st.rows), topOf(st)) + verLine(st) + (st.xx_rows ? t('rsx')(num(st.xx_rows), st.calque, st.xx_calque) : ''))}</div>` : ''}
         ${st || enWord(e) ? `<div class="go">${enWord(e) ? `<a href="index.html?q=${encodeURIComponent(enWord(e))}">${esc(t('go_rs'))}</a>` : ''}${st && D && D[st.key] && D[st.key].length ? `<button data-drill="${st.key}">${esc(t('go_dr'))}</button>` : ''}</div>` : ''}
       </article>`;
     }).join('');
@@ -363,7 +469,7 @@ addEventListener('DOMContentLoaded', function () {
     $('fwMore').hidden = fwShown >= L.length;
     $('fw').innerHTML = L.slice(0, fwShown).map(i => { const ex = i.top.find(p => p.ex_ar);
       const hl = s => { try { return esc(s).replace(new RegExp(i.en_rx, 'gi'), m => `<mark>${m}</mark>`); } catch (e) { return esc(s); } };
-      return `<li>${t('fw')(esc(i.word), num(i.rows), esc(i.calque), i.calque_rows, esc(topOf(i)))}${i.xx_rows ? esc(t('rsx')(num(i.xx_rows), i.calque, i.xx_calque)) : ''} ${esc(t('fw_ex'))}
+      return `<li><span class="w">${esc(i.word)}</span>: ${esc(t('rs_head')('', num(i.rows), topOf(i)).replace(/^[^:]*: /, '').replace(/ {2,}/g, ' '))}${esc(verLine(i))}${i.xx_rows ? esc(t('rsx')(num(i.xx_rows), i.calque, i.xx_calque)) : ''} ${esc(t('fw_ex'))}
         <blockquote><span class="e" lang="en">${hl(ex.ex_en)}</span><span class="a" lang="ar">${esc(ex.ex_ar)}</span><span class="src">${esc(bookName(ex.ex_src))}</span></blockquote></li>`; }).join('');
   }
 
@@ -397,14 +503,14 @@ addEventListener('DOMContentLoaded', function () {
     $('cn').innerHTML = B.quotes.filter(q => PICK.includes(q.p)).map(q => `<div><p lang="ar">${esc(q.text)}</p><small>${esc(t('pg')(num(q.p)))}</small></div>`).join('');
   }
 
-  function render() { if (!B) return; renderGl(); renderTri(); renderFw(); renderCn(); if (D && G) { fillWords(); showDrill(); } }
+  function render() { renderWorks(); if (!B) return; renderGl(); renderTri(); renderFw(); renderCn(); renderPapers(); if (D && G) { fillWords(); showDrill(); } }
   $('q').addEventListener('input', renderGl);
   $('more').addEventListener('click', () => { shown += 30; renderGl(); });
   document.querySelectorAll('#kinds button').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; shown = 30; renderGl(); }));
   document.querySelectorAll('#dirs button').forEach(b => b.addEventListener('click', () => { dir = b.dataset.d; renderTri(); }));
   window.onSiteLang = () => render();
-  Promise.all([fetch('aranj-book.json').then(r => r.json()), fetch('aranj-stats.json').then(r => r.json()).catch(() => null), fetch('stats.json').then(r => r.json()).catch(() => null), fetch('aranj-drills.json').then(r => r.json()).catch(() => null)])
-    .then(([b, g, s, d]) => { B = b; G = g; S = s; D = d || {};
+  Promise.all([fetch('aranj-book.json').then(r => r.json()), fetch('aranj-stats.json').then(r => r.json()).catch(() => null), fetch('stats.json').then(r => r.json()).catch(() => null), fetch('aranj-drills.json').then(r => r.json()).catch(() => null), fetch('aranj-papers.json').then(r => r.json()).catch(() => null)])
+    .then(([b, g, s, d, pp]) => { B = b; G = g; S = s; D = d || {}; P = pp;
       // a mixed run of exercises: one from each word in turn, so the first few are varied
       const per = Object.values(D).map(v => v.slice()), out = []; for (let r = 0; per.some(v => v.length); r++) per.forEach((v, j) => { if (v.length) out.push({ k: Object.keys(D)[j], x: v.shift() }); }); order = out; $('loading').hidden = true; $('content').hidden = false; render(); })
     .catch(() => { $('loading').hidden = true; });

@@ -210,6 +210,15 @@ body:not(.en) .agc h4{font-size:17px}
 .agc>summary::before,.agc .rend>summary::before{content:none!important;display:none!important}
 .agc .rend>summary:hover .l{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .agc .rend[open]>summary .l::after{content:" ▾";color:var(--gold);font-size:.7em}
+.agc .rend .l.old-l{color:var(--ink-3);font-family:var(--disp)}
+.agc .anx{margin-top:14px;padding:10px 14px;border-inline-start:3px solid var(--gold);background:var(--gold-soft)}
+.agc .anx .ex+.ex{border-top:1px dashed var(--line);padding-top:10px}
+table.anach td.w{font-family:var(--ar);font-size:20px;white-space:nowrap}
+table.anach td{vertical-align:top}
+ul.refs{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px}
+ul.refs li{line-height:1.8}
+ul.refs a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+ul.refs a:hover{color:var(--lapis)}
 .agc .rend>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(100px,auto) 1fr 52px;gap:12px;align-items:center}
 .agc .rend>summary::-webkit-details-marker{display:none}
 .agc .rend .l{font-family:var(--ar);font-size:18px;color:var(--ink)}
@@ -296,6 +305,13 @@ body:not(.en) .agc .who{font-size:14.5px}
         <p class="note" id="nahdaLede" style="margin:-8px 0 18px"></p>
         <div class="tbl-wrap"><table class="heat" id="nahda"></table></div>
         <p class="note" data-t="n_nahda"></p>
+        <p class="note" data-t="nahda_paper"></p>
+      </div>
+      <div class="fig" style="margin-top:20px">
+        <h3 data-t="f_anach"></h3>
+        <p class="note" data-t="anach_lede" style="margin:-8px 0 18px"></p>
+        <div class="tbl-wrap"><table class="tbl anach" id="anachTbl"></table></div>
+        <p class="note" data-t="n_anach"></p>
       </div>
       <p class="ag-link"><a class="btn" href="aranjiyya.html" data-t="ag_book"></a></p>
     </details>
@@ -316,6 +332,8 @@ body:not(.en) .agc .who{font-size:14.5px}
         <dt data-t="m4t"></dt><dd data-t="m4"></dd>
         <dt data-t="m5t"></dt><dd data-t="m5"></dd>
         <dt data-t="m6t"></dt><dd data-t="m6"></dd>
+        <dt data-t="m7t"></dt><dd data-t="m7"></dd>
+        <dt data-t="m8t"></dt><dd><ul class="refs" id="refs"></ul></dd>
       </dl>
     </details>
   </div>
@@ -367,32 +385,39 @@ window.PAGE_T = {
     m4t: 'الارتباط', m4: 'معاملُ بيرسون بين عدد كلمات الأصل وعدد كلمات الترجمة في الرصائف كلّها من الكتاب الواحد.',
     m6t: 'فوائدُ الرصائف على العرنجيّة', m6: 'عُدّت الرصائفُ من تراجم الإنجليز لكتب العرب التي ورد في ترجمتها اللفظُ الإنجليزيُّ كلمةً تامّة، ثم نُظر في أصلها العربيّ: أفيه المقابلُ العرنجيّ، بما يتّصل به من السوابق واللواحق؟ ثم استُخرجت الألفاظُ المعجميّة التي يكثر ورودها في تلك الرصائف على عادتها في الخزانة، بمقياس نسبة الأرجحيّة، فاخترنا منها ما يؤدّي المعنى، وعددنا الرصائفَ التي ورد فيها كلٌّ منها؛ فالعددُ آليّ، والاختيارُ نظر.',
     h_ag: 'فوائدُ الرصائف على العَرَنجيّة',
-    ag_lede: (n, r) => `في كتاب «العرنجيّة» ألفاظٌ وتراكيبُ شاعت في كلام المعاصرين ترجمةً لكلام الإنجليز، وقد ذكر مع كلٍّ منها ما كانت العربُ تقوله مكانه. فأخذنا منها ${n} لفظًا وتركيبًا، من حواشيه ومما جاء عرضًا في جداوله، وتتبّعناها في تراجم الإنجليز لكتب العرب: فحيثما كتب المترجمُ اللفظَ الإنجليزيّ نظرنا في الأصل العربيّ، أفيه ما يضعه المعاصرون بإزائه أم غيرُه، وما الذي قالته العربُ مكانه. ثم نظرنا في الكتب التي نقلها المترجمون من الإنجليزيّة إلى العربيّة: ما الذي وضعوه بإزاء ذلك اللفظ. فكانت المواضعُ ${r}، وهذه حصيلتُها؛ وكلُّ بطاقةٍ تُفتح فيُرى شاهدُ كلّ وجه.`,
-    ag_t_words: 'لفظًا إنجليزيًّا من حواشي العرنجيّة', ag_t_rows: 'موضعًا كتب فيه المترجمُ أحدَها', ag_t_zero: 'لفظًا لم يرد مقابلُه العرنجيّ في أصولها قطّ', ag_t_med: 'وسيطُ ما يرد فيه المقابلُ العرنجيّ من المواضع',
+    ag_lede: (n, r) => `في كتاب «العرنجيّة» ألفاظٌ وتراكيبُ شاعت في كلام المعاصرين ترجمةً لكلام الإنجليز، وقد ذكر مع كلٍّ منها ما كانت العربُ تقوله مكانه. فأخذنا منها ${n} لفظًا وتركيبًا، من حواشيه ومما جاء عرضًا في جداوله، وتتبّعناها في تراجم الإنجليز لكتب العرب: فحيثما كتب المترجمُ اللفظَ الإنجليزيّ نظرنا في الأصل العربيّ، أفيه ما يضعه المعاصرون بإزائه أم غيرُه، وما الذي قالته العربُ مكانه. ولم نقف عند صورة اللفظ، فإنّ اللفظ القديم قد يوافق العرنجيّ في حروفه ويخالفه في معناه: فكلُّ موضعٍ ورد فيه المقابلُ العرنجيّ في أصول العرب قرأناه بعينه، وما كان منه بمعناه القديم لم نعدّه؛ فالخُطّةُ في قول الشاعر «ساءت خُطّةً» الخَصلةُ والأمر، لا التدبير، والفشلُ في كلامهم الجُبن، لا الإخفاق. ثم نظرنا في الكتب التي نقلها المترجمون من الإنجليزيّة إلى العربيّة: ما الذي وضعوه بإزاء ذلك اللفظ. فكانت المواضعُ ${r}، وهذه حصيلتُها؛ وكلُّ بطاقةٍ تُفتح فيُرى شاهدُ كلّ وجه.`,
+    ag_t_words: 'لفظًا إنجليزيًّا من حواشي العرنجيّة', ag_t_rows: 'موضعًا كتب فيه المترجمُ أحدَها', ag_t_zero: 'لفظًا لم يرد مقابلُه العرنجيّ في أصولها بمعناه المحدث قطّ', ag_t_med: 'وسيطُ ما يرد فيه المقابلُ العرنجيّ من المواضع',
     f_ag: 'ما كتبه المترجم، وما في الأصل العربيّ', lg_calque: 'المقابلُ العرنجيّ', lg_arab: 'ما قالته العرب',
     ag_ph: 'اقصُر على لفظٍ إنجليزيٍّ أو عربيّ…', ag_s_rows: 'بكثرة المواضع', ag_s_page: 'بترتيب الكتاب', ag_s_calque: 'بنصيب العرنجيّة', ag_more: 'زِدني',
     ag_cq: 'عند المعاصرين:', ag_pg: p => `العرنجيّة، ص ${p}`,
     ag_st: (n, c, k, p) => k ? `في ${n} رصيفةً كتب المترجمُ هذا اللفظ، فورد في أصلها العربيّ «${c}» في ${k.toLocaleString('en-US')} منها، أي ${p}.` : `في ${n} رصيفةً كتب المترجمُ هذا اللفظ، ولم يرد في أصلها العربيّ «${c}» مرّةً واحدة.`,
+    v_none: c => `ولم يرد «${c}» في أصلها العربيّ مرّةً واحدة.`,
+    v_read: (c, f) => `وورد «${c}» في أصلها العربيّ في ${f}، قرأناها موضعًا موضعًا: `,
+    v_m: m => `${m} بمعناه المحدث`, v_o: o => `${o} بمعنًى قديم`, v_x: x => `${x} من لفظٍ آخر يوافقه في الصورة`, v_e: e => `${e} من حواشي محقّق «كتاب الحيل» المعاصر، فلم تُعدّ`,
+    v_join: '، و', v_end: '.',
+    pairs: (n, f) => n === 1 ? 'رصيفةٍ واحدة' : n === 2 ? 'رصيفتين' : n <= 10 ? `${f} رصائف` : `${f} رصيفةً`,
+    ag_oldsense: 'بمعناه القديم', ag_anach: 'وممّا حمل فيه المترجمُ اللفظَ القديم على معناه المحدث:',
     ag_classic: 'في أصول العرب', ag_trans: 'عند المترجمين إلى العربيّة', ag_open: 'افتحها لترى شاهدَ كلّ وجه',
-    ag_mini_o: (n, k) => `أصولُ العرب: ${n} موضعًا، والعرنجيُّ في ${k}`, ag_mini_x: (n, k) => `التراجمُ العربيّة: ${n} موضعًا، والعرنجيُّ في ${k}`,
+    ag_mini_o: (n, k) => `أصولُ العرب: ${n} موضعًا، والعرنجيُّ بمعناه المحدث في ${k}`, ag_mini_x: (n, k) => `التراجمُ العربيّة: ${n} موضعًا، والعرنجيُّ في ${k}`,
     ag_st_x: (n, c, k) => k ? `في ${n} رصيفةً جاء فيها هذا اللفظُ في الأصل الإنجليزيّ، وضع المترجمون «${c}» في ${k.toLocaleString('en-US')} منها.` : `في ${n} رصيفةً جاء فيها هذا اللفظُ في الأصل الإنجليزيّ، فلم يضع المترجمون «${c}» في شيءٍ منها.`,
     ag_trans_none: 'لم يرد هذا اللفظُ في أصول الكتب التي نُقلت إلى العربيّة في الخزانة.', ag_bytr: 'وعدّةُ ما وضع فيه كلُّ مترجمٍ العرنجيَّ من مواضع اللفظ:',
     ag_search: 'فتّش عنه في الخزانة', h_word: 'اللفظ', h_old: 'أصولُ العرب', h_all_tr: 'التراجمُ جميعًا',
     ag_ex: 'شاهدٌ من الخزانة', ag_alt: 'ومن بدائله في العرنجيّة:', ag_where: l => `وأكثرُ ما ورد فيه المقابلُ العرنجيّ من: ${l}.`,
-    ag_note_reflect: 'والانعكاسُ في كتاب المناظر انعكاسُ الضوء عن الأجسام الصقيلة، وهو معناه الحسّيّ؛ وإنما أنكرت العرنجيّةُ «يعكس» بمعنى يدلّ وينبئ.',
-    ag_note_challenge: 'والتحدّي في كلامهم تحدّي النبيّ قومَه بالمعجزة، والبِرازُ في الحرب؛ لا «التحدّيات» بمعنى الشدائد.',
-    ag_note_simple: 'والبسيطُ في كتب الطبّ والحكمة خلافُ المركَّب، كالدواء المفرد؛ لا البسيطُ بمعنى اليسير الهيّن.',
-    ag_note_lesson: 'والدرسُ عندهم درسُ العلم وقراءتُه على الشيوخ؛ لا الدرسُ بمعنى العبرة.',
-    ag_note_humanity: 'والإنسانيّةُ عند الحكماء حقيقةُ الإنسان وماهيّته؛ لا الإنسانيّةُ بمعنى الناس جميعًا.',
-    ag_note_called: 'و«يُدعى» أكثرُ ما ورد في تاريخ الطبري، و«يقال له» أكثرُ منه في هذه المواضع أضعافًا.',
     n_ag: 'المقابلاتُ تحت كلّ لفظٍ مختارةٌ ممّا يكثر ورودُه في تلك الرصائف، والعددُ عددُ الرصائف التي ورد فيها؛ وقد يجتمع لفظان في رصيفةٍ واحدة، وقد يرد اللفظُ فيها لغير المعنى المقصود. وإذا ضغطتَ على اللفظ الإنجليزيّ فتّشتَ عنه في الخزانة.',
     f_nahda: 'بين أصول العرب ومترجمي النهضة: العرنجيُّ في كلّ مئة موضع',
     nahda_lede: (n, l) => `وفي الخزانة ${n} كتبٍ نقلها عن الإنجليزيّة مترجمون من عصر النهضة وما بعده: ${l}. فعددنا في كتاب كلٍّ منهم كم مرّةً جاء العرنجيُّ في كلّ مئة موضعٍ ورد فيه اللفظُ الإنجليزيّ في أصله، وقابلنا ذلك بأصول العرب.`,
     nahda_b: b => `${b.tr} في «${b.t}» (${b.y}م)`,
     lg_old: 'أصولُ المتقدّمين', lg_nahda: 'ترجمتا الشدياق والبستاني',
-    n_nahda: 'لا يُعرض من الألفاظ إلا ما ورد في أصول هذه التراجم خمسَ عشرةَ مرّةً فصاعدًا، ولا يُحسب لمترجمٍ إلا ما ورد في كتابه خمسَ مرّاتٍ فصاعدًا، وما دون ذلك مُعلَّمٌ بشَرطة. ورصائفُ هذه الكتب فِقَرٌ طوال، فالعددُ فيها أمارةٌ لا قضاء؛ غير أنه يشهد لما في العرنجيّة من أنّ التفرنج عريقٌ في عصر الترجمة، لا حادثٌ في السنين القريبة.',
+    n_nahda: 'لا يُعرض من الألفاظ إلا ما ورد في أصول هذه التراجم خمسَ عشرةَ مرّةً فصاعدًا، ولا يُحسب لمترجمٍ إلا ما ورد في كتابه خمسَ مرّاتٍ فصاعدًا، وما دون ذلك مُعلَّمٌ بشَرطة. ورصائفُ هذه الكتب فِقَرٌ طوال، فالعددُ فيها أمارةٌ لا قضاء.',
+    nahda_paper: 'وقد نظر صاحبُ الرصائف في بحثه في نقل ما يتصاحب من الألفاظ الإنجليزيّة إلى العربيّة في أربعين ترجمة، خمسٌ منها في هذه الخزانة: ترجمةُ الشدياق والبستانيّ وإبراهيم مصوّر ومكرزل وأبي حديد. فوجد ما يوافق المقابلاتِ الحرفيّةَ الشائعةَ اليوم لا يجاوز سبعةً ونصفًا من كلّ مئة في تراجم المئة التاسعة عشرة، وأربعةَ عشر في أوائل العشرين، ثم غلب النقلُ الحرفيّ حتى بلغ ثلاثةً وثمانين من كلّ مئة في آخرها. وفي هذا الجدول ما يوافق ذلك، وفيه أنّ بعض العرنجيّة قديمٌ في عصر الترجمة، كـ«يمكن» عند البستانيّ، و«خُطّة» عند مكرزل.',
     nahda_tip: (w, c, o, x) => `<b dir="ltr">${w}</b> «${c}»<br>في أصول المتقدّمين: ${o}<br>في الترجمتين: ${x}<br>لكلّ مئة موضع`,
     ag_book: 'إلى كتاب العرنجيّة وفوائده',
+    f_anach: 'لفظٌ قديمٌ قرأه المترجمون بمعناه المحدث',
+    anach_lede: 'وفي الرصائف ما يُصدّق ما بيّنه صاحبُها في بحثه «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر»: أنّ طائفةً من ألفاظ العرب تغيّرت دلالاتها، فصار المتأخّرون يفسّرون بها كلام الأوائل على معانيها الحادثة، والترجمةُ أظهرُ لذلك من غيرها، لأنّ المترجم لا بدّ له أن يفسّر كلّ لفظ. وهذه ألفاظٌ قرأنا كلَّ موضعٍ وردت فيه بإزاء الترجمة المذكورة:',
+    h_lw: 'اللفظ في الأصل', h_lold: 'معناه عند العرب', h_ltr: 'ما كتبه المترجم', h_ln: 'المواضع', h_lb: 'الكتب',
+    n_anach: 'وشواهدُ هذه الألفاظ وأخواتها، كالدولة والمستبدّ والقائمة والمجتمع والحكومة، مبسوطةٌ في صفحة العرنجيّة.',
+    m7t: 'قراءةُ المواضع', m7: 'لم يُعدَّ المقابلُ العرنجيّ في أصول العرب بصورته وحدها: قُرئ كلُّ موضعٍ ورد فيه، وهي ١٧١٩ موضعًا، فقُسمت أربعة أقسام: ما جاء بالمعنى المحدث، وما جاء بمعنًى قديم، وما كان لفظًا آخر يوافقه في الحروف، كـ«يدّعي» من الدعوى بإزاء «يُدعى»، وما كان من حواشي محقّق «كتاب الحيل» المعاصر لا من كلام بني موسى. ولا يُعدّ في النسب إلا القسمُ الأوّل.',
+    m8t: 'مصادرُ النظر',
     m5t: 'معجمُ المقابلة', m5: 'معاملُ دايس: ضِعفُ عدد الرصائف التي اجتمع فيها اللفظان، مقسومًا على مجموع ما ورد فيه كلٌّ منهما. وأُقصيت حروفُ المعاني، وما غلب عليه أن يكون اسمَ علم.',
   },
   en: {
@@ -437,32 +462,39 @@ window.PAGE_T = {
     m4t: 'Correlation', m4: 'Pearson’s coefficient between the number of words in the original and in the translation, across all the pairs of a book.',
     m6t: 'What Raṣāʾif adds to al-ʿAranjiyya', m6: 'We counted the pairs, among the English translations of Arabic books, whose English contains the word as a whole word, and looked in their Arabic for the modern calque, with whatever prefixes and suffixes attach to it. We then drew out the Arabic lemmas that occur in those pairs more often than their usual rate in the corpus, by log-likelihood, kept those that carry the meaning, and counted the pairs that contain each: the counts are mechanical, the choice is a reader’s.',
     h_ag: 'What Raṣāʾif adds to al-ʿAranjiyya',
-    ag_lede: (n, r) => `The book al-ʿAranjiyya records words and constructions that spread through modern Arabic as translations of English, each with what the Arabs used to say in its place. We took ${n} of them, from its notes and from what appears in passing in its tables, and followed them through the English translations of Arabic books: wherever the translator wrote the English word, we looked at the Arabic original — does it hold what modern writers set against that word, or something else, and what did the Arabs say instead? Then we looked at the books translated from English into Arabic: what did their translators set against the same word? That came to ${r} passages; here is what they show. Open any card to see an example of each rendering.`,
-    ag_t_words: 'English words from the notes of al-ʿAranjiyya', ag_t_rows: 'passages where the translator wrote one of them', ag_t_zero: 'words whose modern calque never occurs in the originals', ag_t_med: 'median share of passages holding the calque',
+    ag_lede: (n, r) => `The book al-ʿAranjiyya records words and constructions that spread through modern Arabic as translations of English, each with what the Arabs used to say in its place. We took ${n} of them, from its notes and from what appears in passing in its tables, and followed them through the English translations of Arabic books: wherever the translator wrote the English word, we looked at the Arabic original — does it hold what modern writers set against that word, or something else, and what did the Arabs say instead? We did not stop at the form of the word, for an old word may share its letters with a calque and not its meaning: every passage of the originals that holds the calque was read for itself, and those where it bears an older sense were not counted. Khuṭṭa in the verse “an evil khuṭṭa it was” is a case or course, not a plan; fashal in their speech is cowardice, not failure. Then we looked at the books translated from English into Arabic: what did their translators set against the same word? That came to ${r} passages; here is what they show. Open any card to see an example of each rendering.`,
+    ag_t_words: 'English words from the notes of al-ʿAranjiyya', ag_t_rows: 'passages where the translator wrote one of them', ag_t_zero: 'words whose calque never occurs in the originals in its modern sense', ag_t_med: 'median share of passages holding the calque',
     f_ag: 'What the translator wrote, and what the Arabic original says', lg_calque: 'The modern calque', lg_arab: 'What the Arabs said',
     ag_ph: 'Filter by an English or Arabic word…', ag_s_rows: 'Most passages', ag_s_page: 'Order of the book', ag_s_calque: 'Share of the calque', ag_more: 'Show more',
     ag_cq: 'Modern calque:', ag_pg: p => `al-ʿAranjiyya, p. ${p}`,
     ag_st: (n, c, k, p) => k ? `In ${n} pairs the translator wrote this word; the Arabic original has “${c}” in ${k.toLocaleString('en-US')} of them (${p}).` : `In ${n} pairs the translator wrote this word; the Arabic original never has “${c}”.`,
+    v_none: c => `The Arabic original never has “${c}”.`,
+    v_read: (c, f) => `“${c}” occurs in the Arabic original in ${f}, which we read one by one: `,
+    v_m: m => `${m} in its modern sense`, v_o: o => `${o} in an older sense`, v_x: x => `${x} another word spelt the same`, v_e: e => `${e} from the modern editor’s notes to the Book of Ingenious Devices, not counted`,
+    v_join: '; ', v_end: '.',
+    pairs: (n, f) => n === 1 ? 'one pair' : `${f} pairs`,
+    ag_oldsense: 'In its older sense', ag_anach: 'Where the translator read the old word in its later sense:',
     ag_classic: 'In the Arabic originals', ag_trans: 'In translations into Arabic', ag_open: 'Open to see an example of each rendering',
-    ag_mini_o: (n, k) => `Arabic originals: ${n} pairs, the calque in ${k}`, ag_mini_x: (n, k) => `Arabic translations: ${n} pairs, the calque in ${k}`,
+    ag_mini_o: (n, k) => `Arabic originals: ${n} pairs, the calque in its modern sense in ${k}`, ag_mini_x: (n, k) => `Arabic translations: ${n} pairs, the calque in ${k}`,
     ag_st_x: (n, c, k) => k ? `In ${n} pairs whose English source has this word, the translators wrote “${c}” in ${k.toLocaleString('en-US')}.` : `In ${n} pairs whose English source has this word, the translators never wrote “${c}”.`,
     ag_trans_none: 'The word does not occur in the English sources of the books translated into Arabic.', ag_bytr: 'Calque against occurrences of the word, by translator:',
     ag_search: 'Search the corpus for it', h_word: 'Word', h_old: 'Arabic originals', h_all_tr: 'All translations',
     ag_ex: 'An example from the corpus', ag_alt: 'Alternatives given in al-ʿAranjiyya:', ag_where: l => `The calque occurs mostly in: ${l}.`,
-    ag_note_reflect: 'In Ibn al-Haytham’s Optics, inʿikās is the reflection of light from polished bodies, its literal sense; what al-ʿAranjiyya objects to is yaʿkis in the sense of “to indicate”.',
-    ag_note_challenge: 'In these texts taḥaddī is a prophet’s challenge to his people by a miracle, and birāz is single combat in war — not “challenges” in the sense of hardships.',
-    ag_note_simple: 'In books of medicine and philosophy basīṭ means simple as opposed to compound, as a single drug — not “simple” in the sense of easy.',
-    ag_note_lesson: 'Dars in these texts is the study of a subject under a teacher, not a lesson in the sense of a moral.',
-    ag_note_humanity: 'For the philosophers, insāniyya is the essence of being human, not humankind as a whole.',
-    ag_note_called: 'Yudʿā occurs mostly in al-Ṭabarī’s History; yuqālu lahu is many times more frequent in these passages.',
     n_ag: 'The equivalents under each word were chosen from the lemmas frequent in those pairs; the figure is the number of pairs that contain each. Two of them may share a pair, and a lemma may occur in a pair in another sense. Click the English word to search the corpus for it.',
     f_nahda: 'Arabic originals and the translators of the Nahḍa: the calque per hundred occurrences',
     nahda_lede: (n, l) => `The corpus holds ${n} books translated from English by translators of the Nahḍa and after: ${l}. For each translator we counted how often the calque appears for every hundred occurrences of the English word in the source, and set this against the Arabic originals.`,
     nahda_b: b => `${b.tr}’s “${b.t}” (${b.y})`,
     lg_old: 'Classical originals', lg_nahda: 'al-Shidyāq and al-Bustānī',
-    n_nahda: 'Only words that occur at least fifteen times in the sources of these translations are shown, and a translator is counted only where the word occurs at least five times in his book; other cells are marked with a dash. The pairs of these books are long paragraphs, so the figures are an indication, not a verdict; but they bear out al-ʿAranjiyya’s claim that this Europeanised Arabic is as old as the age of translation, not a thing of recent years.',
+    n_nahda: 'Only words that occur at least fifteen times in the sources of these translations are shown, and a translator is counted only where the word occurs at least five times in his book; other cells are marked with a dash. The pairs of these books are long paragraphs, so the figures are an indication, not a verdict.',
+    nahda_paper: 'In his paper on the translation of English collocations, the compiler of Raṣāʾif examined forty translations, five of them in this corpus: al-Shidyāq, al-Bustānī, Ibrāhīm Muṣawwar, Mukarzal and Abū Ḥadīd. Renderings matching the literal equivalents usual today were no more than 7.5 per cent in the nineteenth-century translations and 14 per cent in the early twentieth, after which literal rendering prevailed, reaching 83 per cent by the century’s end. The table agrees, and shows too that some calques are as old as the age of translation, such as yumkin in al-Bustānī and khuṭṭa in Mukarzal.',
     nahda_tip: (w, c, o, x) => `<b>${w}</b> “${c}”<br>Classical originals: ${o}<br>The two translations: ${x}<br>per hundred occurrences`,
     ag_book: 'To the book al-ʿAranjiyya and its lessons',
+    f_anach: 'Old words the translators read in their modern sense',
+    anach_lede: 'Raṣāʾif bears out what its compiler set out in his paper on reading later meanings into earlier words: some Arabic words have changed their sense, and later readers explain the early texts by the new meanings; translation shows this more plainly than anything, since a translator must commit himself on every word. These are words whose every occurrence against the rendering named was read:',
+    h_lw: 'Word in the original', h_lold: 'Its sense in early Arabic', h_ltr: 'The translator wrote', h_ln: 'Passages', h_lb: 'Books',
+    n_anach: 'Examples of these and of others like them — dawla, mustabidd, qāʾima, mujtamaʿ, ḥukūma — are set out on the al-ʿAranjiyya page.',
+    m7t: 'Reading the passages', m7: 'The calque was not counted in the Arabic originals by its form alone: each of its 1,719 occurrences was read and put in one of four classes — the modern sense; an older sense; another word of the same spelling, such as yaddaʿī, “claims”, beside yudʿā, “is called”; and the modern editor’s notes to the Book of Ingenious Devices rather than the Banū Mūsā’s text. Only the first class enters the shares.',
+    m8t: 'Works drawn on',
     m5t: 'Lexicon', m5: 'The Dice coefficient: twice the number of pairs containing both words, divided by the sum of the pairs containing each. Function words, and words that are mostly proper names, are left out.',
   }
 };
@@ -502,6 +534,7 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
 
   function render() {
     if (!D) return;
+    renderPapers();
     const B = Object.values(D.books), A = B.filter(b => b.dir === 'ar'), X = B.filter(b => b.dir === 'xx');
     const O = D.overall_ar || D.overall, OX = D.overall_xx, sA = A.reduce((s, b) => s + b.ar_tokens, 0), sE = A.reduce((s, b) => s + b.en_tokens, 0);
     const mean = sE / sA;
@@ -622,7 +655,7 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
   const bookName = s => { const b = D.books[s]; return b ? name(b) : s; };
   function renderAg() {
     if (!G || !D) return;
-    const I = G.items, rowsAll = I.reduce((s, i) => s + i.rows, 0), zero = I.filter(i => !i.calque_rows).length;
+    const I = G.items, rowsAll = I.reduce((s, i) => s + i.rows, 0), zero = I.filter(i => !(i.ver ? i.ver.M : i.calque_rows)).length;
     const shares = I.map(i => i.calque_share || 0).sort((a, b) => a - b), med = shares[Math.floor(shares.length / 2)];
     $('agLede').textContent = t('ag_lede')(fmt(I.length), fmt(rowsAll));
     tiles($('agTiles'), [[fmt(I.length), 'ag_t_words'], [fmt(rowsAll), 'ag_t_rows'], [fmt(zero), 'ag_t_zero'], [pct(med), 'ag_t_med']]);
@@ -632,13 +665,16 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
     const list = q ? L : L.slice(0, agShown);
     const hlOf = i => s => { try { return esc(s).replace(new RegExp(i.en_rx, 'gi'), m => `<mark>${m}</mark>`); } catch (e) { return esc(s); } };
     const exHtml = (p, hl) => p && p.ex_ar ? `<div class="ex"><div class="a" lang="ar">${esc(p.ex_ar)}</div><div class="e" lang="en">${hl(p.ex_en)}</div><div class="src">${esc(bookName(p.ex_src))}</div></div>` : '';
-    const rend = (label, rows, share, cls, body) => `<details class="rend"><summary><span class="l ${cls === 'cq' ? 'cq-l' : ''}" lang="ar">${esc(label)}</span><span class="b ${cls === 'cq' ? 'cq-b' : ''}"><i style="--w:${(100 * share).toFixed(2)}%"></i></span><span class="n">${fmt(rows)}</span></summary>${body}</details>`;
+    const rend = (label, rows, share, cls, body) => `<details class="rend"><summary><span class="l ${cls === 'cq' ? 'cq-l' : cls === 'old' ? 'old-l' : ''}" lang="ar">${esc(label)}</span><span class="b ${cls === 'cq' ? 'cq-b' : ''}"><i style="--w:${(100 * share).toFixed(2)}%"></i></span><span class="n">${fmt(rows)}</span></summary>${body}</details>`;
     $('ag').innerHTML = list.map(i => {
       const word = i.word || i.key, hl = hlOf(i);
       const picks = i.top.filter(p => p.rows > 0);
       const xs = (i.xx_top || []).filter(p => p.rows > 0);
-      const where = i.calque_rows >= 5 && i.calque_in_books ? t('ag_where')(i.calque_in_books.slice(0, 3).map(([s, n]) => `${bookName(s)} (${fmt(n)})`).join(ar() ? '، ' : ', ')) : '';
-      const note = SITE.t('ag_note_' + i.key), hasNote = note && note !== 'ag_note_' + i.key;
+            const v = i.ver || {}, f = (v.M || 0) + (v.O || 0) + (v.X || 0) + (v.E || 0);
+      const vparts = [v.M ? t('v_m')(fmt(v.M)) : '', v.O ? t('v_o')(fmt(v.O)) : '', v.X ? t('v_x')(fmt(v.X)) : '', v.E ? t('v_e')(fmt(v.E)) : ''].filter(Boolean);
+      const vtext = f ? t('v_read')(i.calque, t('pairs')(f, fmt(f))) + vparts.join(t('v_join')) + t('v_end') : t('v_none')(i.calque);
+      const gloss = ar() ? v.old_ar : v.old_en, modNote = ar() ? v.mod_ar : v.mod_en;
+      const mark = s_ => esc(s_);
       const byTr = Object.entries(i.xx_books || {}).filter(([, v]) => v[1] >= 5).sort((a, b) => (+D.books[a[0]]?.tr_year || 0) - (+D.books[b[0]]?.tr_year || 0))
         .map(([s, v]) => `${trn(D.books[s] || {})} ${fmt(v[2])}/${fmt(v[1])}`).join(ar() ? '، ' : ', ');
       return `<details class="agc"><summary>
@@ -648,8 +684,9 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
           <div class="open-hint">${esc(t('ag_open'))}</div></summary>
         <div class="cols2">
           <div><h4>${esc(t('ag_classic'))}</h4>
-            <p class="st">${esc(t('ag_st')(fmt(i.rows), i.calque, i.calque_rows, '\u2066' + pct(i.calque_share) + '\u2069'))}</p>
-            ${rend(i.calque, i.calque_rows, i.calque_share || 0, 'cq', where ? `<p class="nt">${esc(where)}</p>` : '')}
+            <p class="st">${esc(vtext)}</p>
+            ${i.calque_rows ? rend(i.calque, i.calque_rows, i.calque_share || 0, 'cq', (modNote ? `<p class="nt">${esc(modNote)}</p>` : '') + exHtml(v.mod_ex, hl)) : ''}
+            ${v.O ? rend(t('ag_oldsense'), v.O, i.rows ? v.O / i.rows : 0, 'old', (gloss ? `<p class="nt">${esc(gloss)}</p>` : '') + exHtml(v.old_ex, hl)) : ''}
             ${picks.map(p => rend(p.shown, p.rows, p.share, '', exHtml(p, hl))).join('')}
           </div>
           <div><h4>${esc(t('ag_trans'))}</h4>
@@ -660,7 +697,7 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
           </div>
         </div>
         ${i.alts && i.alts !== '—' ? `<p class="alt">${esc(t('ag_alt'))} <span lang="ar">${esc(i.alts)}</span></p>` : ''}
-        ${hasNote ? `<p class="nt">${esc(note)}</p>` : ''}
+        ${(v.anach || []).filter(x => !v.old_ex || x.ex_ar !== v.old_ex.ex_ar).length ? `<div class="anx"><p class="nt">${esc(t('ag_anach'))}</p>${v.anach.filter(x => !v.old_ex || x.ex_ar !== v.old_ex.ex_ar).map(x => exHtml(x, hl)).join('')}</div>` : ''}
         <p class="nt"><a href="index.html?q=${encodeURIComponent(word.split(' / ')[0])}">${esc(t('ag_search'))}</a></p>
       </details>`;
     }).join('');
@@ -675,14 +712,32 @@ addEventListener('DOMContentLoaded', function () {   // after js/site.js has bui
     $('nahda').innerHTML = `<thead><tr><th>${esc(t('h_word'))}</th><th>${esc(t('h_old'))}</th>${X.map(([, b]) => `<th>${esc(trn(b))}<small>${esc(b.tr_year || '')}</small></th>`).join('')}<th>${esc(t('h_all_tr'))}</th></tr></thead><tbody>` +
       N.map(n => `<tr><td class="w"><span lang="en">${esc(n.i.word || n.i.key)}</span><small lang="ar">${esc(n.i.calque)}</small></td>${cell(n.o, true)}${X.map(([s]) => { const v = (n.i.xx_books || {})[s]; return cell(v && v[1] >= 5 ? 100 * v[2] / v[1] : null); }).join('')}${cell(n.x)}</tr>`).join('') + '</tbody>';
   }
+  let P = null;
+  const markHl = s_ => esc(s_).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>');
+  function renderPapers() {
+    if (!P || !D) return;
+    $('anachTbl').innerHTML = `<thead><tr><th>${esc(t('h_lw'))}</th><th>${esc(t('h_lold'))}</th><th>${esc(t('h_ltr'))}</th><th>${esc(t('h_ln'))}</th><th>${esc(t('h_lb'))}</th></tr></thead><tbody>` +
+      P.anach.filter(a => a.n).map(a => `<tr><td lang="ar" class="w">${esc(a.word)}</td><td>${esc(ar() ? a.old_ar : a.old_en)}</td><td lang="en">${esc(a.en)}</td><td>${fmt(a.n)}</td><td>${fmt(a.n_books)}</td></tr>`).join('') + '</tbody>';
+  }
+  const REFS = {
+    ar: [['الغامديّ، أحمد بن حسن. «العرنجيّة: بلسانٍ عربيٍّ هجين». ط٢. لندن: تكوين للدراسات والأبحاث، ١٤٤٤هـ / ٢٠٢٢م.', 'aranjiyya.html'],
+         ['الغامديّ، أحمد بن حسن. «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر». مجلّة المجمع الجزائريّ للّغة العربيّة، المجلّد ٢٢، العدد ١ (٢٠٢٦م)، ص ١١–٣٦.', 'https://asjp.cerist.dz/en/article/298700'],
+         ['الغامديّ، أحمد بن حسن. «نقلُ ما يتصاحب من الألفاظ الإنجليزيّة إلى العربيّة، وتبدُّلُ مذاهب المترجمين فيه في المئة العشرين للميلاد»، بالإنجليزيّة. مجلّة العالم العربيّ الإنجليزيّة للترجمة والدراسات الأدبيّة (AWEJ)، المجلّد ١٠، العدد ١ (٢٠٢٦م)، ص ١١–٣٤.', 'https://doi.org/10.24093/awejtls/vol10no1.2']],
+    en: [['Al-Ghamdi, Ahmed Hasan. al-ʿAranjiyya: bi-lisānin ʿarabiyyin hajīn [In a Hybrid Arabic Tongue]. 2nd ed. London: Takween, 2022.', 'aranjiyya.html'],
+         ['Al-Ghamdi, Ahmed Hasan. “Taḥmīl al-lafẓ al-mutaqaddim dalālat al-istiʿmāl al-mutaʾakhkhir” [Anachronistic Assignment of Later Usage-Based Meanings to Earlier Lexical Forms]. Journal of the Algerian Academy of the Arabic Language 22, no. 1 (2026): 11–36.', 'https://asjp.cerist.dz/en/article/298700'],
+         ['Al-Ghamdi, Ahmed Hasan. “Translating Collocations: Evolving Trends and Practices in Twentieth-Century English-to-Arabic Translation.” Arab World English Journal for Translation & Literary Studies 10, no. 1 (2026): 11–34.', 'https://doi.org/10.24093/awejtls/vol10no1.2']]
+  };
+  function renderRefs() { $('refs').innerHTML = REFS[ar() ? 'ar' : 'en'].map(([c, u]) => `<li><a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(c)}</a></li>`).join(''); }
+  fetch('aranj-papers.json').then(r => r.json()).then(j => { P = j; renderPapers(); }).catch(() => {});
   $('agQ').addEventListener('input', renderAg);
   $('agMore').addEventListener('click', () => { agShown += 12; renderAg(); });
   document.querySelectorAll('#s-aranj .seg button').forEach(b => b.addEventListener('click', () => { agSort = b.dataset.s; renderAg(); }));
-  fetch('aranj-stats.json').then(r => r.json()).then(j => { G = j; renderAg(); }).catch(() => { $('s-aranj').hidden = true; });
+  fetch('aranj-stats.json').then(r => r.json()).then(j => { G = j; renderAg(); }).catch(e => { console.error('AG', e && e.stack); $('s-aranj').hidden = true; });
 
-  window.onSiteLang = () => render();
+  window.onSiteLang = () => { render(); renderRefs(); };
+  renderRefs();
   fetch('stats.json').then(r => r.json()).then(j => { D = j; $('loading').hidden = true; $('content').hidden = false; render(); })
-    .catch(() => { $('loading').textContent = SITE.lang === 'ar' ? 'تعذّر جمعُ الإحصاء.' : 'The figures could not be loaded.'; });
+    .catch(e => { console.error('ST', e && e.stack); $('loading').textContent = SITE.lang === 'ar' ? 'تعذّر جمعُ الإحصاء.' : 'The figures could not be loaded.'; });
 });
 </script>
 <script src="js/site.js"></script>

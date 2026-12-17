@@ -156,6 +156,25 @@ def g2(a, b, c_, d_):   # a: count in subset, b: count in rest; c_: subset size,
 
 out = []
 DRILLS = {}
+HITS = {}
+from aranj_senses import OLD, MOD, PREF_OLD
+VER = json.load(open('/home/claude/build/aranj_verdicts.json'))
+VBYID = {k: dict(zip(v['ids'], v['labels'])) for k, v in VER.items()}
+ANACH = {k: set(v['ids'][i] for i in v['anach']) for k, v in VER.items()}
+def clip(text, rx_list, n):
+    # the sentence or clause holding the first match, widened to about n characters
+    t = text.replace('\r', ' ').replace('\n', ' ')
+    if len(t) <= n: return t
+    pos = 0
+    for rx in rx_list:
+        m = rx.search(t) if rx is not None else None
+        if m: pos = m.start(); break
+    st = max(0, pos - n // 2); en_ = min(len(t), st + n)
+    st = max(0, en_ - n)
+    a = t.rfind(' ', 0, st) + 1 if st else 0; b = t.find(' ', en_); b = len(t) if b < 0 else b
+    return ('… ' if a else '') + t[a:b].strip() + (' …' if b < len(t) else '')
+import hashlib
+def hid(src, ar): return hashlib.md5((src + '|' + ar).encode()).hexdigest()[:10]
 for key, en_rx, ar_rx, calque, alts, page in T:
     erx = re.compile(en_rx)
     sub, books_hit = [], Counter()
@@ -171,7 +190,7 @@ for key, en_rx, ar_rx, calque, alts, page in T:
             if hit:
                 en_hits += len(erx.findall(en_n))
                 sub.append((src, ar, an, al, en)); books_hit[src] += 1
-                if ch: calq_in += 1; calq_in_books[src] += 1
+                if ch: calq_in += 1; calq_in_books[src] += 1; HITS.setdefault(key, []).append({'id': hid(src, ar), 'src': src, 'ar': ar, 'en': en, 'k': ctok(ar_rx, an)})
                 ar_ctok += ctok(ar_rx, an)
         elif hit:
             xx_n += 1; xx_c += has_calque(ar_rx, an)
@@ -235,11 +254,37 @@ for key, en_rx, ar_rx, calque, alts, page in T:
         drill.append({'ar': s_[1], 'en': s_[4], 'src': s_[0], 'shown': lem[1] if lem else '', 'hi': [i for i, t in enumerate(s_[3].split()) if lem and t == lem[0]]})
         if len(drill) >= 10: break
     DRILLS[key] = drill
+    # the calque in the originals, read hit by hit: the modern sense (M), an older sense (O), another word (X), the modern editor's notes (E)
+    vb = VBYID.get(key, {}); hs = HITS.get(key, [])
+    lab = [vb.get(h['id'], 'M') for h in hs]
+    ver = {c_: lab.count(c_) for c_ in 'MOXE'}
+    ver['tok_m'] = sum(h['k'] for h, l in zip(hs, lab) if l == 'M')
+    arx_c = None if ar_rx.pattern.startswith('^') else ar_rx
+    def ex_of(h):
+        toks = h['ar'].split()
+        if ar_rx.pattern.startswith('^'):
+            nt = [re.sub(r'[^\u0621-\u064A]', '', re.sub('[إأآاٱ]', 'ا', re.sub(r'[\u064B-\u0652\u0640]', '', t_))).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي') for t_ in toks]
+            j = next((j for j, t_ in enumerate(nt) if ar_rx.match(t_)), 0)
+            arx_h = re.compile(re.escape(toks[j])) if toks else None
+        else: arx_h = None
+        return {'ex_ar': clip(h['ar'], [arx_h], 260), 'ex_en': clip(h['en'], [erx], 320), 'ex_src': h['src']}
+    good = lambda h: len(h['ar']) < 600
+    o_h = sorted([h for h, l in zip(hs, lab) if l == 'O'], key=lambda h: (not good(h), len(h['ar'])))
+    m_h = sorted([h for h, l in zip(hs, lab) if l == 'M'], key=lambda h: (not good(h), len(h['ar'])))
+    pi = PREF_OLD.get(key)
+    if pi is not None and pi < len(hs) and lab[pi] == 'O': o_h = [hs[pi]] + o_h
+    ver['old_ex'] = ex_of(o_h[0]) if o_h else None
+    ver['mod_ex'] = ex_of(m_h[0]) if m_h else None
+    ver['m_books'] = Counter(h['src'] for h, l in zip(hs, lab) if l == 'M').most_common(4)
+    ver['anach'] = [ex_of(h) for h in hs if h['id'] in ANACH.get(key, set())][:3]
+    if key in OLD: ver['old_ar'], ver['old_en'] = OLD[key]
+    if key in MOD: ver['mod_ar'], ver['mod_en'] = MOD[key]
+    calq_in_true = ver['M']
     out.append({'key': key, 'en_rx': en_rx, 'calque': calque, 'alts': alts, 'page': page,
                 'rows': n, 'en_hits': en_hits, 'en_pm': round(en_hits / EN_TOTAL * 1e6, 1),
-                'calque_rows': calq_in, 'calque_share': round(calq_in / n, 4) if n else None,
+                'calque_rows': calq_in_true, 'calque_share': round(calq_in_true / n, 4) if n else None, 'calque_rows_form': calq_in, 'ver': ver,
                 'calque_rows_corpus': calq_corpus, 'calque_pm': round(calq_tok / AR_TOTAL * 1e6, 1), 'calque_books': calq_books.most_common(4), 'calque_in_books': calq_in_books.most_common(4),
-                'xx_rows': xx_n, 'xx_calque': xx_c, 'xx_hits': xx_hits, 'xx_calque_tok': xx_ctok, 'calque_tok_in': ar_ctok,
+                'xx_rows': xx_n, 'xx_calque': xx_c, 'xx_hits': xx_hits, 'xx_calque_tok': xx_ctok, 'calque_tok_in': ver['tok_m'] if key in VBYID else ar_ctok, 'calque_tok_form': ar_ctok,
                 'books': len(books_hit), 'top': top, 'xx_top': xx_top, 'xx_calque_ex': xx_calque_ex, 'xx_books': {k: v for k, v in xx_books.items()}})
     if 0: print(key, 'corpus', calq_corpus, round(calq_tok / AR_TOTAL * 1e6, 1), calq_books.most_common(3))
     print(f"{key:12} per100 ar={(ar_ctok/en_hits*100 if en_hits else 0):5.1f} xx={(xx_ctok/xx_hits*100 if xx_hits else 0):5.1f} ({xx_hits}) n={n:6} calque_in={calq_in:4} ({(calq_in/n*100 if n else 0):5.1f}%)  xx={xx_c}/{xx_n}  top: " +
@@ -249,3 +294,4 @@ W = json.load(open('/home/claude/build/aranj_words.json'))
 for it in out: it['word'] = W.get(it['key'], it['key'])
 json.dump(DRILLS, open(OUT.replace('aranj-stats.json', 'aranj-drills.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'ar_words': AR_TOTAL, 'en_words': EN_TOTAL, 'items': out}, open(OUT, 'w'), ensure_ascii=False)
+json.dump(HITS, open('/home/claude/build/calque_hits.json', 'w'), ensure_ascii=False, indent=0)

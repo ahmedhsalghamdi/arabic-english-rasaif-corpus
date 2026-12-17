@@ -1,0 +1,450 @@
+{
+"anach": [
+{
+"word": "خُطّة",
+"en": "plan",
+"paper": true,
+"old_ar": "الخَصلةُ والأمرُ والحال",
+"old_en": "a case, an affair, a course",
+"late_ar": "التدبير",
+"late_en": "a plan",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "وهو من قول الأفوه الأودي في قصيدةٍ أولها: يا بَنيِ هَاجَرَ سَاءَتْ ⟦خُطَّةُ⟧ … أَنْ تَرُومُوا النِّصْفَ مِنَّا وَمَحَارْ فقال فيها: فَتَرى الطَّيْرَ على آثارِنَا … رَأىَ عَيْنٍ ثِقَةً أَنْ سَتُمارُ",
+"en": "The motif derives from a poem by al-Afwah al-Awdi that begins: Sons of Hagar, it is a bad ⟦plan⟧ to demand justice and withdrawal from us. In this poem he said: You can see the birds following us, assured that they will be fed.",
+"src": "Akhbar Abi Tammam - Al-Suli",
+"seq": null
+}
+]
+},
+{
+"word": "غَداء، غَداة",
+"en": "lunch",
+"paper": true,
+"old_ar": "طعامُ أوّل النهار، والغَداةُ: البُكرة",
+"old_en": "the morning meal; ghadāt is early morning",
+"late_ar": "طعامُ الظهيرة",
+"late_en": "the midday meal",
+"n": 30,
+"n_books": 10,
+"ex": [
+{
+"ar": "غير أنه إذا كان في ⟦غداة⟧ كل جمعة حمل معه منديلا فيه جردقتان، وقطع لحم سكباج مبرّد، وقطع جبن، وزيتونات، وصرة فيها ملح، وأخرى فيها أشنان وأربع بيضات ليس منها بدّ، ومعه خلال.",
+"en": "However, every Friday ⟦lunch⟧-time, he would fold a napkin containing two coarse, flat loaves, a few slices of cold, pickled meat, a portion of cheese, some olives, a little bag of salt and another of washing powder, four eggs (these were a must) and a toothpick.",
+"src": "Al-Bukhala - Al-Jahiz",
+"seq": 217
+},
+{
+"ar": "تأمرن الذي ينطلق بي إلى الأسد ثمّ لا يتبعني لعلّي أبطئ على الأسد بعض الإبطاء حتّى يتأخّر ⟦غداؤه⟧",
+"en": "“Command my escort not to hurry me along; I’ll take my time, and the lion’s ⟦lunch⟧ will arrive late.",
+"src": "Kalila wa-Dimna - Ibn al-Muqaffa",
+"seq": 969
+}
+]
+},
+{
+"word": "حمارُ الوحش",
+"en": "zebra",
+"paper": true,
+"old_ar": "الحمارُ البرّيّ غيرُ المستأنَس",
+"old_en": "the wild ass, the untamed donkey",
+"late_ar": "الحمارُ المخطَّط",
+"late_en": "the striped zebra",
+"n": 10,
+"n_books": 1,
+"ex": [
+{
+"ar": "… فَمِنَّا الْـمُحْرِمُ وَمِنَّا غَيْرُ الْـمُحْرِمِ، إِذْ بَصُرْتُ بِأَصْحَابِي يَتَرَاءَوْنَ شَيْئًا، فَنَظَرْتُ فَإِذَا ⟦حِمَارُ⟧ وَحْشٍ. فَأَسْرَجْتُ فَرَسِي وَأَخَذْتُ رُمْحِي، ثُمَّ رَكِبْتُ، فَسَقَطَ مِنِّي سَوْطِي، فَقُلْتُ لأَصْحَابِي …",
+"en": "… and we reached al-Qāḥah. Some of us were in consecration while others were not. I noted that my companions were looking at something. I looked and saw a ⟦zebra⟧. I put the saddle on my horse and took my spear. I rode, but I dropped my whip. I said to my companions who were in consecration: “Hand me my whip”. …",
+"src": "Sharh Sahih Muslim - Al-Nawawi",
+"seq": 7969
+}
+]
+},
+{
+"word": "دولة",
+"en": "state",
+"paper": true,
+"old_ar": "الدَّورةُ والنَّوبةُ في الأمر والغلَبة",
+"old_en": "a turn of fortune, one’s turn in power",
+"late_ar": "البلادُ يحكمها أهلُ سلطان",
+"late_en": "a state",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "فلما مات الحجاج وقام سليمان، قال الفرزدق: لئن نفّر الحجّاج آل معتّب... لقوا ⟦دولة⟧ كان العدوّ يدالها لقد أصبح الأحياء منهم أذلة... وموتاهم في النّار كلحا سبالها",
+"en": "When al-Hajjaj died and Sulayman became caliph, al-Farazdaq said: If al-Hajjaj was driven away by his tribe of Mu'attib, That’s because they found a ⟦state⟧ ruled by their enemy. The living ones among them had become humiliated And their dead were in hellfire with faded moustaches.",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": 2530
+}
+]
+},
+{
+"word": "مستبدّ",
+"en": "despot",
+"paper": true,
+"old_ar": "المنفردُ برأيه لا يشاور",
+"old_en": "one who keeps his own counsel, consulting no one",
+"late_ar": "الطاغيةُ المتجبّر",
+"late_en": "a despot",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "لابن هبيرة يوصي ابنه : وأوصى ابن هبيرة ولده فقال: لا تكن أول مشير، وإياك والهوى والرأي الفطير. ولا تشيرنّ على ⟦مستبد⟧ [ولا على وغد ولا على مسكون ولا على لجوج، وخف الله في موافقة هوى المستشير]، فإن التماس موافقته لؤم، والاستماع منه خيانة.",
+"en": "… his son Ibn Hubayra advised his son. “Do not be the first one to give advice,” he said. “Beware of passion and a hasty advice. Do not give advice to a ⟦despot⟧, a scoundrel, a fickle man, or an insistent one. Fear God by not giving partial advice that agrees with the desire of the one asking for it; seeking …",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": 379
+}
+]
+},
+{
+"word": "قائمة",
+"en": "catalogue",
+"paper": true,
+"old_ar": "ظاهرةٌ ثابتةٌ مستقرّة",
+"old_en": "standing, established, well known",
+"late_ar": "ثَبَتٌ تُكتب فيه الأسماء",
+"late_en": "a list",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "فكتب إلي: «الخصال التي تدعو إلى ذلك كثيرة، وهي ⟦قائمة⟧ معروفة من ذلك سرعة امتلاء البالوعة، وما في تنقيتها من شدة المؤنة، ومن ذلك أن الإقدام إذا كثرت، كثر المشي على ظهور السطوح المطيّنة، وعلى أرض البيوت المجصّصة، والصعود على الدرج الكثيرة.",
+"en": "He sent me the following letter : ‘The ⟦catalogue⟧ of factors prompting the increase is extensive and widely acknowledged. It includes the high cost of having the cess-pit drained more frequently because it fills up faster. There is the fact that, the more feet there are, the more the roof and floors …",
+"src": "Al-Bukhala - Al-Jahiz",
+"seq": 708
+}
+]
+},
+{
+"word": "مجتمع",
+"en": "community",
+"paper": true,
+"old_ar": "موضعُ الاجتماع",
+"old_en": "the place where people gather",
+"late_ar": "الناسُ والقومُ والجماعة",
+"late_en": "a community, a society",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "ثمّ المعتدلون والمتّخذون البيوت للمأوى قد يتكاثرون في البسيط الواحد بحيث يتناكرون ولا يتعارفون فيخشون طرق بعضهم بعضا بياتا فيحتاجون إلى حفظ ⟦مجتمعهم⟧ بإدارة ماء أو أسوار تحوطهم",
+"en": "Now, the temperate people who use houses for shelter become very numerous and have many houses in one area. They become strangers to each other and no longer know each other. They fear surprise attacks at night. Therefore, they must protect their ⟦community⟧ by surrounding it with a wall to guard them.",
+"src": "Muqaddima - Ibn Khaldun",
+"seq": 4981
+}
+]
+},
+{
+"word": "فشل",
+"en": "failure",
+"paper": true,
+"old_ar": "الجُبنُ والضعفُ عند اللقاء",
+"old_en": "cowardice, losing heart",
+"late_ar": "الإخفاقُ وخيبةُ السعي",
+"late_en": "failure",
+"n": 6,
+"n_books": 5,
+"ex": [
+{
+"ar": "قيل لأكثم بن صيفيّ: صف لنا العمل في الحرب. قال أقلّوا الخلاف على أمراتكم، فلا جماعة لمن اختلف عليه. واعلموا أن كثرة الصياح من ⟦الفشل⟧؛ فتثبّتوا؛ فإن أحزم الفريقين الرّكين.",
+"en": "… asked to say what should be done in war. “Don’t disagree about your commanders,” he replied, “for no one over whom there is disagreement will command a unifying authority. Know that shouting a lot is a sign of ⟦failure⟧; so be firm, for the more determined of the two parties is the one that is calm.",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": null
+},
+{
+"ar": "… ذلك فحصن عنه أسرارك، وعم عليه آثار تدبيرك، ولا يطلعن على شيءٍ من مكايدتك له بقولٍ ولا فعل، فيأخذ حذره، ويعرف مواضع عوارك، فإنَّ تحصين الأسرار أخذٌ بأزمة التدبير، والإكثار من الوعيد للأعداء ⟦فشل⟧. ولكن داج عدوك ما داجاك، وأحص معايبه ما لا حاك.",
+"en": "… of your strategy lest you put him on his guard and he comes to know your weak points. To make your own plans inaccessible is to hold the reins of the initiative.            ⟦Failure⟧ lies in threatening your enemy excessively. Flatter him while he flatters you and count his faults as he insults you.",
+"src": "Rasa'il al-Jahiz - Al-Jahiz",
+"seq": null
+}
+]
+},
+{
+"word": "قناعة",
+"en": "conviction",
+"paper": false,
+"old_ar": "الرضا بالقَسْم",
+"old_en": "contentment with one’s lot",
+"late_ar": "اليقينُ والاعتقاد",
+"late_en": "conviction",
+"n": 4,
+"n_books": 2,
+"ex": [
+{
+"ar": "… اعلم أنَّ الموثق بمودته قليل، وقد صار اليوم المعتمد عليه في صحَّة العقدة، وفي كرم الغيب والعشرة، عنقاء مُغْرِبٍ. ولا أعلم الكبريت الأحمر إلا أوجد منه. وإني لأظنُّ ⟦القناعة⟧ أكثر منه. وما أكثر من جعل انقطاع سببه وضعف طمعه لانقطاع سببه قناعةً.",
+"en": "… Nowadays, the man who can be relied on, in private and in company, will turn out to be a phantom. I shall only acknowledge the philosopher’s stone if and when I see it work - and I think that ⟦conviction⟧ is something more than that. How often is apparent conviction nothing more than a guise for resignation?",
+"src": "Rasa'il al-Jahiz - Al-Jahiz",
+"seq": null
+},
+{
+"ar": "الثاني والعشرون: أنَّ من ملأ قلبه من الرِّضا بالقدر، ملأ الله صدره غنًى وأمنًا ⟦وقناعةً⟧، وفرَّغ قلبه لمحبَّته، والإنابة إليه، والتوكُّل عليه. ومن فاته حظُّه من الرِّضا، امتلأ قلبه بضدِّ ذلك، واشتغل عمَّا فيه سعادته وفلاحه. فالرِّضا يفرِّغ القلب …",
+"en": "Twenty-second, whose heart is filled with contentment with divine predestination, God fills it with richness, peace, and ⟦conviction⟧, emptying his heart for God’s love, repentance, reliance, and whoever lacks it his heart is filled with the opposite. Contentment empties the heart for God whereas resentment …",
+"src": "Madarij al-Salikin (Volume Two) - Ibn Qayyim al-Jawziyya",
+"seq": null
+}
+]
+},
+{
+"word": "حكومة",
+"en": "government",
+"paper": false,
+"old_ar": "الحُكمُ بين الخصمين",
+"old_en": "judging between two parties",
+"late_ar": "القائمون بأمر البلاد",
+"late_en": "a government",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "وقال النبي صلّى الله عليه وآله وسلّم: «عدل ساعة في ⟦حكومة⟧ خير من عبادة ستين سنة». وقال صلّى الله عليه وآله وسلّم: كلّكم راع، وكلّ راع مسئول عن رعيته.",
+"en": "The Prophet, may God’s blessing and peace be upon him, said, “Being just for one hour in ⟦government⟧ is better than worshiping for sixty years.” And he said, may God’s blessing and peace be upon him, “Each of you is a shepherd, and each shepherd is responsible for his flock.”",
+"src": "Al-Iqd al-Farid - Ibn Abd Rabbih",
+"seq": 38
+}
+]
+},
+{
+"word": "تقليد",
+"en": "tradition",
+"paper": false,
+"old_ar": "اتّباعُ المجتهد من غير نظر",
+"old_en": "following an authority without inquiry",
+"late_ar": "ما يتوارثه القومُ من العادات",
+"late_en": "tradition, custom",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "ووقف ⟦التّقليد⟧ في الأمصار عند هؤلاء الأربعة ودرس المقلّدون لمن سواهم. وسدّ النّاس باب الخلاف وطرقه لمّا كثر تشعّب الاصطلاحات في العلوم. ولما عاق عن الوصول إلى رتبة الاجتهاد",
+"en": "These four authorities are the ones recognized by ⟦tradition⟧ in the (Muslim) cities. Tradition-bound people obliterated all other (authorities), and scholars no longer admit any differences of opinion. The technical terminology of the sciences has become very diversified, and there are obstacles preventing …",
+"src": "Muqaddima - Ibn Khaldun",
+"seq": 5498
+}
+]
+},
+{
+"word": "تجاهَل",
+"en": "ignored",
+"paper": false,
+"old_ar": "أظهر الجهلَ وهو عالم",
+"old_en": "feigned ignorance",
+"late_ar": "أعرض عنه",
+"late_en": "ignored",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "⟦فَتَجَاهَلَ⟧ لَهُ عَمْرٌو، وَأَحَبَّ أَنْ يُرِيَهُ مِنْ نَفْسِهِ مَا يَعْرِفُ بِهِ عَقْلُهُ، وَيَسْتَدِلُّ بِهِ عَلَى صِحَّةِ مَا حَدَّثَهُ بِهِ،",
+"en": "‘Amr ⟦ignored⟧ him but wished to show him from himself that by which he could know his mind and prove the soundness of what he had told him.",
+"src": "Tarikh al-Tabari - Al-Tabari",
+"seq": null
+}
+]
+},
+{
+"word": "إضافيّة",
+"en": "additional",
+"paper": false,
+"old_ar": "نِسبيّة",
+"old_en": "relative",
+"late_ar": "زائدة",
+"late_en": "additional",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "فعُلم أنَّ جهة الشرِّ فيه نسبةٌ ⟦إضافيَّةٌ⟧. ولهذا كانت العقوبات الموضوعة في محالِّها خيرًا في نفسها، وإن كانت شرًّا بالنِّسبة إلى المحلِّ الذي حلّت به لِما أحدثت فيه من الألم الذي كانت الطبيعة قابلةً لضدِّه من اللذَّة، مستعدَّةً له،",
+"en": "It has become known, therefore, that the aspect of evil in them is by virtue of an ⟦additional⟧ will. This is why [legal] punishments when applied in a proper manner are a good in themselves, even if they are an evil with respect to the site (the criminal) on which they are applied because of the pain …",
+"src": "Madarij al-Salikin (Volume Two) - Ibn Qayyim al-Jawziyya",
+"seq": null
+}
+]
+},
+{
+"word": "المشاعر",
+"en": "feelings",
+"paper": false,
+"old_ar": "الحواسّ",
+"old_en": "the senses",
+"late_ar": "العواطف",
+"late_en": "feelings",
+"n": null,
+"n_books": null,
+"ex": [
+{
+"ar": "… حالَ المراقبة والحضورِ مع الله، فإنَّ ذلك تعرُّضٌ منه لحجاب الحقِّ له عن كمال الشُّهود، لأنَّ بقاء العبد مع مداركه وحواسِّه ⟦ومشاعره⟧ وأفكاره وخواطره عند الحضور والمشاهدة هو تعرُّضٌ للحجاب، فينبغي أنّ تتخلَّص مراقبةُ نظر الحقِّ إليك من هذه الآفات.",
+"en": "… kind of opposition, and evidence of Truth’s veiling of Himself from him and depriving him of perfection of witnessing, for the persistence of a servant’s senses, ⟦feelings⟧, ideas, and thoughts when present before God, witnessing, is a kind of veil. Watchfulness must purify itself of these maladies.",
+"src": "Madarij al-Salikin (Volume Two) - Ibn Qayyim al-Jawziyya",
+"seq": null
+}
+]
+}
+],
+"coll": [
+{
+"phrase": "give a competent idea",
+"tr": "يفيد علمًا كافيًا",
+"now": "يعطي فكرةً كافية",
+"literal": "free",
+"src": "Sharh Taba'i al-Hayawan - al-Shidyaq",
+"seq": 6,
+"ar": "… الحيوانات التى تعيش فى البلاد الحارة وتبدى فيها بدهائها ومكرها اضاحيك ومساخر وتقصد بالاذية والكلام عليها كلها فى هذا المولف المولف ١٦ يقضى بالاطالة وبتكرار غير لازم وانما نقتصر على وصف الاشهر منها بما ⟦يفيد علما كافيا⟧ بالباقى فمن ذلك",
+"en": "… the ingenuity of their malice. To describe them all would occupy-too much space in this work, and occasion unnecessary repetitions. I shall therefore confine myself to a delineation of some of the most prominent, which will at the same time give a ⟦competent idea⟧ of all the rest."
+},
+{
+"phrase": "familiar with human society",
+"tr": "ألِف الناس",
+"now": "ألِف المجتمع الإنسانيّ",
+"literal": "free",
+"src": "Sharh Taba'i al-Hayawan - al-Shidyaq",
+"seq": 44,
+"ar": "… الشكل الحسن والخصال الحميدة التى تعجب الناس ومن النشاط والطاعة والانقياد والقوة القابلية للتعليم والخفة واذا صار اهليا ⟦والف الناس⟧ حاذر التخلق بالاخلاق الوحشية وظهر منه ان اعظم بغيته ومراده انما هو ارضا مالكه واجرا امره وخدمته فهو امين …",
+"en": "… complacent qualities which are most likely to conciliate the affection of men. Having been long domesticated, and thus become familiar with ⟦human society⟧, he scarcely retains a symptom of his savage state, and seems to have no higher ambition than that of pleasing and being serviceable. …"
+},
+{
+"phrase": "delight in human society",
+"tr": "يستأنس بهم",
+"now": "يأنس بالمجتمع البشريّ",
+"literal": "free",
+"src": "Sharh Taba'i al-Hayawan - al-Shidyaq",
+"seq": 223,
+"ar": "… وانه يصطاد الضفادع والسمك والطير والحيات والكركى يستاثر البقل والنبات والحبوب ويتباعد عن مقام الناس والظاهر ان اللقلق ⟦يستانس بهم⟧ ايضا ومن طبعه ايضا ان يقطع من بلاد الى اخرى ويقدم الى اوربا فى اواسط شهر اذار وح[ ] يعشش فى روس الشجر وسطوح …",
+"en": "… serpents, while the latter shows a partiality: for vegetables and grain; the crane avoids the abodes of men, but the stork seems to delight in ⟦human society⟧. Storks are migratory, and generally make their appearance in Europe about the middle of March, when they ‘build their nests …"
+},
+{
+"phrase": "my former convictions",
+"tr": "إقناعاتي الماضية",
+"now": "قناعاتي السابقة",
+"literal": "lit2",
+"src": "al-Tuhfa al-Bustaniyya - al-Bustani",
+"seq": 8,
+"ar": "… يخفى ماذا كانت حالتي في وسط تلك الاهوال التي لم ير نظيرها براسي . وبقدر ما يمكنني ان اتذكر كان اضطرابي وقلقي من جرى ⟦اقناعاتي الماضية⟧ ورجوعي عنها الى عزمي الاول الردي اكثر جدا مما كانا من الموت نفسه . وهذا الاضطراب والقلق واهوال النو …",
+"en": "But if I can express at this distance the thoughts I had about me at that time, I was in tenfold more horror of mind upon account of my ⟦former convictions⟧, and the having returned from them to the resolutions I had wickedly taken at first, than I was at death itself; and these, …"
+},
+{
+"phrase": "an inevitable result",
+"tr": "الأمر المقدور الذي لا بدّ من وقوعه",
+"now": "نتيجة حتميّة",
+"literal": "free",
+"src": "Report upon the Basin of the Upper Nile - Garstin",
+"seq": 91,
+"ar": "لانها مُسْنَدة الى سُنَن طبيعية ثابتة . نعم قد لا تكون حادثاتها بسريعة الوقوع فلا يكاد الحسُّ يدركها في قرن من الزمن ولكنها راسخة مستديمة لا صادّ لها ولا مانع حتى يقع لها ⟦الأمر المقدور الذي لا بد من وقوعهِ⟧ .",
+"en": "These last follow natural laws, and, although the action which causes them may be slow, and almost imperceptible within the limits of a generation, it is nevertheless constant and resistless, and must in the end produce an ⟦inevitable result⟧."
+},
+{
+"phrase": "give an idea of the cost",
+"tr": "إبداء رأي في نفقات",
+"now": "إعطاء فكرة عن التكلفة",
+"literal": "free",
+"src": "Report upon the Basin of the Upper Nile - Garstin",
+"seq": 4865,
+"ar": "ولكن اذا كان ينتظر مني ⟦ابداء رأي في نفقات⟧ تلك المشاريع ولو بوجه التقريب فقد انقلبت المسئلة لان المقايسات العمومية المبنية على المعلومات القاصرة لا شأن لها خطير .",
+"en": "If, on the other hand, I am expected to ⟦give an idea⟧, however approximate, of the cost of such projects, it is a very different matter."
+},
+{
+"phrase": "have not been taken into account",
+"tr": "لم يُعتدّ بها",
+"now": "لم تؤخذ في الحسبان",
+"literal": "free",
+"src": "Report upon the Basin of the Upper Nile - Garstin",
+"seq": 4040,
+"ar": "… بحر الجبل هاجراً الغدران والنقائع الضاجعة في مهب الشمال او ان يكون كما زعمهُ بعضهم واصلاً بين هذا البحر ونهر رول الذي هو ممدٌ من ممدات بحر الغزال اما تصرفات ذلك الفرع فطفيفة الى الغاية حتى ⟦لم يعتدَّ بها⟧ في المقارنات المتقدم ذكرها .",
+"en": "… means of the lagoons and marshes to the north, or whether, as some think, it forms a connection between the Bahr-el-Gebel and the river Rohl, a tributary of the Bahr-el-Ghazal. The discharges are so small, that they have not been ⟦taken into account⟧, in the preceding comparisons."
+},
+{
+"phrase": "conformity to public opinion",
+"tr": "الانقياد لأهواء الجمهور",
+"now": "مسايرة الرأي العامّ",
+"literal": "free",
+"src": "Education - Spencer",
+"seq": 12,
+"ar": "ولولا التمسك بالعادات ⟦والانقياد لأهواء الجمهور⟧ لما فاز هاتان اللغتان منا بنصيب،",
+"en": "If we inquire what is the real motive for giving boys a classical education, we find it to be simply conformity to ⟦public opinion⟧."
+},
+{
+"phrase": "its mother tongue",
+"tr": "لغة قومه",
+"now": "لغته الأمّ",
+"literal": "free",
+"src": "Education - Spencer",
+"seq": 750,
+"ar": "… أن الأشياء ذات الأهمية الكبرى الخاصة بكل ما يحيط بنا إنما يتعلمها الإنسان بلا مساعد، أو تذكروا أن الإنسان يتعلم كذلك ⟦لغة قومه⟧ بلا مساعد، أو تذكروا تجارب الحياة والحكمة الخارجة عن نطاق المدرسة التي يستفيدها كل صبي بنفسه، أو لاحظوا حدة …",
+"en": "… surrounding objects which a child gets in its early years is got without help—if they will remember that the child is self-taught in the use of its ⟦mother tongue⟧—if they will estimate the amount of that experience of life, that out-of-school wisdom, which every boy gathers for himself—if …"
+},
+{
+"phrase": "from whatever point of view regarded",
+"tr": "كيفما تأمّلتها، ومن أيّ الوجوه تدبّرتها",
+"now": "من أيّ وجهة نظر",
+"literal": "free",
+"src": "Education - Spencer",
+"seq": 1844,
+"ar": "وهذه الخطة ناكبة عن الهدى كيفما تأملتها، ⟦ومن أي الوجوه تدبرتها⟧،",
+"en": "And if, as all who investigate the matter must admit, physical degeneracy is a consequence of excessive study, how grave is the condemnation to be passed on this cramming-system above exemplified. It is a terrible mistake, from whatever ⟦point of view⟧ regarded."
+},
+{
+"phrase": "plays the part of a friend",
+"tr": "تجعل نفسها خليلًا حميمًا",
+"now": "تلعب دور الصديق",
+"literal": "free",
+"src": "Education - Spencer",
+"seq": 1317,
+"ar": "ولننظر الآن صواب الخطة التي نوصي بها، وما تنتجه من حسن العاقبة، وتلك الخطة هي أن تحذر الأم جعل نفسها آلة عذاب للطفل، بل تتوخى أن جعل نفسها ⟦خليلًا حميمًا⟧ له، بأن لا تزال تحذره الوقوع في الضرر،",
+"en": "But now observe how different will be the results if the system we contend for be consistently pursued—if the mother not only avoids becoming the instrument of punishment, but ⟦plays the part⟧ of a friend, by warning her boy of the punishments which Nature will inflict."
+},
+{
+"phrase": "that mighty chain of mountains",
+"tr": "جبال البيرنيه",
+"now": "سلسلة الجبال العظيمة",
+"literal": "free",
+"src": "History of Hannibal - Abbott",
+"seq": 429,
+"ar": "وهكذا فإنهم عندما وصلوا إلى ⟦جبال البيرنيه⟧، وأدركوا أنهم سوف يُرغمون على تسلقها وقطع قِمَمها والهبوط منها بمثل ذلك العَناء، قطَّبوا وجوهَهم وتولاهم الخوَر وصار كثيرون منهم يتذمرون علَنًا،",
+"en": "When, however, after traveling day after day, they came to the foot of the Pyrenees, and found that they were really going to pass that mighty ⟦chain of mountains⟧, and for this purpose were actually entering its wild and gloomy defiles, the courage of some of them failed, and they began …"
+},
+{
+"phrase": "made a deep impression on the Emperor",
+"tr": "حزن الإمبراطور حزنًا شديدًا",
+"now": "ترك أثرًا عميقًا في الإمبراطور",
+"literal": "free",
+"src": "The Arab Conquest of Egypt - Butler",
+"seq": 2649,
+"ar": "وقد حزن الإمبراطور لهزيمة «حنا» وقتله ⟦حزنًا شديدًا⟧، وبعث إلى القائد «تيودور» يُظهر له مَوجدته وغضبه عليه،",
+"en": "The defeat and death of John made a ⟦deep impression⟧ on the Emperor, who lost no time in signifying his displeasure to Theodore;"
+},
+{
+"phrase": "give some idea of what met the eyes",
+"tr": "يفيد في بيان",
+"now": "يعطي فكرة عمّا",
+"literal": "free",
+"src": "The Arab Conquest of Egypt - Butler",
+"seq": 4541,
+"ar": "على أن وصفنا الذي نصِفه الآن على ما فيه من نقص قد ⟦يُفيده في بيان⟧ ما وقعت عليه أنظار العرب من تلك الآثار عند أول دخولهم في المدينة.",
+"en": "But even a rough sketch like the present, wanting as it is, may serve to ⟦give some idea⟧ of what met the eyes of the Arabs as they entered the city."
+},
+{
+"phrase": "civil war was added to the calamities",
+"tr": "الحرب الأهليّة",
+"now": "الحرب الأهليّة",
+"literal": "same",
+"src": "The Arab Conquest of Egypt - Butler",
+"seq": 3300,
+"ar": "وكذلك ليس من شك في أن الشقاق والاضطراب قد دهما البلاد واجتاحاها كما يجتاح الطاعون الأرض، فلم يمضِ طويل زمن حتى عمَّت الفوضى واندفع لهيب ⟦الحرب الأهلية⟧ بين أهل مصر، فكان ذلك ضغثًا على إبَّالة،",
+"en": "At the same time it is clear that division and disorder were spreading like a plague through the country, and it was not long before ⟦civil war⟧ was added to the calamities of the time."
+},
+{
+"phrase": "a chain of mountains",
+"tr": "سلسلة من جبال نارية",
+"now": "سلسلة جبال",
+"literal": "lit2",
+"src": "Report upon the Basin of the Upper Nile - Garstin",
+"seq": 68,
+"ar": "على عكس ما في المفجرة الغربية فان الفارق ظاهر بيّن أما إِن بين بحيرة كِيفو وبحيرة ادورد البرت ⟦سلسلةً من جبال⟧ نارية تعترض الوادي فتقسم مجموع البحيرات بمنطقتين متخالفتين .",
+"en": "In the Albertine “Rift,” on the contrary, the separation is very marked, as, between Lakes Kivu and Albert Edward, a ⟦chain of mountains⟧, containing several active volcanoes, bars the valley across, and divides the lake series into two distinct systems."
+}
+]
+}
