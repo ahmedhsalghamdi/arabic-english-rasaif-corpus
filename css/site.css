@@ -127,3 +127,4 @@ dl.uses dd{margin:2px 0 0;padding-inline-start:16px;border-inline-start:2px soli
 dl.uses a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 ul.pairs{margin:8px 0;padding-inline-start:18px;display:grid;gap:4px}
 ul.pairs b{color:var(--ink-2)}
+dl.uses bdi.q{display:inline-block;max-width:100%;direction:ltr;text-align:left;font-family:var(--en);font-size:.9em;color:var(--ink-2);line-height:1.6;vertical-align:baseline}
