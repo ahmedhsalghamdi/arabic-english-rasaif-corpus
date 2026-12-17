@@ -143,6 +143,28 @@ body.en .dr .ans .les{font-family:var(--en);font-size:15.5px;line-height:1.75}
 .dr .ans .les .c{color:var(--calque)}
 .dr .ans .les .x{color:var(--eloq)}
 .dr mark.en{background:var(--gold-soft);color:inherit;padding:0 2px;border-radius:2px}
+.dr-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:-1px;position:relative}
+.dr-tabs button{font:inherit;font-size:16px;padding:10px 16px;border:1px solid transparent;border-bottom:none;background:none;color:var(--ink-3);cursor:pointer;border-radius:3px 3px 0 0}
+.dr-tabs button[aria-selected="true"]{background:var(--slab);border-color:var(--line);color:var(--ink);font-weight:700}
+.dr-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+body.en .dr #mxHow{font-family:var(--en);font-size:15.5px;line-height:1.75}
+.dr .mx-q{font-size:21px;line-height:1.75;color:var(--ink);padding:6px 0 16px}
+.dr .mx-q[lang="en"]{font-family:var(--en);direction:ltr;text-align:left}
+.dr .mx-q[lang="ar"]{font-family:var(--ar);font-size:24px;line-height:2}
+.dr textarea[lang="en"]{font-family:var(--en);font-size:17px;direction:ltr;text-align:left}
+.dr .ans h4{font-size:15px;color:var(--ink-3);font-weight:400;margin-bottom:10px}
+body:not(.en) .dr .ans h4{font-family:var(--ar);font-size:17px}
+.dr ol.mx-s{list-style:none;padding:0;margin:0;counter-reset:s}
+.dr ol.mx-s li{counter-increment:s;position:relative;padding:12px 0 12px;border-top:1px dotted var(--line)}
+.dr ol.mx-s li:first-child{border-top:none;padding-top:0}
+.dr ol.mx-s .e{display:block;font-family:var(--en);font-size:16.5px;line-height:1.7;direction:ltr;text-align:left;color:var(--ink-2)}
+.dr ol.mx-s .a{display:block;font-family:var(--ar);font-size:21px;line-height:1.95;direction:rtl;text-align:right;color:var(--ink)}
+.dr ol.mx-s mark{background:none;color:var(--eloq);border-bottom:2px solid var(--gold);padding:0 1px}
+.dr ol.mx-s .src{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+body:not(.en) .dr ol.mx-s .src{font-size:15px}
+.dr .mx-m{font-size:19px;line-height:1.9;color:var(--ink)}
+.dr .mx-m[lang="ar"]{font-family:var(--ar);font-size:22px;line-height:2}
+.dr .mx-m[lang="en"]{font-family:var(--en);font-size:17px;line-height:1.75;direction:ltr;text-align:left}
 .ent .go{margin-top:8px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
 body:not(.en) .ent .go{font-size:15.5px}
 .ent .go a,.ent .go button{color:var(--lapis);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
@@ -243,13 +265,26 @@ html.night .crow summary .tr{color:#C9D8EE}
 
     <details class="sec fold" id="s-dr">
       <summary><h2 data-t="h_dr"></h2><p class="lede" data-t="p_dr"></p></summary>
-      <div class="dr">
+      <div class="dr-tabs" role="tablist">
+        <button role="tab" data-mode="one" aria-selected="true" data-t="tab_one"></button>
+        <button role="tab" data-mode="en" aria-selected="false" data-t="tab_en"></button>
+        <button role="tab" data-mode="ar" aria-selected="false" data-t="tab_ar"></button>
+      </div>
+      <div class="dr" id="drOne">
         <div class="pick"><select id="drW" aria-label="word"></select></div>
         <p class="epi" lang="ar">«ولا تنظر إلى الأصل إلا بعد أن تأتي على الفقرة بتمامها <b>حتى لا تفسد على نفسك الدربة</b>». <span data-t="epi_pg"></span></p>
         <div class="src-en" id="drEn" lang="en"></div>
         <textarea id="drMine" data-tp="dr_ph" aria-label="your translation"></textarea>
         <div class="acts"><button class="btn primary" id="drShow" data-t="dr_show"></button><button class="btn" id="drNext" data-t="dr_next"></button><span class="n" id="drN"></span></div>
         <div class="ans" id="drAns" hidden></div>
+      </div>
+      <div class="dr" id="mx" hidden>
+        <p class="epi" id="mxHow"></p>
+        <div class="mx-q" id="mxQ"></div>
+        <textarea id="mxMine" aria-label="your translation"></textarea>
+        <div class="acts"><button class="btn primary" id="mxSrc" data-t="mx_src"></button><button class="btn" id="mxMod" data-t="mx_model"></button><button class="btn" id="mxNext" data-t="dr_next"></button><span class="n" id="mxN"></span></div>
+        <div class="ans" id="mxSA" hidden></div>
+        <div class="ans" id="mxMA" hidden></div>
       </div>
     </details>
 
@@ -316,9 +351,15 @@ window.PAGE_T = {
         co_end: 'وفي ترجمة أبي حديد (١٩٣٣م) «الحرب الأهليّة» على المقابل الحرفيّ الذي استقرّ بعدُ، وفي ترجمة إبراهيم مصوّر «سلسلة من جبال»، وهي حرفيّةٌ على غير الصورة التي استقرّت؛ وذلك ما ذكره البحث: أنّ النقل الحرفيّ كان قليلًا قبل الثلاثينيّات، وأنّ ما جاء منه لم يكن على صورته اليوم. ولم يكن ترك الحرفيّة لقلّة علمٍ بالإنجليزيّة ولا لسهولةٍ في الفنّ: فإبراهيم مصوّر مترجمٌ في نظارة الأشغال بمصر، ينقل تقريرًا في الريّ، ومع ذلك جاء أكثرُ نقله على غير الحرف.',
         toc_gl: 'العرنجيّةُ وما يقوم مقامها من كلام العرب، مفتَّشًا عنها في الرصائف', toc_dr: 'تترجم الجملةَ في نفسك، ثم تنظر كيف قالتها العرب', toc_fw: 'ما في أصول العرب حيث كتب المترجمون اللفظَ الإنجليزيّ', toc_tri: 'الأصلُ وترجمته، ثم الترجمةُ مردودةً إلى العربيّة', toc_cn: 'خلاصاتٌ في الدربة والمنهج',
         h_dr: 'الدُّربة',
-        p_dr: 'على طريقة الكتاب في تقويم لسان الترجمان: هذه جملةٌ إنجليزيّةٌ من تراجم الإنجليز لكتب العرب، فترجمها في نفسك أو اكتبها، ثم انظر في أصلها العربيّ، وتعلّم كيف عبّرت العربُ عن المعنى الذي يترجمه المعاصرون بالعرنجيّة.',
+        p_dr: 'على طريقة الكتاب في تقويم لسان الترجمان: هذه جملةٌ إنجليزيّةٌ من تراجم الإنجليز لكتب العرب، فترجمها في نفسك أو اكتبها، ثم انظر في أصلها العربيّ، وتعلّم كيف عبّرت العربُ عن المعنى الذي يترجمه المعاصرون بالعرنجيّة. وفيها جملٌ مؤلَّفةٌ من جملٍ شتّى في الرصائف، تُنقَل من الإنجليزيّة إلى العربيّة، ومن العربيّة إلى الإنجليزيّة، ثم يُنظَر في الجمل التي أُلِّفت منها.',
         epi_pg: '(العرنجيّة، ص ٢١٤)', dr_ph: 'اكتب ترجمتك هنا، إن شئت؛ لا تُحفظ ولا تُرسل.', dr_show: 'أرِني الأصل', dr_next: 'جملةٌ أخرى', dr_any: 'من كلّ الألفاظ',
         dr_n: (a, b) => `${a} من ${b}`,
+        tab_one: 'جملٌ مفردة', tab_en: 'جملٌ مؤلَّفة: إلى العربيّة', tab_ar: 'جملٌ مؤلَّفة: إلى الإنجليزيّة',
+        mx_how_en: 'جملةٌ إنجليزيّةٌ أُلِّفت من جملٍ في الرصائف، أُخذت من كتبٍ شتّى، وفيها ألفاظٌ يغلب على المعاصرين أن يترجموها لفظًا بلفظ؛ فترجمها في نفسك أو اكتبها، ثم انظر في الجمل التي أُلِّفت منها، وبمَ قابلتها العرب.',
+        mx_how_ar: 'جملةٌ عربيّةٌ أُلِّفت من جملٍ في أصول العرب في الرصائف، فيها ألفاظٌ وأساليبُ لا تُنقَل إلى الإنجليزيّة لفظًا بلفظ؛ فترجمها، ثم انظر في الجمل التي أُلِّفت منها، وكيف نقلها المترجمون.',
+        mx_src: 'أرِني الأصل', mx_model: 'وجهٌ في نقلها',
+        mx_src_h: 'أُلِّفت هذه الجملة من هذه الجمل:', mx_mod_en: 'وجهٌ في نقلها، مؤلَّفٌ من عبارات أصولها:', mx_mod_ar: 'وجهٌ في نقلها، مؤلَّفٌ من عبارات تراجمها:',
+        mx_ph_en: 'اكتب ترجمتك العربيّة هنا، إن شئت؛ لا تُحفظ ولا تُرسل.', mx_ph_ar: 'Write your English rendering here if you wish; it is neither kept nor sent.',
         dr_les: (c, x) => `والمعاصرون يقولون في مثل هذا: «<span class="c">${c}</span>»${x ? `، والعربُ قالت هنا: «<span class="x">${x}</span>»` : ''}.`,
         more_fw: 'زِدني من الفوائد', go_rs: 'شواهده في الرصائف', go_dr: 'تمرّن عليه',
         h_gl: 'مَسرَدُ العرنجيّة',
@@ -360,9 +401,15 @@ window.PAGE_T = {
         co_end: 'Abū Ḥadīd (1933) already writes al-ḥarb al-ahliyya, the literal equivalent that later became fixed, and Ibrāhīm Muṣawwar writes silsila min jibāl, a literal rendering in a shape that did not become fixed — as the paper found: literal rendering was rare before the 1930s, and what there was of it did not yet take today’s form. Nor was free rendering a matter of weak English or an easy subject: Muṣawwar was a translator in the Egyptian Ministry of Public Works, rendering a report on irrigation, and still most of his renderings are free.',
         toc_gl: 'The calques, and what Arabic says in their place, looked up in Raṣāʾif', toc_dr: 'Translate the sentence yourself, then see how Arabic put it', toc_fw: 'What the Arabic originals hold where translators wrote the English word', toc_tri: 'An original and its translation, then the translation turned back', toc_cn: 'Short summaries on training and method',
         h_dr: 'Practice',
-        p_dr: 'In the manner the book recommends for training a translator’s tongue: here is an English sentence from an English translation of an Arabic book. Translate it in your head, or write it down, then look at the Arabic original, and learn how Arabic expressed the meaning that modern writers render with a calque.',
+        p_dr: 'In the manner the book recommends for training a translator’s tongue: here is an English sentence from an English translation of an Arabic book. Translate it in your head, or write it down, then look at the Arabic original, and learn how Arabic expressed the meaning that modern writers render with a calque. There are also sentences composed from several sentences of Raṣāʾif, to be carried from English into Arabic and from Arabic into English, and then checked against the sentences they were composed from.',
         epi_pg: '(al-ʿAranjiyya, p. 214)', dr_ph: 'Write your translation here if you wish; it is neither kept nor sent.', dr_show: 'Show the original', dr_next: 'Another sentence', dr_any: 'All words',
         dr_n: (a, b) => `${a} of ${b}`,
+        tab_one: 'Single sentences', tab_en: 'Composed: into Arabic', tab_ar: 'Composed: into English',
+        mx_how_en: 'An English sentence composed from sentences in Raṣāʾif, taken from several books, holding words that modern translators tend to render word for word. Translate it in your head or write it down, then look at the sentences it was composed from, and at what Arabic set against them.',
+        mx_how_ar: 'An Arabic sentence composed from sentences in the Arabic originals in Raṣāʾif, holding words and turns that cannot be carried into English word for word. Translate it, then look at the sentences it was composed from, and at how the translators rendered them.',
+        mx_src: 'Show the sources', mx_model: 'A possible rendering',
+        mx_src_h: 'This sentence was composed from these:', mx_mod_en: 'A rendering assembled from the wording of the Arabic originals:', mx_mod_ar: 'A rendering assembled from the wording of the translations:',
+        mx_ph_en: 'اكتب ترجمتك العربيّة هنا، إن شئت؛ لا تُحفظ ولا تُرسل.', mx_ph_ar: 'Write your English rendering here if you wish; it is neither kept nor sent.',
         dr_les: (c, x) => `Modern writers would say “<span class="c">${c}</span>”${x ? `; here the Arabic says “<span class="x">${x}</span>”` : ''}.`,
         more_fw: 'Show more lessons', go_rs: 'Examples in Raṣāʾif', go_dr: 'Practise it',
         h_gl: 'A glossary of al-ʿAranjiyya',
@@ -499,6 +546,38 @@ addEventListener('DOMContentLoaded', function () {
     dk = b.dataset.drill; di = 0; fillWords(); showDrill(); $('s-dr').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('fwMore').addEventListener('click', () => { fwShown += 15; renderFw(); });
 
+  // ── composed sentences: a sentence built from several sentences of the corpus, and the sentences it came from
+  let M = null, mxMode = 'one', mxi = 0; const mxList = {};
+  const marks = s => esc(s).replace(/⟦/g, '<mark>').replace(/⟧/g, '</mark>');
+  function showMx() {
+    const L = mxList[mxMode]; if (!L || !L.length) return;
+    mxi = (mxi + L.length) % L.length; const x = L[mxi], into = mxMode === 'en' ? 'ar' : 'en';
+    $('mxHow').textContent = t('mx_how_' + mxMode);
+    const q = $('mxQ'); q.lang = mxMode; q.textContent = x.q;
+    const ta = $('mxMine'); ta.value = ''; ta.lang = into; ta.dir = into === 'ar' ? 'rtl' : 'ltr'; ta.placeholder = t('mx_ph_' + mxMode);
+    $('mxN').textContent = t('dr_n')(num(mxi + 1), num(L.length));
+    const li = id => { const [b, en, a] = M.src[id]; const E = `<span class="e" lang="en">${marks(en)}</span>`, A = `<span class="a" lang="ar">${marks(a)}</span>`;
+      return `<li>${mxMode === 'en' ? E + A : A + E}<span class="src">${esc(bookName(b))}</span></li>`; };
+    $('mxSA').innerHTML = `<h4>${esc(t('mx_src_h'))}</h4><ol class="mx-s">${x.s.map(li).join('')}</ol>`;
+    $('mxMA').innerHTML = `<h4>${esc(t('mx_mod_' + mxMode))}</h4><p class="mx-m" lang="${into}">${esc(x.m)}</p>`;
+    $('mxSA').hidden = true; $('mxMA').hidden = true;
+  }
+  function setMode(m) {
+    mxMode = m; document.querySelectorAll('.dr-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    $('drOne').hidden = m !== 'one'; $('mx').hidden = m === 'one';
+    if (m === 'one') return;
+    const go = () => { mxi = 0; showMx(); };
+    if (M) return go();
+    fetch('aranj-mix.json').then(r => r.json()).then(j => { M = j;
+      for (const k of ['en', 'ar']) { const L = j.d.filter(d => d.l === k); for (let i = L.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [L[i], L[r]] = [L[r], L[i]]; } mxList[k] = L; }
+      go(); }).catch(e => console.error('MX', e));
+  }
+  document.querySelectorAll('.dr-tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('mxSrc').addEventListener('click', () => { $('mxSA').hidden = false; });
+  $('mxMod').addEventListener('click', () => { $('mxMA').hidden = false; });
+  $('mxNext').addEventListener('click', () => { mxi++; showMx(); });
+  function relangMx() { if (mxMode !== 'one' && M) { const a = !$('mxSA').hidden, b = !$('mxMA').hidden; const v = $('mxMine').value; showMx(); $('mxMine').value = v; $('mxSA').hidden = !a; $('mxMA').hidden = !b; } }
+
   const PICK = [145, 146, 174, 182, 188, 198, 200, 210, 214, 218, 221];
   function renderCn() {
     $('cn').innerHTML = B.quotes.filter(q => PICK.includes(q.p)).map(q => `<div><p lang="ar">${esc(q.text)}</p><small>${esc(t('pg')(num(q.p)))}</small></div>`).join('');
@@ -509,7 +588,7 @@ addEventListener('DOMContentLoaded', function () {
   $('more').addEventListener('click', () => { shown += 30; renderGl(); });
   document.querySelectorAll('#kinds button').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; shown = 30; renderGl(); }));
   document.querySelectorAll('#dirs button').forEach(b => b.addEventListener('click', () => { dir = b.dataset.d; renderTri(); }));
-  window.onSiteLang = () => render();
+  window.onSiteLang = () => { render(); relangMx(); };
   Promise.all([fetch('aranj-book.json').then(r => r.json()), fetch('aranj-stats.json').then(r => r.json()).catch(() => null), fetch('stats.json').then(r => r.json()).catch(() => null), fetch('aranj-drills.json').then(r => r.json()).catch(() => null), fetch('aranj-papers.json').then(r => r.json()).catch(() => null)])
     .then(([b, g, s, d, pp]) => { B = b; G = g; S = s; D = d || {}; P = pp;
       // a mixed run of exercises: one from each word in turn, so the first few are varied

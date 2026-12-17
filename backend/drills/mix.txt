@@ -1,0 +1,339 @@
+@en
+Q: Their plan was to bring it close to the Tower of Flies, so they asked him to keep quiet about their plans, and whoever asked concerning them was told nothing.
+M: عزموا على تقريبه إلى برج الذباب، فسألوه أن يكتم عليهم، فمن سأل عنهم لم يُخبَر بشيء.
+S: 22978 105367 118426
+
+@en
+Q: When he came to his people and saw his son, he sat up and called them to him; yet neither of the two armies had any idea how near it was to the other.
+M: فلمّا قدم على قومه ورأى ابنه جلس منتصبًا ودعاهم إليه، ولم يكن أحدُ الفريقين على علمٍ بمقدار اقترابه من الآخر.
+S: 79325 44053 144891
+
+@en
+Q: There was a ban on any poet reciting in the chamber, so the old poet, who would soon need one of you to take care of him, went on asking until his subsistence level was restored, and then held back.
+M: وحُفظ المجلسُ عن أن يُنشِد فيه شاعر، فجعل الشاعرُ الشيخُ، وقد أوشك أن يحتاج إلى أن يعولَه بعضُكم، يسأل حتى أصاب قِوامًا من عيش، ثم أمسك.
+S: 25321 148667 4348
+
+@en
+Q: They opened a passage for them through into the rear, for their leader wanted to incite us against each other.
+M: ففتحوا لهم سبيلًا اجتازوه إلى ما وراء الجيش، وإنّما أراد أميرُهم أن يحرّض بيننا.
+S: 145760 91669 175713
+
+@en
+Q: The physician saw that he was suffering from chronic dropsy, as he had seen other patients suffering from fever of the blood, and he said: This is no time for prayer, it is the time for resignation; when doom descends, prayer profits not.
+M: فرآه الطبيبُ قد استحكم به الاستسقاء، كما رأى قبله صاحبَ الحمّى الدمويّة، فقال: ليس هذا وقتَ الدعاء، هذا وقتُ الرضا والاستسلام؛ إذا نزل القضاء لم ينفع الدعاء.
+S: 141312 184776 46352
+
+@en
+Q: I am not seeking a higher place than before; I only want to regain what I had, for those who consider only one aspect of a matter risk misjudgment.
+M: لستُ ألتمس اليوم أن تزداد منزلتي فوق ما كانت، ولكن ألتمس أن أعود إلى منزلتي التي كنتُ عليها؛ فإنّ من لم يكن نظرُه إلا في بعض الوجوه دون بعض لم يأمن زللَ الرأي.
+S: 147365 149877
+
+@en
+Q: These stories are from Arab sources: the owner of the vineyard closed behind them the hole through which they had come, and killed them.
+M: على أنّ هذه القصص قد جاءت عن طريق العرب: سدّ صاحبُ الكَرْم عليهنّ الجُحرَ الذي كنّ يدخلن منه، فقتلهنّ.
+S: 175990 84585
+
+@en
+Q: These are the eight books on logic according to the ancients, and mastering them needs acuteness and practice; we planned to discuss a little of them one morning, but the plan did not succeed.
+M: هذه كتبُ المنطق الثمانية عند المتقدّمين، وهي تحتاج إلى حِذقٍ ودُربة؛ وقد مضينا ذات غداة نريد أن نتناظر في شيء منها، على أنّ هذا التدبير لم ينجح.
+S: 40486 184785 9868 146310
+
+@en
+Q: He sent a message to his two captains, saying: Take care of the scabby elephant for me; little do they know the repercussions in store for them as a result of their actions.
+M: وأرسل إلى صاحبيه: اكفياني الفيلَ الأجرب؛ وما أقلَّ علمَهم بما يرجع عليهم ويلزمهم من تبعة ما اكتسبوا!
+S: 85278 150492
+
+@en
+Q: In charge of his vanguard was an important leader at the head of a large force; as they came up, he said: I am your leader and you are my helpers; then he informed the Sultan, telling him at the same time many of their doings.
+M: وكان على مقدّمته شيخٌ كبير في جمعٍ عظيم، فلمّا أقبلوا عليه قال: أنا أميرُكم وأنتم لي مَدَد؛ ثم أعلم السلطانَ بذلك، وذكر له كثيرًا من أفعالهم.
+S: 86882 175713 60706
+
+@en
+Q: He placed the fields in my hands on the understanding that I should enjoy the tenth part of their revenue according to custom; of the different kinds of sorghum, the people there are familiar only with the white, and don't eat much of that, despite their familiarity with it.
+M: وجعلها بيدي على أن يكون لي العُشرُ من فائدها على العادة؛ وأمّا أنواع الذرة فلا يألف أهلُها منها إلا الأبيض، ومع ألفتهم له لا يكثرون من تناوله.
+S: 60894 172846
+
+@en
+Q: He took booty, brought it to Sa'd and provided him with information; Sa'd therefore sent him toward Khuttal, for it is not a good idea to keep company with someone whose enmity is innate unless you need him.
+M: فأصاب أسلابًا، فأتى بالغنيمة سعدًا وأخبره الخبر، فوجّهه سعدٌ إلى الخُتَّل؛ فمن كانت عداوته جوهريّة فليست المصاحبة له برأي الأريب إلا لحاجةٍ إليه.
+S: 84245 98540 149643
+
+@en
+Q: Their water comes from underground sources; therefore set lookouts and watches over it, be vigilant against suspicious characters, and let its people be a common source for the Muslims.
+M: وماؤهم من أحساءٍ بها، فضعِ المناظرَ والمسالح، واحترس على الظنّ، ودعهم يكونوا مادّةً للمسلمين.
+S: 63973 93217 2151
+
+@en
+Q: At midnight the two armies disengaged from each other; when we heard this, we feared for your life and made a circle around you, and when they recognized each other, he went on with the spoils.
+M: فلمّا انتصف الليل تحاجز الفريقان، وحين سمعنا ذلك خفنا عليك وأحطنا بك، فلمّا تعارفوا ساق الغنيمة.
+S: 85133 171243 84112
+
+@en
+Q: Only tribes held together by group feeling can live in the desert; their chief used to cook the food with his own hand, and when they attacked him he fought them from the roof, at the same time despatching pigeons with the news.
+M: ولا تكون سُكنى البدو إلا للقبائل أهلِ العصبيّة؛ وكان شيخُهم يطبخ الطعام بيده، فلمّا غشوه تحصّن منهم وقاتلهم من أعلاه، وطيّر الحمامَ بالخبر.
+S: 35761 61599 53331
+
+@en
+Q: Those suffering from elephantiasis are sometimes greatly helped by the cautery, but anyone suffering from coldness of the brain should beware of using it; nor should it be used on a tumour arising from a blood-vessel, called an aneurysm.
+M: أمّا المجذومون فقد ينتفعون بالكيّ نفعًا عظيمًا، ولا يجوز أن يستعمله من كان باردَ الدماغ؛ ولا يُكوى الورمُ الذي يعرض من قِبَل الشريان، ويسمّى أنورسما.
+S: 107833 109992 108659
+
+@en
+Q: They fought for nearly a month while suffering from heavy rain, and I failed to be present at the attack because I was afflicted with an illness that upset my constitution.
+M: فاقتتلوا قريبًا من شهر وأصابهم مطرٌ شديد، وتأخّرتُ عن حضور الزحف لإلمام مرضٍ شوّش مزاجي.
+S: 100872 23598
+
+@en
+Q: He had left without leave from the sultan and against his wishes, and they were blocking the roads against him without his knowing of it; so his astrologer said: Wait until such and such a day, for that is lucky according to them.
+M: وقد انفصل من غير دستورٍ من السلطان وعلى خلاف اختياره، وأخذوا عليه الطرقَ ولا يشعر؛ فقال له منجّمُه: أقم إلى يوم كذا وكذا، فإنّه محمودٌ عندهم.
+S: 23063 81058 46899
+
+@en
+Q: Enjoy your green fields so long as they remain pleasant to you, for stomachs can be filled anywhere; but we are afraid that your governor will go against your letter and act aggressively toward us.
+M: فتمتّعوا في ريفكم ما طاب لكم، فإنّ البطون تُحشى بكلّ مكان؛ غيرَ أنّا نخاف أن يتعدّى عاملُك كتابَك ويطولَ علينا.
+S: 178228 147134 103599
+
+@en
+Q: There were left over quantities of bread-cakes and sweetmeats, the remains of which lasted for several days; then I saw two fires blazing at the same time, and suddenly two horsemen appeared asking for the governor.
+M: وفضلت الأقراصُ والحلواءُ فأقامت بقاياها أيّامًا؛ ثم رأيتُ نارين تشتعلان في زمانٍ واحد، فإذا فارسان يسألان عن الأمير.
+S: 60429 23518 100453
+
+@en
+Q: Now since we have related enough of the events which took place in his days, let us add that it was his birth which took place at al-Baidaa, not his death.
+M: وإذ قد ذكرنا ممّا كان في أيّامه من الحوادث ما فيه الكفاية، فإنّ ولادته كانت بالبيضاء، لا وفاتُه.
+S: 60319 119246
+
+@en
+Q: Thou art he whose loss we cannot support; may God reward him well in the life to come, as He supported him in his approved deeds in this life.
+M: وأنتَ الذي لا نستطيع فراقَه؛ فالله يُحسن جزاءه في الآخرة، كما وفّقه للأعمال المرضيّة في الدنيا.
+S: 120379 22089
+
+@en
+Q: Their leader was Abu Abdallah al-Jadali, and he knew that passage through these swamps is well-nigh impossible, for the hills stretch in a continuous line, and no openings or passes through them are apparent.
+M: وأميرُهم أبو عبد الله الجدليّ، وقد علم أنّ السلوك في غامض تلك المناقع يوشك أن يكون متعذّرًا، فهي متّصلةُ المبنى ليس فيها أثرٌ لمسلكٍ أو منفذ.
+S: 95882 152020 152951
+
+@en
+Q: It is their custom that when the Sultan gives orders for a grant of money to any person, a tenth is deducted from it; if you were a private person, could you acquire such merit as this, even if you spent the bulk of your fortune?
+M: وعادتُهم إذا أمر السلطانُ بإحسانٍ لأحدٍ يُحَطّ منه العُشر؛ فلو كنتَ في بيتك، هل كنتَ تقدر أن تحصّل هذا الثوابَ ولو أنفقتَ فيه أكثرَ مالك؟
+S: 60647 44135
+
+@en
+Q: The men complained to him that they were suffering from the speed of the march, so he stayed there a day and a night; the same practice was followed also by his secretary and a number of others.
+M: فشكا الناسُ إليه ما دخلهم من شدّة السير عليهم، فأقام بها يومًا وليلة؛ وعلى هذه الطريقة أيضًا كاتبُه وجماعةٌ غيرُه.
+S: 95057 54394
+
+@en
+Q: Now you should know that there are a great number of saws for cutting these bones, and it is no wonder that many of them broke down in practice.
+M: واعلم أنّ المناشير التي تقطع هذه العظامَ كثيرة، وليس بالعجيب أن يفسد كثيرٌ منها بعد حينٍ من العمل بها.
+S: 109531 178442
+
+@en
+Q: All the while he cherished aversion toward him and secretly entertained evil toward him, and he now planned to put him to death; the forces met, and a fierce battle took place, with many dead and wounded on both sides.
+M: كلُّ ذلك وهو منحرفٌ عنه مضمرٌ له الشرّ، فعمل على قتله؛ فالتقوا فاقتتلوا قتالًا شديدًا، حتى كثرت القتلى من الفريقين جميعًا، وفشت فيهم الجراحة.
+S: 139442 75531
+
+@en
+Q: The physician remarked: What you were suffering from was due to over-biliousness, not to real cold; as for this medicine, return it to the person from whom you purchased it, and take back your money.
+M: فقال الطبيب: الذي كان بك من غلبة الصفراء، ما كان من بردٍ حقيقيّ؛ وأمّا هذا الدواء فاردده على من اشتريته منه، وخذ مالك.
+S: 141344 2325
+
+@en
+Q: I direct you to take care of them, for they are a people under our protection; but take care not to praise anyone to his face, for this would be to behave like a vile flatterer.
+M: وإنّي أوصيك بهم، فإنّهم قومٌ لهم ذِمّة؛ وإيّاك ومدحَ أحدٍ في وجهه، فإنّه فعلُ أهل الملَق وضَعة النفوس.
+S: 3743 1518
+
+@en
+Q: He wrote to the inhabitants of the provinces commanding them to move to Dihli in order to repopulate it, but he did not use them in war, for fear that they might take sides against the Muslims.
+M: ثم كتب إلى أهل البلاد أن ينتقلوا إلى دهلي ليعمروها، ولم يستعن بهم في الحرب حذرًا من ممالأتهم على المسلمين.
+S: 59619 37488
+
+@en
+Q: The legend preserves the fact of his terror and the fact that it hastened his death, and we are not assured that, should the report reach the Commander of the Faithful, he would not order personal or group punishment.
+M: وقد حفظت القصّةُ أنّه كان يخاف خوفًا شديدًا، وأنّ ذلك عجّل بموته؛ ونحن لا نأمن أن يبلغ خبرُه أميرَ المؤمنين، فيأتيَ من قِبَله عقوبةٌ تخصّ أو تعمّ.
+S: 177422 91739
+
+@en
+Q: He continued to be their leader in prayer until the battle took place; they were, in fact, in a miserable condition, and it was for this reason that the peace agreement took place.
+M: فلم يزل يصلّي بهم حتى كانت الوقعة، وقد كانوا في أشدّ حالات التعاسة والشقاء، فلهذا وقع الصلح.
+S: 95222 145141 3893
+
+@en
+Q: They thought that their commander had perished, while actually he was unable to ride or sit, since he was suffering from boils; so 'Asim went up to their two leaders, but they remained silent and held back.
+M: وهم يرون أنّ أميرهم قد هلك، وهو يومئذٍ لا يستطيع أن يركب ولا يجلس، به حُبون؛ فأقبل عاصمٌ على صاحبَيهم فسكتا وكفّا.
+S: 101006 84716 107249
+
+@en
+Q: They used to say that if the common people leave their work, they overstep their bounds and become hostile to their nobles; and a liar without clear proof used to be put to death. There is no reason to question the substantial truth of this story.
+M: كانوا يقولون إذا خرج العامّةُ من أعمالهم: تعدَّوا طورَهم وعادَوا أشرافَهم؛ وكان مَن كذب ولم تكن له بيّنةٌ قُتل. وليس ثَمّةَ سببٌ يدعو إلى الشكّ في جوهر هذه القصّة.
+S: 84326 72144 177800
+
+@en
+Q: One of the polytheists called out a challenge for single combat, and Habib's personal retainer came forward to engage him and killed him, so he was granted all the personal possessions of the man as a reward.
+M: فدعا رجلٌ من المشركين إلى المبارزة، فبرز له غلامُ حبيبٍ فقتله، فنفّله السَّلَب.
+S: 97784 5397
+
+@en
+Q: Let us make camp tonight, so that we may exchange envoys about what is between us and debate with each other; but Qays approached 'Amr and rebuked him, and they reviled each other.
+M: فدعونا ننزل الليلة، وتختلفِ الرسلُ فيما بيننا ونتناظر؛ فأقبل قيسٌ على عمرٍو يلومه، فتلاحيا.
+S: 101838 85336
+
+@en
+Q: He then gave orders for my lodging, and I stayed with him three days, enjoying great consideration which increased every day; meanwhile his men came in slowly, some wounded, others exhausted by fatigue.
+M: ثم أمر بإنزالي، فأقمتُ عنده ثلاثةَ أيّام في إكرامٍ عظيمٍ متزايدٍ في كلّ يوم؛ وجعل رجالُه يَرِدون متمهّلين، منهم الجريحُ والمنهوكُ تعبًا.
+S: 62221 145078
+
+@en
+Q: God sent no prophet who did not enjoy the protection of his people; so even if your enemy can do nothing to you on his own, he'll use others to scheme against you.
+M: ما بعث الله نبيًّا إلا في مَنَعةٍ من قومه؛ وإنّ عدوَّك إن هو لم يستطعك بنفسه احتال لك من قِبَل غيره.
+S: 36537 147568
+
+@en
+Q: He reached Egypt, where he enjoyed a noble estate and an important position; he cultivated with pleasure the study of history, and his acquirements in it were evident from his conversation.
+M: فبلغ مصرَ، فشرُف بها وعظُم شأنُه؛ وكان يميل إلى علم التاريخ، وعلى خاطره منه شيءٌ يذاكر به.
+S: 79987 120534
+
+@en
+Q: The genealogy of the Arabs is composed of six ranks, the different levels being known as sha'b, qabila, 'imara, batn, fakhidh and fasila; but he who has missed acquiring either knowledge or riches is on a level with the dogs.
+M: وقد رُتّبت أنسابُ العرب ستَّ مراتب، فجُعلت طبقاتُ أنسابهم: شَعبًا، ثم قبيلة، ثم عِمارة، ثم بطنًا، ثم فخذًا، ثم فصيلة؛ ومن فاته العلمُ وأخطأه الغنى فذاك والكلبُ على حالٍ سَوا.
+S: 129538 118554
+
+@en
+Q: They gave information about the weak state of the people of the city and their lack of provisions; yet I view that their agreement be fulfilled with all its conditions, despite what they have done.
+M: وأخبروا عن ضعف أهل المدينة وفقرهم وقلّة الميرة عندهم؛ وإنّي أرى الوفاءَ لهم وإتمامَ تلك الشروط، وإن كان منهم الذي كان.
+S: 24237 3480
+
+@en
+Q: The names in his genealogy are so well known that it is needless to mark their orthography; but his incomplete transmissions show indications of weak sources.
+M: وأمّا نسبُه فمشهورٌ فلا حاجة إلى ضبطه؛ غير أنّه يوجد عليه الدلائلُ فيما أرسل بضعف مخرجه.
+S: 114233 65934
+
+@en
+Q: I used, as is well known, to frequent this mosque, seeking forgiveness in the early mornings.
+M: كنتُ كما تعلم أتردّد إلى هذا المسجد، أستغفر بالأسحار.
+S: 141209 184201
+
+@en
+Q: All through his career he was the object of praise and was victorious in war; in one battle he personally killed sixteen men while his companions killed most of the rest, and he also had a dog whom he had personally reared.
+M: ولم يزل محمودًا مظفّرًا منصورًا؛ قتل في وقعةٍ ستّةَ عشرَ رجلًا، وقتل أصحابُه أكثرَ القوم؛ وكان له كلبٌ قد ربّاه.
+S: 72643 30037 144311
+
+@en
+Q: For a long time has God strengthened Islam through you; yet the king can know men and assign them to the positions they merit only by knowing their conditions.
+M: إنّ الله طالما أعزّ الإسلامَ بكم؛ غير أنّ الملك لا يعرف الرجالَ ولا يُنزلهم منازلهم دون أن يعرفهم بحالاتهم.
+S: 88851 147202
+
+@ar
+Q: وكانت الجِمالُ مزيّنةً، وأستارُ الهوادج ضافيةً تكاد تمسّ الأرض، وفي الركب نمرٌ لا يكاد يألف بالناس ولا يستأنس بهم.
+M: The camels were decorated, and the long hangings of the howdahs all but reached the ground; and in the caravan was a leopard, and it is well-nigh impossible to get a leopard to become familiar with human beings or to act tamely in their presence.
+S: 55087 140550
+
+@ar
+Q: أكلناها بالحلم والعقل والوقار، ورأسُ الحزم للملك معرفةُ أصحابه وإنزالُهم منازلَهم؛ والخطأُ في الحزم خيرٌ من الخطأ في التضييع.
+M: We ruled it with forbearance, reason and dignity; for a king, sound judgment begins with knowing his companions and appointing them to the right positions, and it is better to sin by being too strict than by being too soft.
+S: 102988 149868 1546
+
+@ar
+Q: كان يزورنا رجلٌ من أهل حلب فيه فضلٌ وأدب، ورأسُ الأدب حفظُ السرّ؛ فلمّا رأيتُ ما صنع علمتُ أنّ هذه حيلة.
+M: A man from Aleppo used to visit us, a man possessing virtue and refinement, and good conduct begins with the keeping of secrets; when I saw what he did, I knew that there was some imposture.
+S: 138544 146587 44884
+
+@ar
+Q: ومعها ابنٌ لها سنُّه ثمانيةُ أعوام، نبيلٌ كيّسٌ فطن، وبه حدبةٌ في صدره لا حيلةَ فيها ولا برءَ منها.
+M: She had with her her son, who was eight years old, talented, clever and intelligent, and he had a curvature in his chest for which there is no technique and no cure.
+S: 62475 110569
+
+@ar
+Q: ومن الفتوّة محاسبةُ النفس، وقيامُ الأكابر إلى خدمة الأصاغر، وتركُ الأنفة عن القيام إلى خدمة الضيف؛ فقيل له: أتطيق ذلك كلَّه؟ فقال: هيهات!
+M: Keep an accounting of your thoughts and deeds; elders must serve the young novice with pleasure and love, and must not disdain to serve a guest. He was asked: Can you do all that? He said: Far from it indeed!
+S: 12549 13097 88709
+
+@ar
+Q: فعجزنا عن قلعهم من ذلك المكان، وعلم السلطانُ عجزَ المسلمين عن حفظها لقرب عهدهم بعكّا.
+M: We therefore failed to dislodge the enemy from their position, and the sultan realised that the Muslims would be incapable of holding it because of their recent experience with Acre.
+S: 139867 24087
+
+@ar
+Q: أمّا رجلُ خراسان حزمًا ونجدةً فالكرمانيّ، والنزاهةُ في النفس فضيلةٌ تركّبت من النجدة والجود.
+M: As for the man of Khurasan in regard to resoluteness and courage, he is al-Kirmani; and disinterest as a human quality is a virtue made up of courage and generosity.
+S: 103461 1370
+
+@ar
+Q: فجعل يفرّق المالَ حتى إذا كاد أن يفنى قال له رجل: أصحابُك ما أكلوا شيئًا منذ أيّام، وعندنا مالُ يتيمٍ قد كادت الزكاةُ تُفنيه.
+M: When the money was almost distributed, a man reminded him that his own companions had not eaten anything for many days, and that they had an orphan's wealth which the zakat was bound to annihilate.
+S: 12629 7398
+
+@ar
+Q: وأورثَ عقبَه الجاهَ والحرمة، غير أنّ تفاوتَ البيوت في الشرف بتفاوت العصبيّة؛ فإذا تنعّموا فيما آتاهم الله من البسطة ذهبت خشونةُ البداوة، وضعفت العصبيّةُ والبسالة.
+M: His posterity inherited the respect and dignity he had enjoyed; yet the nobility of a house is in direct proportion to its degree of group feeling, and when its members revel in the well-being God has given them, the toughness of desert life is lost, and group feeling and courage weaken.
+S: 63239 35849 35944
+
+@ar
+Q: ولا يُنكَر للنساء الكرام الأنفةُ والنخوةُ والإصابةُ في الرأي؛ وليس الزهدُ بتشعيث اللِّمّة ولا قَشَفِ الهيئة، ولكنّه ظَلْفُ النفس عن الشهوة.
+M: No one can deny magnanimity, enthusiasm and sound judgment in noble women; and asceticism is not having dishevelled hair or a rough appearance, but restraining one's soul from desire.
+S: 140692 17250
+
+@ar
+Q: ولعمري إنّ كتابك بما كتبتَ به لغيرُ مستنكَرٍ من سفهك وحمقك، وقد بلغتَ في السفه غايتَه؛ فإنّه مَن كان همُّه من الكتاب بلوغَ آخره لا الإحكامَ لما يقرأ فليس ينتفع بقراءته.
+M: By my life, the content of your letter is fully in accord with your foolishness and stupidity, and your foolishness knows no bounds; for no one benefits from a book if his sole concern is to reach its end without thoroughly understanding what he is reading.
+S: 104982 104973 146704
+
+@ar
+Q: فقال له الطبيب: يا ولدي، ما لي واللهِ فيك حيلة، ولا بقي الطبُّ ينجح فيك؛ فقال الرجل: سفهُ رأيي صنع بي ما ترى؛ فقال الطبيب: فهذا الدليلُ لأهل العقل على سفهك وجهلك.
+M: The physician said to him: By God, my boy, I haven't got anything to help you, and medicine will no longer be of any use. The man said: The foolishness of my advice did this to me. The physician said: This proves to intelligent people that you are an ignorant fool.
+S: 138929 149025 148341
+
+@ar
+Q: والترفُ يزيد الدولةَ في أوّلها قوّةً إلى قوّتها؛ فلمّا جاءهم الترفُ وغلب عليهم الرَّفَه صاروا إلى نضارة العيش ورقّة الحاشية؛ فيا مَن يطمع في علوّ الدرجات من غير عملٍ صالح، هيهات هيهات!
+M: Luxury will at first give additional strength to a dynasty; then luxury and prosperity came to them, and they came to lead splendid and refined lives. So you who wish to reach the lofty ranks without doing righteous actions, how far you are from reaching your goal!
+S: 36277 39468 184154
+
+@ar
+Q: أيّها الملك، إنّك قد تكلّمتَ بحلمٍ وعقلٍ ورأي؛ ومن أدّب ولده غمّ حاسده، وإذا أحبّ الله عبدًا أكثر غمَّه.
+M: Your Majesty has spoken with judiciousness, intelligence and discernment; he who disciplines his son distresses his envier, and when God loves a man, He increases his afflictions.
+S: 150454 17836 119998
+
+@ar
+Q: ونزلتُ بها في جوار شيخ المغاربة، وذُكر لي أنّ القاضي بها له جَوارٍ على هذه الصورة؛ ولا يرث الرجلَ عندهم إلا أبناءُ أخته دون بنيه، وذلك شيءٌ ما رأيتُه في الدنيا إلا عندهم.
+M: I lodged there near the shaikh of the Maghribis, and I was told that the qadi in this city himself owns slave-girls employed in this way; among them sons do not inherit, only sister's sons — something I have seen nowhere else in the world.
+S: 64397 56817 63982
+
+@ar
+Q: وأنت غلامٌ، لسانُك فوق عقلك، وذكاؤك فوق حزمك؛ إن قلتَ تركتُه عمدًا أقررتَ على نفسك بالمكر، وإن قلتَ تركتُه ضعفًا أقررتَ بالعجز.
+M: You're just a boy, with more talk than thought and more conceit than character; if you say you let him go intentionally, you admit your deceitfulness, and if you say you let him go from weakness, you admit your impotence.
+S: 9986 149444
+
+@ar
+Q: لكم الذمّةُ وعليكم الجزية؛ فقالوا: إنّ الله كريمٌ وأنت كريم.
+M: You have a guarantee of security and must pay the jizyah. They said: Truly, God is noble, and so are you.
+S: 80524 106017
+
+@ar
+Q: فدخلنا بأجمعنا الخانَ فإذا نحن برجلٍ من أصحابنا نعرفه، ومعه كلبٌ، فإذا رآني بصبص لي وتتبّعني.
+M: We all went into the caravanserai, and there we found one of our colleagues whom we recognised, and with him a dog: when he sees me, he wags his tail at me and follows me around.
+S: 144176 143874
+
+@ar
+Q: وخيرُ الأخلاق أعونُها على الورع، وسوءُ الخلق يُفسد العملَ كما يُفسد الخلُّ العسل؛ فعجبنا من ذلك مع شدّة تقشّفه وورعه.
+M: The best character traits promote the fear of God, and being bad-tempered spoils one's deed just as vinegar spoils honey; this astonished us, knowing his extreme strictness and self-restraint.
+S: 147555 16841 44425
+
+@ar
+Q: وكان مسعودًا، عاليَ الهمّة، لم يكن فيه عيبٌ سوى ملازمته للشراب؛ ومن عادة قومه عدمُ الترفّه والتفنّن في المأكل.
+M: He was highly fortunate in his enterprises and animated by a lofty spirit; the only fault he had was his addiction to wine. Another custom of his people is the lack of expensive ingredients and variety in their food.
+S: 113618 171294
+
+@ar
+Q: فحضر وجوهُ الدولة، من القوّاد والكتّاب والأشراف والقضاة، فأراهم الفرحَ والسرور؛ فإنّ للجماعة دولةً من الفُرقة، وللسعة دافعًا من الفقر.
+M: There was a congregation of the imperial grandees, generals, secretaries, nobles and judges, and he pretended to be pleased; for in the course of time communal unity turns to disunity, and prosperity is ousted by poverty.
+S: 45456 31948 105505
+
+@ar
+Q: فقال السلطان: لا شكّ أنّ النجدةَ قد وصلت في البحر؛ والنصرُ في الحرب من الله تبارك وتعالى، لا بترتيبٍ وتدبير، ولا بكثرة نفيرٍ ولا نصير؛ وأمّا صاحبُكم فغيرُ كافٍ ولا مُجزٍ ولا عالمٍ بالسياسة.
+M: The sultan said: Without a doubt a relief force has arrived by sea; and victory in war is from God alone, not from organization or skilled conduct, and not from strength of numbers of troops or allies; as for your man, he is inadequate and deficient, with no knowledge of management.
+S: 24884 138568 87430
+
+@ar
+Q: وكان التقريعُ لهم بالعجز فاشيًا، وعجزُهم ظاهرًا؛ وقد نُقل عن بعض الصدّيقين: العجزُ عن الإدراك إدراك.
+M: The taunts they endured were common knowledge, and their failure to respond was palpable; and it is transmitted on the authority of a certain truthful person: The inability to perceive is perception.
+S: 52037 39876
