@@ -235,6 +235,9 @@ body.en .book .open{font-family:var(--en);font-size:14.5px}
 .csv{border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-size:12.5px;color:var(--ink-2);background:var(--slab)}
 .csv:hover{border-color:var(--lapis)}
 .pair{background:var(--slab);border:1px solid var(--line);border-radius:3px;margin-bottom:14px;position:relative}
+.stone .figs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;justify-content:center}
+.stone .figs img{display:block;max-width:100%;max-height:420px;background:#fff;border:1px solid var(--line);border-radius:2px}
+html.night .stone .figs img{filter:brightness(.92)}
 .stones{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}
 .stone{padding:16px 20px}
 .stone.ar{font-family:var(--ar);font-size:19px;line-height:2;direction:rtl;text-align:right}
@@ -569,6 +572,11 @@ body.en .cover .ct.drawn{font-size:21px;font-family:inherit}
 .reader .sheet header .t .art{font-size:40px}
 .about h2 .art{font-size:38px}
 @media (max-width:760px){.cover .imp .art{font-size:8.5px}.cover .cd{font-size:9.5px}.cover .ct.drawn{font-size:17px}.reader .sheet header .t .art{font-size:28px}}
+.sfoot{border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;margin-top:60px}
+body:not(.en) .sfoot{font-size:15px}
+.sfoot div{max-width:1180px;margin:auto;padding:26px 24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.sfoot .rights{padding-top:0;margin-top:-12px;font-size:.9em;opacity:.85}
+body.reading .sfoot{display:none}
 </style>
 <script>
 {
@@ -676,7 +684,7 @@ const UI_NEW = {
         x_error:'The connection to the corpus was lost.', x_retry:'Try again',
         x_rate:'You have used this hour’s share of searches; wait a little, then return.',
         x_dir_ar:'English translations of Arabic books', x_dir_xx:'Arabic translations of European books', x_back:'Back to the library', x_o_dir:'Translations', x_o_lang:'Search in', x_goto:'Go to pair', x_pos:(n,t)=>`Pair ${n} of ${t}`, x_leaves:'Pages', x_prev_leaf:'Previous page', x_next_leaf:'Next page', x_leaf:(n,t)=>`Page ${n} of ${t}`, x_leafpos:(n,t,a,b)=>`Page ${n} of ${t}, pairs ${a}–${b}`,
-        x_help:'Tricks of the searching craft', x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
+        x_help:'Tricks of the searching craft', x_foot:'Raṣāʾif — a corpus of translations', x_foot_r:'Curated by al-Turjumān Dr Ahmed Hasan Al-Ghamdi', x_rights:y=>`© 2021–${y} Raṣāʾif and Ahmed Hasan Al-Ghamdi. All rights in the compilation reserved.`, x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
         x_cite:'Copy with its citation', x_csv:'Take the results as a table (CSV)',
         x_h1:'Words between quotation marks are sought as written and in their order, nothing moved forward or back.',
         x_h2:'A word preceded by the minus sign is excluded: no pair containing it will appear.',
@@ -695,7 +703,7 @@ const UI_NEW = {
         x_error:'انقطع ما بيننا وبين الخزانة.', x_retry:'أعِد الطلب',
         x_rate:'قد استوفيتَ حظَّك من التفتيش في هذه الساعة، فأمهِل قليلًا ثم عُد.',
         x_dir_ar:'تراجمُ الإنجليز لكتب العرب', x_dir_xx:'تراجمُ العرب لكتب الإفرنج', x_back:'ارجِع إلى الخزانة', x_o_dir:'التراجم', x_o_lang:'التفتيشُ في', x_goto:'اذهب إلى الرصيفة', x_pos:(n,t)=>`الرصيفةُ ${n} من ${t}`, x_leaves:'الأوراق', x_prev_leaf:'الورقةُ السابقة', x_next_leaf:'الورقةُ التالية', x_leaf:(n,t)=>`الورقةُ ${n} من ${t}`, x_leafpos:(n,t,a,b)=>`الورقةُ ${n} من ${t}، وفيها الرصائفُ ${a}–${b}`,
-        x_help:'حِيَلٌ في صَنعة التفتيش', x_narrow:'اقصُرِ الحاصلَ على', x_centuries:'القرون', x_night:'سِراجُ الليل',
+        x_help:'حِيَلٌ في صَنعة التفتيش', x_foot:'الرصائف، خزانةُ التراجم', x_foot_r:'قامَ عليها الترجمانُ الدكـتور أحمد بن حسن الغامدي', x_rights:y=>`حقوقُ الصنعة محفوظةٌ للرصائف ولصاحبها، من سنة ٢٠٢١ إلى سنة ${y}م`, x_narrow:'اقصُرِ الحاصلَ على', x_centuries:'القرون', x_night:'سِراجُ الليل',
         x_cite:'انسخها بعزوها', x_csv:'احمِلِ الحاصلَ جدولًا (CSV)',
         x_h1:'ما جعلتَه بين علامتَي التنصيص طُلِب بلفظه ونَظْمه، لا يُقدَّم منه شيءٌ ولا يُؤخَّر.',
         x_h2:'وما قدَّمتَ عليه علامةَ النقص (-) نُفِي، فلا تَرى رصيفةً هو فيها.',
@@ -1019,8 +1027,18 @@ const BOOK_META = {
   'Tahrim al-Nazar fi Kutub al-Kalam - Ibn Qudama': { title_en: 'Censure of Speculative Theology', title_ar: 'تحريم النظر في كتب الكلام', author_en: 'Ibn Qudāma', author_ar: 'ابن قدامة المقدسي', death_ah: 620, death_label_en: 'd. 620 AH / 1223 CE', death_label_ar: 'ت. 620 هـ' },
   "Khatm al-Awliya' - Al-Hakim al-Tirmidhi": { title_en: "The Life of the Friends of God", title_ar: 'ختم الأولياء', author_en: 'Al-Ḥakīm al-Tirmidhī', author_ar: 'الحكيم الترمذي', death_ah: 295, death_label_en: 'd. c. 905–910 CE', death_label_ar: 'ت. نحو 295 هـ' },
   'Kitab al-Tabikh - Ibn Sayyar al-Warraq': { title_en: 'The Book of Cookery', title_ar: 'كتاب الطبيخ', author_en: 'Ibn Sayyār al-Warrāq', author_ar: 'ابن سيّار الورّاق', death_ah: 360, death_label_en: 'fl. 4th c. AH / 10th c. CE', death_label_ar: 'ق 4 هـ' },
+  'Al-Itibar (Cobb) - Ibn Munqidh': { title_en: 'The Book of Contemplation', title_ar: 'كتاب الاعتبار', author_en: 'Usāma ibn Munqidh', author_ar: 'أسامة بن منقذ', death_ah: 584, death_label_en: 'd. 584 AH / 1188 CE', death_label_ar: 'ت. 584 هـ' },
+  'Tashhidh al-Adhhan - al-Tunisi': { title_en: 'In Darfur', title_ar: 'تشحيذ الأذهان بسيرة بلاد العرب والسودان', author_en: 'Muḥammad ibn ʿUmar al-Tūnisī', author_ar: 'محمد بن عمر التونسي', death_ah: 1274, death_label_en: 'd. 1274 AH / 1857 CE', death_label_ar: 'ت. 1274 هـ' },
+  'Fadl al-Kilab - Ibn al-Marzuban': { title_en: 'The Superiority of Dogs over Many of Those Who Wear Clothes', title_ar: 'فضل الكلاب على كثير ممن لبس الثياب', author_en: 'Ibn al-Marzubān', author_ar: 'ابن المرزبان', death_ah: 309, death_label_en: 'd. 309 AH / 921 CE', death_label_ar: 'ت. 309 هـ' },
+  'Kitab al-Hiyal - Banu Musa': { title_en: 'The Book of Ingenious Devices', title_ar: 'كتاب الحيل', author_en: 'The Banū Mūsā', author_ar: 'بنو موسى بن شاكر', death_ah: 259, death_label_en: '3rd c. AH / 9th c. CE', death_label_ar: 'ق 3 هـ' },
+  'Kalila wa-Dimna - Ibn al-Muqaffa': { title_en: 'Kalīlah and Dimnah', title_ar: 'كليلة ودمنة', author_en: 'Ibn al-Muqaffaʿ', author_ar: 'ابن المقفّع', death_ah: 142, death_label_en: 'd. c. 142 AH / 759 CE', death_label_ar: 'ت. نحو 142 هـ' },
+  'Sharh Sahih Muslim - Al-Nawawi': { title_en: 'Sahih Muslim, with the Commentary of al-Nawawi', title_ar: 'المنهاج شرح صحيح مسلم', author_en: 'Al-Nawawī', author_ar: 'النووي', death_ah: 676, death_label_en: 'd. 676 AH / 1277 CE', death_label_ar: 'ت. 676 هـ' },
+  'Al-Ghuraba - Al-Ajurri': { title_en: 'The Strangers', title_ar: 'صفة الغرباء', author_en: 'Al-Ājurrī', author_ar: 'الآجرّي', death_ah: 360, death_label_en: 'd. 360 AH / 970 CE', death_label_ar: 'ت. 360 هـ' },
+  'Al-Ibana - Al-Ashari': { title_en: 'The Elucidation of Islām’s Foundation', title_ar: 'الإبانة عن أصول الديانة', author_en: 'Al-Ashʿarī', author_ar: 'أبو الحسن الأشعري', death_ah: 324, death_label_en: 'd. 324 AH / 936 CE', death_label_ar: 'ت. 324 هـ' },
+  'Ikhtiyar al-Ula - Ibn Rajab': { title_en: 'The Heavenly Dispute', title_ar: 'اختيار الأولى في شرح حديث اختصام الملأ الأعلى', author_en: 'Ibn Rajab al-Ḥanbalī', author_ar: 'ابن رجب الحنبلي', death_ah: 795, death_label_en: 'd. 795 AH / 1393 CE', death_label_ar: 'ت. 795 هـ' },
+  'Miftah al-Tibb - Ibn Hindu': { title_en: 'The Key to Medicine and a Guide for Students', title_ar: 'مفتاح الطب ومنهاج الطلاب', author_en: 'Ibn Hindū', author_ar: 'ابن هندو', death_ah: 420, death_label_en: 'd. 420 AH / 1029 CE', death_label_ar: 'ت. 420 هـ' },
 };
-Object.assign(BOOK_META, {"Sharh Taba'i al-Hayawan - al-Shidyaq": {"title_ar": "شرح طبايع الحيوان (الجزء الأول)", "title_en": "Elements of Natural History, in the Animal Kingdom", "author_ar": "أحمد فارس الشدياق", "author_en": "Aḥmad Fāris al-Shidyāq", "orig_author": "William Mavor", "year_ce": 1841, "death_ah": 9999, "death_label_ar": "مالطة، 1841م", "death_label_en": "Malta, 1841"}, "al-Tuhfa al-Bustaniyya - al-Bustani": {"title_ar": "التحفة البستانية في الأسفار الكروزية (الجزء الأول)", "title_en": "The Life and Strange Surprising Adventures of Robinson Crusoe (Part 1)", "author_ar": "بطرس البستاني", "author_en": "Buṭrus al-Bustānī", "orig_author": "Daniel Defoe", "year_ce": 1861, "death_ah": 9999, "death_label_ar": "بيروت، 1861م", "death_label_en": "Beirut, 1861"}});
+Object.assign(BOOK_META, {"Sharh Taba'i al-Hayawan - al-Shidyaq": {"title_ar": "شرح طبايع الحيوان (الجزء الأول)", "title_en": "Elements of Natural History, in the Animal Kingdom", "author_ar": "أحمد فارس الشدياق", "author_en": "Aḥmad Fāris al-Shidyāq", "orig_author": "William Mavor", "year_ce": 1841, "death_ah": 9999, "death_label_ar": "مالطة، 1841م", "death_label_en": "Malta, 1841"}, "al-Tuhfa al-Bustaniyya - al-Bustani": {"title_ar": "التحفة البستانية في الأسفار الكروزية (الجزء الأول)", "title_en": "The Life and Strange Surprising Adventures of Robinson Crusoe (Part 1)", "author_ar": "بطرس البستاني", "author_en": "Buṭrus al-Bustānī", "orig_author": "Daniel Defoe", "year_ce": 1861, "death_ah": 9999, "death_label_ar": "بيروت، 1861م", "death_label_en": "Beirut, 1861"}, "Education - Spencer": {"title_ar": "التربية", "title_en": "Education: Intellectual, Moral, and Physical", "author_ar": "محمد السباعي", "author_en": "Muḥammad al-Sibāʿī", "orig_author": "Herbert Spencer", "year_ce": 1908, "death_ah": 9999, "death_label_ar": "القاهرة، 1908م", "death_label_en": "Cairo, 1908"}, "History of Hannibal - Abbott": {"title_ar": "تاريخ هنيبال", "title_en": "History of Hannibal the Carthaginian", "author_ar": "نعوم مكرزل", "author_en": "Naʿūm Mukarzil", "orig_author": "Jacob Abbott", "year_ce": null, "death_ah": 9999, "death_label_ar": "تعريب نعوم مكرزل (ت. 1932م)", "death_label_en": "tr. Naoum Mokarzel (d. 1932)"}, "The Arab Conquest of Egypt - Butler": {"title_ar": "فتح العرب لمصر", "title_en": "The Arab Conquest of Egypt and the Last Thirty Years of the Roman Dominion", "author_ar": "محمد فريد أبو حديد", "author_en": "Muḥammad Farīd Abū Ḥadīd", "orig_author": "Alfred J. Butler", "year_ce": 1933, "death_ah": 9999, "death_label_ar": "القاهرة، 1933م", "death_label_en": "Cairo, 1933"}, "Report upon the Basin of the Upper Nile - Garstin": {"title_ar": "الدليل في موارد أعالي النيل", "title_en": "Report upon the Basin of the Upper Nile", "author_ar": "إبراهيم مصوّر", "author_en": "Ibrāhīm Muṣawwar", "orig_author": "Sir William Garstin", "year_ce": 1905, "death_ah": 9999, "death_label_ar": "القاهرة، 1905م", "death_label_en": "Cairo, 1905"}});
 
 const GENRES = {
 "Risala - Al-Shafii": {
@@ -1122,6 +1140,50 @@ const GENRES = {
 "Futuh ash-Sham - Pseudo-Waqidi": {
 "en": "History",
 "ar": "تاريخ"
+},
+"Al-Itibar (Cobb) - Ibn Munqidh": {
+"en": "Memoir",
+"ar": "مذكرات"
+},
+"Tashhidh al-Adhhan - al-Tunisi": {
+"en": "Travel",
+"ar": "رحلات"
+},
+"Fadl al-Kilab - Ibn al-Marzuban": {
+"en": "Adab",
+"ar": "أدب"
+},
+"Kitab al-Hiyal - Banu Musa": {
+"en": "Mechanics",
+"ar": "علم الحيل"
+},
+"Kalila wa-Dimna - Ibn al-Muqaffa": {
+"en": "Fables",
+"ar": "حكمة وأمثال"
+},
+"Sharh Sahih Muslim - Al-Nawawi": {
+"en": "Hadith",
+"ar": "حديث وشرحه"
+},
+"Kitab al-Tabikh - Ibn Sayyar al-Warraq": {
+"en": "Cookery",
+"ar": "طبيخ"
+},
+"Al-Ghuraba - Al-Ajurri": {
+"en": "Hadith",
+"ar": "حديث وشرحه"
+},
+"Al-Ibana - Al-Ashari": {
+"en": "Theology",
+"ar": "علم الكلام"
+},
+"Ikhtiyar al-Ula - Ibn Rajab": {
+"en": "Hadith",
+"ar": "حديث وشرحه"
+},
+"Miftah al-Tibb - Ibn Hindu": {
+"en": "Medicine",
+"ar": "طب"
 }
 };
 
@@ -1205,9 +1267,9 @@ const BOOK_INFO = {
 'Hayy ibn Yaqzan - Ibn Tufayl': { tr_en:'Lenn Evan Goodman', tr_ar:'لين إيفان غودمان', year:'1972',
   ar:'قصةٌ فلسفية لابن طفيل عن طفلٍ نشأ في جزيرة منقطعة، فبلغ بعقله وتأمّله معرفةَ الطبيعة ثم معرفةَ الخالق، ثم لقي أهل الشريعة فوجد ما وصل إليه يوافق ما جاءت به.',
   en:'Ibn Ṭufayl’s philosophical tale of a child raised alone on an island who by reason and contemplation reaches knowledge of nature and then of its Creator, and on meeting people of revealed religion finds that his conclusions accord with theirs.' },
-'Al-Itibar - Ibn Munqidh': { tr_en:'Paul M. Cobb', tr_ar:'بول كوب', year:'2008',
-  ar:'سيرةُ أسامة بن منقذ، الأمير الفارس الشاعر، كتبها في شيخوخته؛ فيها أخبارُ حروبه مع الإفرنج وصيده ومن عرف من الناس، يجعل ذلك كله عبرةً في تقلّب الأقدار.',
-  en:'The memoirs of Usāma ibn Munqidh, emir, knight and poet, written in old age: his wars with the Franks, his hunts and the people he knew, all offered as lessons in the turns of fate.' },
+'Al-Itibar - Ibn Munqidh': { tr_en:'Philip K. Hitti', tr_ar:'فيليب حتّي', year:'1929', title_tr:'An Arab-Syrian Gentleman and Warrior in the Period of the Crusades',
+  ar:'سيرةُ أسامة بن منقذ، الأمير الفارس الشاعر، كتبها في شيخوخته؛ فيها أخبارُ حروبه مع الإفرنج وصيده ومن عرف من الناس، يجعل ذلك كله عبرةً في تقلّب الأقدار. وهذه ترجمةُ فيليب حتّي، وهي أولى ترجماته إلى الإنجليزية.',
+  en:'The memoirs of Usāma ibn Munqidh, emir, knight and poet, written in old age: his wars with the Franks, his hunts and the people he knew, all offered as lessons in the turns of fate. This is Philip K. Hitti’s translation, the first into English.' },
 'Tahrim al-Nazar fi Kutub al-Kalam - Ibn Qudama': { tr_en:'George Makdisi', tr_ar:'جورج مقدسي', year:'1962',
   ar:'رسالةٌ لموفق الدين ابن قدامة المقدسي ردّ فيها على ابن عقيل، ونهى عن النظر في كتب الكلام، على مذهب الحنابلة في التسليم للنصوص.',
   en:'A treatise by Ibn Qudāma replying to Ibn ʿAqīl and forbidding the study of speculative theology, in keeping with the Ḥanbalī principle of submitting to the revealed texts.' },
@@ -1247,6 +1309,48 @@ const BOOK_INFO = {
 "Kitab al-Tabikh - Ibn Sayyar al-Warraq": { tr_en:'Nawal Nasrallah', tr_ar:'نوال نصر الله', year:'2007', title_tr:'Annals of the Caliphs’ Kitchens',
   ar:'أقدمُ ما بقي من كتب الطبيخ عند العرب، جمعه أبو محمد المظفّر بن نصر بن سيّار الورّاق ببغداد في المئة الرابعة، مما استخرجه من كتب الطبّ وألفاظ الطهاة وأهل اللبّ؛ فأودعه ألوانَ موائد الخلفاء والكبراء وصنعتَها، وما تُصلَح به الأغذية ويُدفَع ضررها، ونثر بينها أخبارًا وأشعارًا في الطعام وآدابه. وهذه ترجمةُ نوال نصر الله، قدّمت لها بمقدّمةٍ في مطبخ ذلك العصر، وألحقت بها مسردًا لألفاظه.',
   en:'The earliest Arabic cookbook to survive, compiled in tenth-century Baghdad by Abū Muḥammad al-Muẓaffar ibn Naṣr ibn Sayyār al-Warrāq from medical works and the lore of cooks and men of taste: the dishes of caliphs and grandees and how they were made, how foods are corrected and their harms averted, interleaved with anecdotes and verse on food and its manners. This is Nawal Nasrallah’s translation, with an introduction to the cuisine of the age and a glossary of its terms.' },
+'Al-Itibar (Cobb) - Ibn Munqidh': { tr_en:'Paul M. Cobb', tr_ar:'بول كوب', year:'2008', title_tr:'The Book of Contemplation: Islam and the Crusades',
+  ar:'سيرةُ أسامة بن منقذ بترجمةٍ ثانية، هي ترجمةُ بول كوب، أحدثُ عهدًا وأقربُ إلى لغة اليوم. ورصائفُها على رصائف ترجمة حتّي سواءً، فتُقابَل الترجمتان جملةً جملة.',
+  en:'Usāma ibn Munqidh’s memoirs in a second translation, by Paul M. Cobb, more recent and closer to today’s English. Its pairs match those of Hitti’s translation one for one, so the two can be compared sentence by sentence.' },
+'Tashhidh al-Adhhan - al-Tunisi': { tr_en:'Humphrey Davies', tr_ar:'همفري ديفيز', year:'2018', title_tr:'In Darfur: An Account of the Sultanate and Its People',
+  ar:'رحلةُ محمد بن عمر التونسي إلى دارفور، أقام بها سنين في أول المئة الثالثة عشرة، فوصف سلطنتها وأهلها وعاداتهم ومعايشهم وما شاهد فيها، ثم كتبها بمصر. وهذه ترجمةُ همفري ديفيز في سلسلة مكتبة الأدب العربي.',
+  en:'Muḥammad ibn ʿUmar al-Tūnisī’s account of Darfur, where he lived for some years early in the nineteenth century: its sultanate, its people, their customs and livelihoods, and what he saw there, written down afterwards in Egypt. Translated by Humphrey Davies for the Library of Arabic Literature.' },
+'Fadl al-Kilab - Ibn al-Marzuban': { tr_en:'G. R. Smith and M. A. S. Abdel Haleem', tr_ar:'ركس سميث ومحمد عبد الحليم', year:'1978', title_tr:'The Book of the Superiority of Dogs over Many of Those Who Wear Clothes',
+  ar:'رسالةٌ لأبي بكر محمد بن خلف بن المرزبان، جمع فيها أخبارًا وأشعارًا في وفاء الكلاب، يعرّض بها بمن قلّ وفاؤه من الناس.',
+  en:'A treatise by Abū Bakr Muḥammad ibn Khalaf ibn al-Marzubān collecting anecdotes and verse on the loyalty of dogs, as a rebuke to people of little loyalty.' },
+'Kitab al-Hiyal - Banu Musa': { tr_en:'Donald R. Hill', tr_ar:'دونالد هِل', year:'1979', title_tr:'The Book of Ingenious Devices',
+  ar:'كتابُ بني موسى بن شاكر في الحِيَل، أي الآلات التي تعمل بأنفسها بالماء والهواء: الأواني العجيبة والفوّارات والسُّرُج وأشباهها، يصف صنعةَ كلٍّ منها بشكله. وهو من أجلّ ما بقي من كتب العرب في علم الحيل.',
+  en:'The Banū Mūsā’s book of ingenious devices: vessels, fountains, lamps and other contrivances that work by themselves through water and air, each described with its diagram. One of the most important surviving Arabic works on mechanics.' },
+'Kalila wa-Dimna - Ibn al-Muqaffa': { tr_en:'Michael Fishbein and James E. Montgomery', tr_ar:'مايكل فيشباين وجيمس مونتغمري', year:'2021', title_tr:'Kalīlah and Dimnah: Fables of Virtue and Vice',
+  ar:'كتابٌ في الحكمة والسياسة على ألسنة البهائم، أصلُه هنديّ نُقل إلى الفهلوية، ثم نقله عبد الله بن المقفّع إلى العربية وقدّم له؛ فصار من أمّهات النثر العربي. وهذه ترجمةُ مكتبة الأدب العربي.',
+  en:'A book of wisdom and statecraft told through animal fables, Indian in origin and rendered into Middle Persian, then into Arabic by ʿAbd Allāh ibn al-Muqaffaʿ, who added his own introduction; it became a classic of Arabic prose. Translated for the Library of Arabic Literature.' },
+'Sharh Sahih Muslim - Al-Nawawi': { tr_en:'Adil Salahi', tr_ar:'عادل صلاحي', year:'2019–2023', title_tr:'Sahih Muslim: With the Full Commentary by Imam al-Nawawi',
+  ar:'شرحُ أبي زكريا يحيى بن شرف النووي على صحيح مسلم، المسمّى المنهاج: يسوق الحديث بإسناده، ثم يبيّن غريبه وفقهه وما يُستنبط منه. وهذه ترجمةُ عادل صلاحي، والذي في الخزانة منها المجلداتُ التسعة الأولى، جُمعت كتابًا واحدًا.',
+  en:'Al-Nawawī’s commentary on Muslim’s Ṣaḥīḥ, known as al-Minhāj: each hadith with its chain of transmission, followed by an explanation of its rare words, its law and what may be drawn from it. Translated by Adil Salahi; the corpus holds the first nine volumes, gathered into one book.' },
+'Education - Spencer': { tr_en:'Muḥammad al-Sibāʿī', tr_ar:'محمد السباعي', year:'1908',
+  ar:'ترجمةُ محمد السباعي لكتاب هربرت سبنسر في التربية العقلية والخلقية والبدنية، نقله لما رأى من الشبه بين ما أنكره سبنسر من التعليم في بلاده وما يُنكَر منه في مصر.',
+  en:'Muḥammad al-Sibāʿī’s translation of Herbert Spencer’s Education: Intellectual, Moral, and Physical, undertaken because he saw in Spencer’s criticism of English schooling a likeness to the faults of schooling in Egypt.' },
+'History of Hannibal - Abbott': { tr_en:'Naoum Mokarzel', tr_ar:'نعوم مكرزل', year:'',
+  ar:'تعريبُ نعوم مكرزل لتاريخ هنيبال القرطاجنّي لجيكوب أبّوت، في حروب قرطاجنة ورومية.',
+  en:'Naoum Mokarzel’s Arabic version of Jacob Abbott’s History of Hannibal the Carthaginian, on the wars of Carthage and Rome.' },
+'The Arab Conquest of Egypt - Butler': { tr_en:'Muḥammad Farīd Abū Ḥadīd', tr_ar:'محمد فريد أبو حديد', year:'1933',
+  ar:'ترجمةُ محمد فريد أبي حديد لكتاب ألفرد بتلر في فتح العرب لمصر وآخر ثلاثين سنةً من حكم الروم فيها.',
+  en:'Muḥammad Farīd Abū Ḥadīd’s translation of Alfred J. Butler’s The Arab Conquest of Egypt and the Last Thirty Years of the Roman Dominion.' },
+'Report upon the Basin of the Upper Nile - Garstin': { tr_en:'Ibrāhīm Muṣawwar', tr_ar:'إبراهيم مصوّر', year:'1905',
+  ar:'ترجمةُ إبراهيم مصوّر بك لتقرير السير وليم غارستن في حوض النيل الأعلى وموارده، ومعه مذكّرة ديبوي في بحيرة تانا وأنهار السودان الشرقي.',
+  en:'Ibrāhīm Muṣawwar Bey’s translation of Sir William Garstin’s report on the basin of the Upper Nile and its waters, with C. E. Dupuis’s note on Lake Tsana and the rivers of the eastern Sudan.' },
+'Al-Ghuraba - Al-Ajurri': { tr_en:'Abū Rumaysah', tr_ar:'أبو رميصاء', year:'', title_tr:'The Journey of the Strangers',
+  ar:'رسالةٌ لأبي بكر محمد بن الحسين الآجرّي في شرح حديث «بدأ الإسلامُ غريبًا وسيعود غريبًا»، وصفةِ الغرباء من المؤمنين وأحوالهم. وهذه ترجمةُ أبي رميصاء، ضمّنها كتابًا جمعها فيه إلى رسالة ابن رجب في الغربة.',
+  en:'A treatise by Abū Bakr Muḥammad ibn al-Ḥusayn al-Ājurrī on the hadith “Islam began as something strange and will return to being strange”, and on the qualities and circumstances of the believers who are strangers. Translated by Abū Rumaysah, in a volume that pairs it with Ibn Rajab’s treatise on the same theme.' },
+'Al-Ibana - Al-Ashari': { tr_en:'Walter C. Klein', tr_ar:'والتر كلاين', year:'1940', title_tr:'The Elucidation of Islām’s Foundation',
+  ar:'كتابُ أبي الحسن الأشعري في أصول الاعتقاد، بيّن فيه مذهبه على طريقة أهل الحديث، وردّ على المعتزلة وغيرهم. وهذه ترجمةُ والتر كلاين.',
+  en:'Abū l-Ḥasan al-Ashʿarī’s statement of the foundations of belief, setting out his creed in the manner of the people of hadith and refuting the Muʿtazila and others. Translated by Walter C. Klein.' },
+'Ikhtiyar al-Ula - Ibn Rajab': { tr_en:'Dar as-Sunnah', tr_ar:'دار السنة', year:'', title_tr:'The Heavenly Dispute',
+  ar:'شرحُ ابن رجب الحنبلي لحديث اختصام الملأ الأعلى: فيمَ يختصمون من الكفّارات والدرجات، وما يُستفاد منه. وهذه ترجمةُ دار السنة.',
+  en:'Ibn Rajab al-Ḥanbalī’s commentary on the hadith of the dispute of the highest assembly of angels over the deeds that expiate sin and raise a person’s rank, and the lessons drawn from it. Published in translation by Dar as-Sunnah.' },
+'Miftah al-Tibb - Ibn Hindu': { tr_en:'Aida S. Tibi', tr_ar:'عايدة الطيبي', year:'2010', title_tr:'The Key to Medicine and a Guide for Students',
+  ar:'مقالةٌ لأبي الفرج علي بن الحسين بن هندو في مدخل صناعة الطب: الحثّ على تعلّمها، وحدّها وشرفها وأقسامها، وما ينبغي لطالبها؛ في عشرة أبواب. وهذه ترجمةُ عايدة الطيبي.',
+  en:'Abū l-Faraj ʿAlī ibn al-Ḥusayn ibn Hindū’s introduction to the art of medicine in ten chapters: why it should be learned, its definition, its nobility and branches, and what its student needs. Translated by Aida S. Tibi.' },
 };
 
 
@@ -1297,7 +1401,13 @@ async function api(path, params={}){
 }
 
 /* ── language ── */
-function applyLang(){
+function footLang(){
+  if (!$('sf1')) { document.addEventListener('DOMContentLoaded', footLang, { once:true }); return; }
+  const y = new Date().getFullYear();
+  $('sf1').textContent = t('x_foot'); $('sf2').textContent = t('x_foot_r');
+  $('sf3').textContent = t('x_rights')(S.lang === 'ar' ? y.toLocaleString('ar-EG', { useGrouping:false }) : y);
+}
+function applyLang(){ footLang();
   const ar = S.lang === 'ar';
   document.documentElement.lang = S.lang; document.documentElement.dir = ar ? 'rtl' : 'ltr';
   document.body.classList.toggle('en', !ar);
@@ -1513,6 +1623,15 @@ function marked(text, idx){
   return String(text||'').split(/(\s+)/).map(p => { if (!p.trim()) return p; k++; return set.has(k) ? `<mark>${esc(p)}</mark>` : esc(p); }).join('');
 }
 const langOf = src => (S.books.find(b => b.name === src) || {}).lang || 'en';
+/* figures kept beside a pair (the diagrams of «كتاب الحيل»): shown under the side they belong to */
+let FIGS = {}; fetch('figures.json').then(r => r.json()).then(j => { FIGS = j; }).catch(() => {});
+const FIG_DIR = { 'Kitab al-Hiyal - Banu Musa': 'img/hiyal/' };
+function withFig(html, src, seq, side){
+  const f = FIGS[src] && FIGS[src][seq] && FIGS[src][seq][side];
+  if (!f) return html;
+  const bare = /^\s*\[(شكل|Figure)\]\s*$/.test(html.replace(/<[^>]+>/g, ''));
+  return (bare ? '' : html) + `<span class="figs">${f.map(n => `<a href="${FIG_DIR[src] + n}" target="_blank" rel="noopener"><img src="${FIG_DIR[src] + n}" loading="lazy" alt=""></a>`).join('')}</span>`;
+}
 const stones = (ar, en, cls='', l='en') => `<div class="stones ${cls}"><div class="stone ar" lang="ar">${ar}</div><div class="seam" aria-hidden="true"></div><div class="stone en" lang="${l}">${en}</div></div>`;
 
 function render(){
@@ -1542,9 +1661,9 @@ function renderResults(){
     const m = meta(h.source);
     return `<article class="pair">
       ${h.open ? `<button class="more-ctx" data-ctx="up" data-i="${i}" ${(h.up.length && h.up[0].seq<=1) || h.up.length>=CTX_MAX?'disabled':''}>↑ ${esc(t('x_more_before'))}</button>` : ''}
-      ${h.up.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(esc(c.ar),esc(c.en),'ctx',langOf(h.source))}</div>`).join('')}
-      ${stones(marked(h.ar,h.markAr), marked(h.en,h.markEn), '', langOf(h.source))}
-      ${h.down.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(esc(c.ar),esc(c.en),'ctx',langOf(h.source))}</div>`).join('')}
+      ${h.up.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(withFig(esc(c.ar),h.source,c.seq,'ar'),withFig(esc(c.en),h.source,c.seq,'en'),'ctx',langOf(h.source))}</div>`).join('')}
+      ${stones(withFig(marked(h.ar,h.markAr),h.source,h.seq,'ar'), withFig(marked(h.en,h.markEn),h.source,h.seq,'en'), '', langOf(h.source))}
+      ${h.down.map(c=>`<div class="ctxrow"><span class="cn">${c.seq}</span>${stones(withFig(esc(c.ar),h.source,c.seq,'ar'),withFig(esc(c.en),h.source,c.seq,'en'),'ctx',langOf(h.source))}</div>`).join('')}
       ${h.open ? `<button class="more-ctx" data-ctx="down" data-i="${i}" ${h.down.length>=CTX_MAX?'disabled':''}>↓ ${esc(t('x_more_after'))}</button>` : ''}
       <footer>
         <button class="src" data-read="${esc(h.source)}" data-at="${h.seq}" data-i="${i}">${esc(titleOf(h.source, ar))}</button>
@@ -1653,7 +1772,7 @@ async function openReader(source, at=1, keepHits=false){
   if (!keepHits) $('rq').focus({preventScroll:true});
 }
 function readerRows(rows){
-  return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(esc(r.ar),esc(r.en),'',langOf(R.source))}</article>`).join('');
+  return rows.map(r => `<article class="pair${r.seq===R.at?' here':''}" data-seq="${r.seq}"><span class="n">${r.seq}</span>${stones(withFig(esc(r.ar),R.source,r.seq,'ar'),withFig(esc(r.en),R.source,r.seq,'en'),'',langOf(R.source))}</article>`).join('');
 }
 async function showLeaf(i, at){
   i = Math.max(0, Math.min(R.starts.length - 1, i)); R.leaf = i;
@@ -1802,5 +1921,6 @@ document.addEventListener('keydown', e => {
 })();
 }
 </script>
+<footer class="sfoot" id="sfoot"><div><span id="sf1"></span><span id="sf2"></span></div><div class="rights"><span id="sf3"></span></div></footer>
 </body>
 </html>

@@ -12,7 +12,7 @@ function flushFile(){ if(!buf) return; const f = path.join(outDir, String(++file
 function flushStmt(){ if(!stmtRows.length) return; buf += stmtHead + stmtRows.join(',\n') + ';\n'; stmtRows=[]; stmtLen=0; if (buf.length > MAX_FILE) flushFile(); }
 function add(head, row){ if (head !== stmtHead || stmtLen + Buffer.byteLength(row) > MAX_STMT) { flushStmt(); stmtHead = head; } stmtRows.push(row); stmtLen += Buffer.byteLength(row); }
 
-const counts = {}; let id = 0;
+const START = +(process.env.START_ID || 1); const counts = {}; let id = START - 1;
 // optional manifest next to the CSVs: {"Book name": {"dir": "xx", "lang": "fr"}} — default is an Arabic book in English
 const manifest = fs.existsSync(path.join(inDir, 'books.json')) ? JSON.parse(fs.readFileSync(path.join(inDir, 'books.json'), 'utf8')) : {};
 const info = s => ({ dir: manifest[s]?.dir === 'xx' ? 'xx' : 'ar', lang: manifest[s]?.lang || 'en' });
@@ -27,12 +27,12 @@ for await (const line of rl) {
 }
 flushStmt();
 for (const [s, n] of Object.entries(counts)) { const i = info(s); add('INSERT INTO books (source,n,dir,lang) VALUES\n', `(${q(s)},${n},${q(i.dir)},${q(i.lang)})`); }
-const words = JSON.parse(fs.readFileSync(path.join(inDir, 'words.json'), 'utf8'));
+const words = process.env.NO_WORDS ? {} : JSON.parse(fs.readFileSync(path.join(inDir, 'words.json'), 'utf8'));   // NO_WORDS: the analyses go to the first database only
 for (const [f, [l, r]] of Object.entries(words)) add('INSERT OR IGNORE INTO words (form,lex,root) VALUES\n', `(${q(f)},${q(l)},${q(r)})`);
 flushStmt(); flushFile();
 // FTS index is built per range so no single statement runs too long
 const step = 5000; let tail = '';
-for (let a = 1; a <= id; a += step)
+for (let a = START; a <= id; a += step)
   tail += `INSERT INTO fts(rowid,ar_norm,ar_lex,ar_root,en_norm,en_stem) SELECT id,ar_norm,ar_lex,ar_root,en_norm,en_stem FROM pairs WHERE id BETWEEN ${a} AND ${a+step-1};\n`;
 fs.writeFileSync(path.join(outDir, '9999-fts.sql'), tail);
 console.log(`pairs ${id}, books ${Object.keys(counts).length}, words ${Object.keys(words).length}, files ${files.length + 1}`);

@@ -10,10 +10,10 @@
   const T = {
     ar: { site: 'الرَّصائف', sub: 'خزانةُ التراجم', nav_search: 'التفتيش', nav_analysis: 'الإحصاء', nav_lataif: 'لطائف الرصائف',
           nav_about: 'خبرُ الرصائف', nav_cite: 'الاستشهادُ والعزو', nav_aranjiyya: 'العَرَنجِيَّة', night: 'سِراجُ الليل', toggle: 'English',
-          foot: 'الرصائف، خزانةُ التراجم', foot_r: 'قامَ عليها الترجمانُ أحمد بن حسن الغامدي' },
+          foot: 'الرصائف، خزانةُ التراجم', foot_r: 'قامَ عليها الترجمانُ الدكـتور أحمد بن حسن الغامدي', rights: y => `حقوقُ الصنعة محفوظةٌ للرصائف ولصاحبها، من سنة ٢٠٢١ إلى سنة ${y}م` },
     en: { site: 'Raṣāʾif', sub: 'A Corpus of Translations', nav_search: 'Search', nav_analysis: 'Analysis', nav_lataif: 'Laṭāʾif al-Raṣāʾif',
           nav_about: 'About', nav_cite: 'How to Cite', nav_aranjiyya: 'al-ʿAranjiyya', night: 'Night reading', toggle: 'العربية',
-          foot: 'Raṣāʾif — a corpus of translations', foot_r: 'Curated by al-Turjumān Ahmed Hasan Al-Ghamdi' }
+          foot: 'Raṣāʾif — a corpus of translations', foot_r: 'Curated by al-Turjumān Dr Ahmed Hasan Al-Ghamdi', rights: y => `© 2021–${y} Raṣāʾif and Ahmed Hasan Al-Ghamdi. All rights in the compilation reserved.` }
   };
   const NAV = [['index.html', 'search'], ['analysis.html', 'analysis'], ['lataif.html', 'lataif'], ['about.html', 'about'], ['cite.html', 'cite'], ['aranjiyya.html', 'aranjiyya']];
   const page = document.body.dataset.page || '';
@@ -35,7 +35,7 @@
   document.body.prepend(head);
   const foot = document.createElement('footer');
   foot.className = 'foot';
-  foot.innerHTML = '<div><span data-k="foot"></span><span data-k="foot_r"></span></div>';
+  foot.innerHTML = '<div><span data-k="foot"></span><span data-k="foot_r"></span></div><div class="rights"><span id="rights"></span></div>';
   document.body.append(foot);
 
   function drawTitle() {
@@ -52,6 +52,7 @@
     document.body.classList.toggle('en', !ar);
     head.querySelectorAll('[data-k]').forEach(e => e.textContent = t(e.dataset.k));
     foot.querySelectorAll('[data-k]').forEach(e => e.textContent = t(e.dataset.k));
+    const y = new Date().getFullYear(); document.getElementById('rights').textContent = t('rights')(lang === 'ar' ? y.toLocaleString('ar-EG', { useGrouping: false }) : y);
     document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
     document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
     const sub = t('subtitle'); document.getElementById('pageSub').textContent = sub === 'subtitle' ? '' : sub;

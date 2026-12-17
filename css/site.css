@@ -115,5 +115,6 @@ body:not(.en) .tbl th{font-weight:700}
 .foot{border-top:1px solid var(--line);color:var(--ink-3);font-size:13px}
 .foot div{max-width:1180px;margin:auto;padding:26px 24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 body:not(.en) .foot{font-size:15px}
+.foot .rights{padding-top:0;margin-top:-12px;font-size:.9em;opacity:.85}
 .foot a{color:inherit}
 @media (max-width:760px){.page{padding:36px 16px 72px}body:not(.en) .prose p{font-size:19px;text-align:start}}

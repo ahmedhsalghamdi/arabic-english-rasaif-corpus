@@ -9,6 +9,9 @@
         x: words to exclude   books: source names joined by "|"
    GET  /read?source=&from=&n=          consecutive pairs of one book (reader, context)
    GET  /lataif   POST /lataif   DELETE /lataif/:id   (KV, key in env.LATAIF_SECRET)
+   The books may live in more than one D1 database (DB, DB2, …): each holds its own books, pairs and
+   index; the first (DB) also holds the word analyses and the hourly counts. Search asks every one and
+   merges the answers by rank, so the reader never sees where a book is kept.
    ========================================================= */
 import { enTokens, enStem } from './porter.js';
 
@@ -177,19 +180,23 @@ export default {
       if (path === '/lataif' || path.startsWith('/lataif/')) return await lataif(request, env, url, path, origin);
       if (limited(request.headers.get('CF-Connecting-IP') || '')) return cors(JSON.stringify({ error: 'rate' }), 429, origin);
       const db = env.DB;
+      const DBS = [env.DB, env.DB2, env.DB3, env.DB4].filter(Boolean);
 
       if (path === '/books') {
-        const { results } = await db.prepare('SELECT source, n, dir, lang FROM books').all();
-        return cors(JSON.stringify({ books: results }), 200, origin, 3600);
+        const all = await Promise.all(DBS.map(d => d.prepare('SELECT source, n, dir, lang FROM books').all()));
+        return cors(JSON.stringify({ books: all.flatMap(r => r.results) }), 200, origin, 3600);
       }
 
       if (path === '/read') {
         const source = url.searchParams.get('source') || '';
         const from = Math.max(1, parseInt(url.searchParams.get('from') || '1') || 1);
         const n = Math.min(40, Math.max(1, parseInt(url.searchParams.get('n') || '20') || 20));   // a leaf at most: the book is read a page at a time, never handed over whole
-        const { results } = await db.prepare('SELECT seq, ar, en FROM pairs WHERE source = ? AND seq >= ? ORDER BY seq LIMIT ?').bind(source, from, n).all();
-        const total = await db.prepare('SELECT n FROM books WHERE source = ?').bind(source).first('n');
-        return cors(JSON.stringify({ source, from, total: total || 0, rows: results }), 200, origin, 86400);
+        // the database that keeps this book
+        const totals = await Promise.all(DBS.map(d => d.prepare('SELECT n FROM books WHERE source = ?').bind(source).first('n')));
+        const k = totals.findIndex(t => t != null);
+        if (k < 0) return cors(JSON.stringify({ source, from, total: 0, rows: [] }), 200, origin, 3600);
+        const { results } = await DBS[k].prepare('SELECT seq, ar, en FROM pairs WHERE source = ? AND seq >= ? ORDER BY seq LIMIT ?').bind(source, from, n).all();
+        return cors(JSON.stringify({ source, from, total: totals[k], rows: results }), 200, origin, 86400);
       }
 
       if (path === '/search' || path === '/') {
@@ -208,8 +215,8 @@ export default {
         let books = (url.searchParams.get('books') || '').split('|').filter(Boolean).slice(0, 200);
         const dir = url.searchParams.get('dir');            // ar | xx | (empty = both)
         if (dir === 'ar' || dir === 'xx') {
-          const { results } = await db.prepare('SELECT source FROM books WHERE dir = ?').bind(dir).all();
-          const inDir = new Set(results.map(r => r.source));
+          const all = await Promise.all(DBS.map(d => d.prepare('SELECT source FROM books WHERE dir = ?').bind(dir).all()));
+          const inDir = new Set(all.flatMap(r => r.results).map(r => r.source));
           books = books.length ? books.filter(b => inDir.has(b)) : [...inDir];
           if (!books.length) return cors(JSON.stringify({ found: 0, page, hits: [] }), 200, origin);
         }
@@ -218,12 +225,26 @@ export default {
 
         const where = 'fts MATCH ?' + (books.length ? ` AND p.source IN (${books.map(() => '?').join(',')})` : '');
         const args = [built.expr, ...books];
-        const [facet, rows] = await db.batch([
-          db.prepare(`SELECT p.source AS s, count(*) AS c FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where} GROUP BY p.source`).bind(...args),
-          db.prepare(`SELECT p.id, p.source, p.seq, p.ar, p.en, p.ar_norm, p.ar_lex, p.ar_root, p.en_norm, p.en_stem
-                      FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where}
-                      ORDER BY bm25(fts) LIMIT ${PER_PAGE} OFFSET ${(page - 1) * PER_PAGE}`).bind(...args)
-        ]);
+        const COLS = 'p.id, p.source, p.seq, p.ar, p.en, p.ar_norm, p.ar_lex, p.ar_root, p.en_norm, p.en_stem';
+        // pair counts per book, from every database
+        const facetsBy = await Promise.all(DBS.map(d => d.prepare(`SELECT p.source AS s, count(*) AS c FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where} GROUP BY p.source`).bind(...args).all()));
+        const live = DBS.map((d, k) => k).filter(k => facetsBy[k].results.length);
+        let pageRows = [];
+        if (live.length === 1) {
+          const d = DBS[live[0]];
+          pageRows = (await d.prepare(`SELECT ${COLS} FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where}
+                      ORDER BY bm25(fts) LIMIT ${PER_PAGE} OFFSET ${(page - 1) * PER_PAGE}`).bind(...args).all()).results;
+        } else if (live.length > 1) {
+          // rank across databases: the best ids of each, merged by score; then the page's rows from where they live
+          const need = page * PER_PAGE;
+          const ranked = await Promise.all(live.map(k => DBS[k].prepare(`SELECT p.id AS id, bm25(fts) AS r FROM fts JOIN pairs p ON p.id = fts.rowid WHERE ${where} ORDER BY r LIMIT ${need}`).bind(...args).all()));
+          const merged = live.flatMap((k, j) => ranked[j].results.map(x => ({ k, id: x.id, r: x.r }))).sort((a, b) => a.r - b.r).slice((page - 1) * PER_PAGE, page * PER_PAGE);
+          const byK = new Map(); merged.forEach(x => byK.set(x.k, [...(byK.get(x.k) || []), x.id]));
+          const got = await Promise.all([...byK].map(([k, ids]) => DBS[k].prepare(`SELECT ${COLS} FROM pairs p WHERE p.id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()));
+          const rowOf = new Map(); [...byK.keys()].forEach((k, j) => got[j].results.forEach(r => rowOf.set(k + ':' + r.id, r)));
+          pageRows = merged.map(x => rowOf.get(x.k + ':' + x.id)).filter(Boolean);
+        }
+        const rows = { results: pageRows }, facet = { results: facetsBy.flatMap(f => f.results) };
         const hitsOut = rows.results.map(r => ({
           id: r.id, source: r.source, seq: r.seq, ar: r.ar, en: r.en,
           markAr: markTokens(r, built.mark.ar, 'ar'), markEn: markTokens(r, built.mark.en, 'en')
