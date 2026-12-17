@@ -204,15 +204,15 @@ body { background: var(--paper); }
 
   <!-- Toolbar -->
   <div class="write-toolbar">
-    <button class="tb-btn" onclick="insertMd('**','**')">غامق</button>
+    <button class="tb-btn" onclick="insertMd('**','**')">مُثقَل</button>
     <button class="tb-btn" onclick="insertMd('*','*')">مائل</button>
     <button class="tb-btn" onclick="insertMd('## ','')">عنوان</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" onclick="insertPair()">زوج من الرصائف</button>
+    <button class="tb-btn" onclick="insertPair()">رصيفة</button>
     <button class="tb-btn" onclick="insertTable()">جدول</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" onclick="togglePreview()">معاينة</button>
-    <button class="tb-btn" onclick="clearForm()" style="color:var(--ink-faint)">مسح</button>
+    <button class="tb-btn" onclick="togglePreview()">انظر قبل النشر</button>
+    <button class="tb-btn" onclick="clearForm()" style="color:var(--ink-faint)">امحُ</button>
   </div>
 
   <!-- Form -->
@@ -223,18 +223,18 @@ body { background: var(--paper); }
 
   <div class="field-group">
     <label class="field-label">
-      نص اللطيفة
+      نصُّ اللطيفة
       <span style="font-size:10px;color:var(--ink-faint);margin-right:8px">
         ولتُدرج رصيفةً: [[الإنجليزية || العربية || المصدر]]
       </span>
     </label>
     <textarea class="field-textarea" id="f-body"
-      placeholder="اكتب لطيفتك هنا…&#10;&#10;يمكنك استخدام:&#10;## عنوان فرعي&#10;**نص غامق**&#10;[[English text || النص العربي || اسم الكتاب]]&#10;| عمود | عمود |&#10;| --- | --- |&#10;| قيمة | قيمة |"></textarea>
+      placeholder="اكتب لطيفتك هنا…&#10;&#10;ولك أن تكتب:&#10;## عنوانُ بابٍ&#10;**كلامٌ مُثقَل**&#10;[[English text || النص العربي || اسم الكتاب]]&#10;| عمود | عمود |&#10;| --- | --- |&#10;| قيمة | قيمة |"></textarea>
   </div>
 
   <!-- Preview -->
   <div class="preview-panel" id="preview-panel">
-    <div style="font-size:11px;color:var(--ink-faint);margin-bottom:8px;font-family:var(--mono)">معاينة</div>
+    <div style="font-size:11px;color:var(--ink-faint);margin-bottom:8px;font-family:var(--mono)">انظر قبل النشر</div>
     <div class="preview-body" id="preview-body"></div>
   </div>
 
@@ -243,14 +243,14 @@ body { background: var(--paper); }
       font-family:var(--arabic);font-size:14px;padding:8px 20px;
       background:var(--ink);color:var(--paper);border:none;
       border-radius:var(--r);cursor:pointer;">
-      نشر اللطيفة
+      انشُرِ اللطيفة
     </button>
     <button onclick="savePost(true)" style="
       font-family:var(--arabic);font-size:14px;padding:8px 20px;
       background:var(--paper);color:var(--ink-mid);
       border:1px solid var(--rule-strong);
       border-radius:var(--r);cursor:pointer;">
-      حفظ مسودة
+      احفظها مسوّدةً
     </button>
   </div>
 
@@ -267,7 +267,7 @@ body { background: var(--paper); }
       ondrop="handleDrop(event)"
       onclick="document.getElementById('file-input').click()">
       <input type="file" id="file-input" accept=".docx,.doc" onchange="handleFile(this.files[0])">
-      اسحب ملفَّ Word إلى هنا، أو انقر لتختاره
+      أَلقِ ملفَّ Word هنا، أو اخترْه من جهازك
     </div>
     <div class="status-msg" id="upload-status"></div>
   </div>
@@ -328,8 +328,8 @@ function renderAdminList() {
 async function savePost(draft=false) {
   const title = document.getElementById('f-title').value.trim();
   const body  = document.getElementById('f-body').value.trim();
-  if (!title) { showStatus('يرجى كتابة عنوان اللطيفة', 'err'); return; }
-  if (!body)  { showStatus('يرجى كتابة نص اللطيفة', 'err'); return; }
+  if (!title) { showStatus('اكتب عنوانَ اللطيفة', 'err'); return; }
+  if (!body)  { showStatus('اكتب نصَّ اللطيفة', 'err'); return; }
 
   const post = {
     id:    editingId || `latifa_${Date.now()}`,
@@ -355,7 +355,7 @@ async function savePost(draft=false) {
     const idx = posts.findIndex(p => p.id === post.id);
     if (idx >= 0) posts[idx] = post; else posts.unshift(post);
     localStorage.setItem('rasaif_lataif', JSON.stringify(posts));
-    showStatus('حُفظ محلياً (لا اتصال بالخادم)', 'ok');
+    showStatus('حُفظت في جهازك، إذ انقطع ما بينك وبين الخزانة', 'ok');
     allPosts = posts;
     renderAdminList();
     clearForm();
@@ -374,7 +374,7 @@ function editPost(i) {
 
 /* ── Delete post ── */
 async function deletePost(id) {
-  if (!confirm('هل تريد حذف هذه اللطيفة؟')) return;
+  if (!confirm('أتحذف هذه اللطيفة؟')) return;
   try {
     await fetch(`${WORKER}/lataif/${id}`, {
       method: 'DELETE',
@@ -397,7 +397,7 @@ function handleDrop(e) {
 
 async function handleFile(file) {
   if (!file) return;
-  showUploadStatus('جارٍ قراءة الملف…', 'ok');
+  showUploadStatus('ريثما يُقرأ الملفّ…', 'ok');
 
   // We use the Anthropic API to extract text from the Word file
   const reader = new FileReader();
@@ -431,13 +431,13 @@ The first line of each post is the title. Preserve all Arabic text exactly. Retu
       const parsed = JSON.parse(clean);
       const posts = parsed.posts || [];
 
-      if (!posts.length) { showUploadStatus('لم يُعثر على لطائف في الملف', 'err'); return; }
+      if (!posts.length) { showUploadStatus('لم نجد في الملفّ لطائف', 'err'); return; }
 
       if (posts.length === 1) {
         // Load into editor
         document.getElementById('f-title').value = posts[0].title || '';
         document.getElementById('f-body').value  = posts[0].body  || '';
-        showUploadStatus(`تمّ تحميل لطيفة واحدة — راجعها وانشرها`, 'ok');
+        showUploadStatus(`قُرئت لطيفةٌ واحدة، فراجِعها ثم انشرها`, 'ok');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         // Save all directly
@@ -460,7 +460,7 @@ The first line of each post is the title. Preserve all Arabic text exactly. Retu
         await loadAdminPosts();
       }
     } catch(e) {
-      showUploadStatus('خطأ في قراءة الملف: ' + e.message, 'err');
+      showUploadStatus('تعذّرت قراءة الملفّ: ' + e.message, 'err');
     }
   };
   reader.readAsDataURL(file);
