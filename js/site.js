@@ -13,7 +13,7 @@
           foot: 'الرصائف، خزانةُ التراجم', foot_r: 'قامَ عليها الترجمانُ الدكـتور أحمد بن حسن الغامدي', rights: y => `حقوقُ الصنعة محفوظةٌ للرصائف ولصاحبها، من سنة ٢٠٢١ إلى سنة ${y}م` },
     en: { site: 'Raṣāʾif', sub: 'A Corpus of Translations', nav_search: 'Search', nav_analysis: 'Analysis', nav_lataif: 'Laṭāʾif al-Raṣāʾif',
           nav_about: 'About', nav_cite: 'How to Cite', nav_aranjiyya: 'al-ʿAranjiyya', night: 'Night reading', toggle: 'العربية',
-          foot: 'Raṣāʾif — a corpus of translations', foot_r: 'Curated by al-Turjumān Dr Ahmed Hasan Al-Ghamdi', rights: y => `© 2021–${y} Raṣāʾif and Ahmed Hasan Al-Ghamdi. All rights in the compilation reserved.` }
+          foot: 'Raṣāʾif — a corpus of translations', foot_r: 'Curated by al-Turjumān Dr Ahmed Hassan Al-Ghamdi', rights: y => `© 2021–${y} Raṣāʾif and Ahmed Hassan Al-Ghamdi. All rights in the compilation reserved.` }
   };
   const NAV = [['index.html', 'search'], ['analysis.html', 'analysis'], ['lataif.html', 'lataif'], ['about.html', 'about'], ['cite.html', 'cite'], ['aranjiyya.html', 'aranjiyya']];
   const page = document.body.dataset.page || '';

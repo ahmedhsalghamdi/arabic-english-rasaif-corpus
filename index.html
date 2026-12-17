@@ -684,7 +684,7 @@ const UI_NEW = {
         x_error:'The connection to the corpus was lost.', x_retry:'Try again',
         x_rate:'You have used this hour’s share of searches; wait a little, then return.',
         x_dir_ar:'English translations of Arabic books', x_dir_xx:'Arabic translations of European books', x_back:'Back to the library', x_o_dir:'Translations', x_o_lang:'Search in', x_goto:'Go to pair', x_pos:(n,t)=>`Pair ${n} of ${t}`, x_leaves:'Pages', x_prev_leaf:'Previous page', x_next_leaf:'Next page', x_leaf:(n,t)=>`Page ${n} of ${t}`, x_leafpos:(n,t,a,b)=>`Page ${n} of ${t}, pairs ${a}–${b}`,
-        x_help:'Tricks of the searching craft', x_foot:'Raṣāʾif — a corpus of translations', x_foot_r:'Curated by al-Turjumān Dr Ahmed Hasan Al-Ghamdi', x_rights:y=>`© 2021–${y} Raṣāʾif and Ahmed Hasan Al-Ghamdi. All rights in the compilation reserved.`, x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
+        x_help:'Tricks of the searching craft', x_foot:'Raṣāʾif — a corpus of translations', x_foot_r:'Curated by al-Turjumān Dr Ahmed Hassan Al-Ghamdi', x_rights:y=>`© 2021–${y} Raṣāʾif and Ahmed Hassan Al-Ghamdi. All rights in the compilation reserved.`, x_narrow:'Narrow the results to', x_centuries:'Centuries', x_night:'Night reading',
         x_cite:'Copy with its citation', x_csv:'Take the results as a table (CSV)',
         x_h1:'Words between quotation marks are sought as written and in their order, nothing moved forward or back.',
         x_h2:'A word preceded by the minus sign is excluded: no pair containing it will appear.',
@@ -716,10 +716,10 @@ const UI_NEW = {
 };
 /* ألفاظ مأخوذة من index.html وanalysis.html في الموقع */
 const UI_SITE = {
-  en: { x_timespan: 'Timespan', x_timespan_v: '2nd–8th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
+  en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–13th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
         genre: 'Genre', pairs: 'Pairs', unknown: 'Unknown', of: 'of', pairs_w: 'pairs', active: n => `${n} text(s) active`,
         century: c => `${c}${['th','st','nd','rd'][(c%10>3||[11,12,13].includes(c%100))?0:c%10]} century AH` },
-  ar: { x_timespan: 'مَدى الزمان', x_timespan_v: 'ق 2–8 هـ', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
+  ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'ق 2–13 هـ', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
         genre: 'الباب', pairs: 'أزواجُ الجمل', unknown: 'مجهول', of: 'من', pairs_w: 'رَصيفة', active: n => `${n} ${n===1?'كتابٌ':'كتب'}`,
         century: c => `القرنُ ${['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'][c]||c} الهجري` }
 };

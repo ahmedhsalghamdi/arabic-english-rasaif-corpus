@@ -118,3 +118,12 @@ body:not(.en) .foot{font-size:15px}
 .foot .rights{padding-top:0;margin-top:-12px;font-size:.9em;opacity:.85}
 .foot a{color:inherit}
 @media (max-width:760px){.page{padding:36px 16px 72px}body:not(.en) .prose p{font-size:19px;text-align:start}}
+
+/* Ways to use the corpus (About) */
+dl.uses{margin:6px 0 8px;display:grid;gap:4px}
+dl.uses dt{font-weight:700;color:var(--lapis);margin-top:14px}
+html.night dl.uses dt{color:#C9D8EE}
+dl.uses dd{margin:2px 0 0;padding-inline-start:16px;border-inline-start:2px solid var(--gold);line-height:1.9}
+dl.uses a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+ul.pairs{margin:8px 0;padding-inline-start:18px;display:grid;gap:4px}
+ul.pairs b{color:var(--ink-2)}

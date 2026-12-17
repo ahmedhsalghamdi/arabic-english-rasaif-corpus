@@ -302,8 +302,8 @@ window.PAGE_T = {
         intro2: 'وبُنيت هذه الصفحة على كتاب «العرنجيّة» وعلى بحثين لصاحبه، وهو صاحب الرصائف: بحثٍ في تحميل اللفظ المتقدّم دلالةَ الاستعمال المتأخّر، وبحثٍ في نقل ما يتصاحب من الألفاظ الإنجليزيّة إلى العربيّة. فقابلنا ما فيها بما في الخزانة من الأصول وتراجمها، فكان كلٌّ منهما شاهدًا للآخر ومفسِّرًا له.',
         rs_head: (w, n, top) => `وفي الرصائف: كتب المترجمون ${w} في ${n} موضعًا، وأكثرُ ما قابلها في أصول العرب: ${top}. `,
         v_never: c => `ولم يرد «${c}» في أصولها قطّ.`,
-        v_old: (c, f, x) => `وورد «${c}» في أصولها ${TIMES(f)}${x ? `، منها ${TIMES(x)} من لفظٍ آخر يوافقه في الصورة` : ''}، ليس منها شيءٌ بمعناه المحدث. `,
-        v_mod: (c, m, o) => `وورد «${c}» في أصولها بمعناه المحدث ${TIMES(m)}${o ? `، وبمعنًى قديم ${TIMES(o)}` : ''}. `,
+        v_old: (c, f, x) => `وورد «${c}» في أصولها ${TIMES(f)}${x ? `، منها ${TIMES(x)} لفظٌ آخر يشبهه في الحروف` : ''}، ولم يوافق المعاصرين في معناه مرّةً واحدة، وإنما وافقهم في الظاهر. `,
+        v_mod: (c, m, o) => `وورد «${c}» في أصولها ${TIMES(m)} موافقًا لمعناه عند المعاصرين${o ? `، و${TIMES(o)} موافقًا له في الظاهر وهو بمعنًى قديم` : ''}؛ ولا يُسمّى ذلك عرنجيًّا، فكلامُ العرب سابقٌ للعرنجيّة. `,
         toc_an: 'ألفاظٌ قرأها المترجمون على غير زمانها', toc_co: 'كيف نقلوا ما صار اليوم يُنقل حرفًا بحرف',
         h_an: 'اللفظُ القديم يُحمَّل معناه المحدث',
         p_an: 'في بحث صاحب الرصائف «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر» أنّ طائفةً من ألفاظ العرب تبدّلت دلالاتها، فصار المتأخّرون يفسّرونها في كلام الأوائل على معانيها الحادثة، والترجمةُ أظهرُ لذلك من غيرها، لأنّ المترجم لا بدّ له أن يفسّر كلّ لفظ. وهذه شواهدُ من الرصائف: لفظٌ في الأصل العربيّ بمعناه القديم، قرأه المترجمُ الإنجليزيّ بمعناه المحدث.',
@@ -346,8 +346,8 @@ window.PAGE_T = {
         intro2: 'This page rests on al-ʿAranjiyya and on two papers by its author, who compiled Raṣāʾif: one on reading later meanings into earlier words, and one on how English collocations have been carried into Arabic. We set what they say against the originals and translations in the corpus, so that each bears witness to the other and explains it.',
         rs_head: (w, n, top) => `In Raṣāʾif: translators wrote ${w} in ${n} pairs; the Arabic originals most often set against it: ${top}. `,
         v_never: c => `“${c}” never occurs in the originals.`,
-        v_old: (c, f, x) => `“${c}” occurs in the originals ${TIMES(f)}${x ? ` (${TIMES(x)} as another word spelt the same)` : ''}, never in its modern sense. `,
-        v_mod: (c, m, o) => `“${c}” occurs in the originals in its modern sense ${TIMES(m)}${o ? `, and in an older sense ${TIMES(o)}` : ''}. `,
+        v_old: (c, f, x) => `“${c}” occurs in the originals ${TIMES(f)}${x ? ` (${TIMES(x)} as another word spelt the same)` : ''}, agreeing with the modern usage in form only, never in sense. `,
+        v_mod: (c, m, o) => `“${c}” occurs in the originals agreeing in sense with the modern usage ${TIMES(m)}${o ? `, and in form only, in an older sense, ${TIMES(o)}` : ''}; this is not called a calque, for the Arabs’ usage came first. `,
         toc_an: 'Words the translators read out of their time', toc_co: 'How they rendered what is now rendered word for word',
         h_an: 'Old words read in their later sense',
         p_an: 'The compiler’s paper on reading later meanings into earlier words shows that some Arabic words have changed their sense, and that later readers explain the early texts by the new meanings; translation shows this more plainly than anything, since a translator must commit himself on every word. Here are cases from Raṣāʾif: a word in the Arabic original in its old sense, read by the English translator in its later one.',
@@ -424,9 +424,9 @@ addEventListener('DOMContentLoaded', function () {
     ar: [['الغامديّ، أحمد بن حسن. «العرنجيّة: بلسانٍ عربيٍّ هجين». ط٢. لندن: تكوين للدراسات والأبحاث، ١٤٤٤هـ / ٢٠٢٢م.', '#s-book'],
          ['الغامديّ، أحمد بن حسن. «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر». مجلّة المجمع الجزائريّ للّغة العربيّة، المجلّد ٢٢، العدد ١ (٢٠٢٦م)، ص ١١–٣٦.', 'https://asjp.cerist.dz/en/article/298700'],
          ['الغامديّ، أحمد بن حسن. «نقلُ ما يتصاحب من الألفاظ الإنجليزيّة إلى العربيّة، وتبدُّلُ مذاهب المترجمين فيه في المئة العشرين للميلاد»، بالإنجليزيّة. مجلّة العالم العربيّ الإنجليزيّة للترجمة والدراسات الأدبيّة (AWEJ)، المجلّد ١٠، العدد ١ (٢٠٢٦م)، ص ١١–٣٤.', 'https://doi.org/10.24093/awejtls/vol10no1.2']],
-    en: [['Al-Ghamdi, Ahmed Hasan. al-ʿAranjiyya: bi-lisānin ʿarabiyyin hajīn [In a Hybrid Arabic Tongue]. 2nd ed. London: Takween, 2022.', '#s-book'],
-         ['Al-Ghamdi, Ahmed Hasan. “Taḥmīl al-lafẓ al-mutaqaddim dalālat al-istiʿmāl al-mutaʾakhkhir” [Anachronistic Assignment of Later Usage-Based Meanings to Earlier Lexical Forms]. Journal of the Algerian Academy of the Arabic Language 22, no. 1 (2026): 11–36.', 'https://asjp.cerist.dz/en/article/298700'],
-         ['Al-Ghamdi, Ahmed Hasan. “Translating Collocations: Evolving Trends and Practices in Twentieth-Century English-to-Arabic Translation.” Arab World English Journal for Translation & Literary Studies 10, no. 1 (2026): 11–34.', 'https://doi.org/10.24093/awejtls/vol10no1.2']]
+    en: [['Al-Ghamdi, Ahmed Hassan. al-ʿAranjiyya: bi-lisānin ʿarabiyyin hajīn [In a Hybrid Arabic Tongue]. 2nd ed. London: Takween, 2022.', '#s-book'],
+         ['Al-Ghamdi, Ahmed Hassan. “Taḥmīl al-lafẓ al-mutaqaddim dalālat al-istiʿmāl al-mutaʾakhkhir” [Anachronistic Assignment of Later Usage-Based Meanings to Earlier Lexical Forms]. Journal of the Algerian Academy of the Arabic Language 22, no. 1 (2026): 11–36.', 'https://asjp.cerist.dz/en/article/298700'],
+         ['Al-Ghamdi, Ahmed Hassan. “Translating Collocations: Evolving Trends and Practices in Twentieth-Century English-to-Arabic Translation.” Arab World English Journal for Translation & Literary Studies 10, no. 1 (2026): 11–34.', 'https://doi.org/10.24093/awejtls/vol10no1.2']]
   };
   function renderWorks() { $('works').innerHTML = WORKS[ar() ? 'ar' : 'en'].map(([c, u]) => `<li><a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(c)}</a></li>`).join(''); }
 
@@ -434,7 +434,8 @@ addEventListener('DOMContentLoaded', function () {
     const q = norm($('q').value);
     // only what the corpus bears out: an entry stays when its English word was looked up in Raṣāʾif and found
     const L = B.entries.filter(e => { const st = statFor(e); return st && st.rows > 0; })
-      .filter(e => (!kind || e.kind === kind) && (!q || norm([e.modern, e.foreign, (e.alt || []).join(' '), e.note].join(' ')).includes(q)));
+      .filter(e => (!kind || e.kind === kind) && (!q || norm([e.modern, e.foreign, (e.alt || []).join(' '), e.note].join(' ')).includes(q)))
+      .sort((a, b) => (statFor(a).rank || 999) - (statFor(b).rank || 999));   // the most worth knowing first, not the book's order
     const list = q ? L : L.slice(0, shown);
     $('gl').innerHTML = list.map((e, n) => {
       const st = statFor(e);
@@ -465,7 +466,7 @@ addEventListener('DOMContentLoaded', function () {
 
   function renderFw() {
     if (!G) return;
-    const L = G.items.filter(i => i.rows >= 40 && (i.calque_share || 0) < 0.05 && i.top.some(p => p.ex_ar)).sort((a, b) => a.page - b.page);
+    const L = G.items.filter(i => i.rows >= 40 && (i.calque_share || 0) < 0.05 && i.top.some(p => p.ex_ar)).sort((a, b) => (a.rank || 999) - (b.rank || 999));
     $('fwMore').hidden = fwShown >= L.length;
     $('fw').innerHTML = L.slice(0, fwShown).map(i => { const ex = i.top.find(p => p.ex_ar);
       const hl = s => { try { return esc(s).replace(new RegExp(i.en_rx, 'gi'), m => `<mark>${m}</mark>`); } catch (e) { return esc(s); } };
