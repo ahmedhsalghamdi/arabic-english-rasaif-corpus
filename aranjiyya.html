@@ -268,12 +268,14 @@ window.PAGE_T = {
         ph: 'فتّش في المسرد…', k_all: 'الكلّ', k_lexis: 'الألفاظ', k_grammar: 'النحو والتراكيب', k_morph: 'الصيغ', k_style: 'الأساليب',
         cnt: n => `${n} مدخلًا`, more: 'زِدني من المسرد', pg: p => `ص ${p}`, arab: 'وفي كلام العرب:',
         rs: (w, n, c, k, top) => `وفي الرصائف: كتب المترجمون ${w} في ${n} موضعًا، ${k ? `فلم يرد «${c}» في أصولها إلا ${TIMES(k)}` : `فلم يرد «${c}» في أصولها قطّ`}؛ وأكثرُ ما قابلها: ${top}.`,
+        rsx: (n, c, k) => ` وفي تراجم العرب لكتب الإنجليز جاء هذا اللفظُ في ${n} موضعًا من الأصول، فوضع المترجمون «${c}» في ${k ? TIMES(k) : 'شيءٍ منها'}${k ? '' : ''}.`,
         h_tri: 'ترجمةُ الترجمة',
         p_tri: 'يعرض الكتابُ النصَّ العربيّ، ثم ترجمتَه الإنجليزيّة، ثم يردّ الترجمةَ إلى العربيّة ردًّا لفظيًّا: فما كان من كلام الأوائل تباعد عن أصله حتى لا يكاد يُعرف، وما كان من كلام المعاصرين رجع إلى أصله أو كاد، فيُعلم أنه كلامٌ إنجليزيٌّ في ألفاظٍ عربيّة.',
         d_far: 'البُعد: من كلام الأوائل', d_near: 'القُرب: من كلام المعاصرين', c_orig: 'الأصل', c_en: 'الترجمة', c_back: 'ترجمةُ الترجمة', c_en2: 'ترجمةٌ أخرى',
         h_fw: 'فوائدُ من الرصائف',
         p_fw: 'وهذه فوائدُ استخرجناها من الرصائف على طريقة حواشي الكتاب: لفظٌ إنجليزيٌّ يُترجمه المعاصرون بالعرنجيّة، فنُريك ما في أصول العرب حيث كتبه المترجمون، وشاهدًا من الخزانة.',
-        fw: (w, n, c, k, top) => `<span class="w">${w}</span>: كتبها المترجمون في ${n} موضعًا من الرصائف، ${k ? `ولم يرد «<span class="c">${c}</span>» في أصولها إلا ${TIMES(k)}` : `ولم يرد «<span class="c">${c}</span>» في أصولها قطّ`}؛ وأكثرُ ما قابلها: <span class="x">${top}</span>. ومن شواهدها:`,
+        fw: (w, n, c, k, top) => `<span class="w">${w}</span>: كتبها المترجمون في ${n} موضعًا من الرصائف، ${k ? `ولم يرد «<span class="c">${c}</span>» في أصولها إلا ${TIMES(k)}` : `ولم يرد «<span class="c">${c}</span>» في أصولها قطّ`}؛ وأكثرُ ما قابلها: <span class="x">${top}</span>.`,
+        fw_ex: 'ومن شواهدها في أصول العرب:',
         to_stats: 'إلى تمامها في صفحة الإحصاء',
         h_cn: 'من مسائل الكتاب', p_cn: 'خلاصاتٌ من أبوابه في الدُّربة والنظر، بإيجاز؛ والقولُ ما في الكتاب.',
         h_book: 'الكتاب', open: 'افتح الكتاب في أرشيف الإنترنت' },
@@ -294,13 +296,15 @@ window.PAGE_T = {
         p_gl: 'The Europeanised words and constructions the book records, and the modern renderings of European expressions, each beside what the Arabs said in its place, with the substance of the book’s notes. Where we looked a word up in Raṣāʾif, we give what we found.',
         ph: 'Search the glossary…', k_all: 'All', k_lexis: 'Words', k_grammar: 'Syntax', k_morph: 'Word forms', k_style: 'Style',
         cnt: n => `${n} entries`, more: 'Show more of the glossary', pg: p => `p. ${p}`, arab: 'In Arabic usage:',
+        rsx: (n, c, k) => ` In the Arabic translations of English books the word occurs ${n} times in the sources, and the translators wrote “${c}” ${k ? TIMES(k) : 'in none of them'}.`,
         rs: (w, n, c, k, top) => `In Raṣāʾif: translators wrote ${w} in ${n} pairs; the Arabic originals ${k ? `have “${c}” only ${TIMES(k)}` : `never have “${c}”`}, and set against it most often: ${top}.`,
         h_tri: 'Translation, and translation back',
         p_tri: 'The book gives an Arabic passage, then its English translation, then turns the English back into Arabic word for word. Passages of the classical authors drift so far from the original that they can hardly be recognised; passages of modern writers return to their original, or nearly, which shows them to be English in Arabic words.',
         d_far: 'Distance: the classical authors', d_near: 'Nearness: modern writers', c_orig: 'Original', c_en: 'Translation', c_back: 'Translated back', c_en2: 'Another translation',
         h_fw: 'Lessons from Raṣāʾif',
         p_fw: 'Lessons drawn from Raṣāʾif in the manner of the book’s notes: an English word that modern Arabic renders with a calque, what the Arabic originals hold where translators wrote it, and an example from the corpus.',
-        fw: (w, n, c, k, top) => `<span class="w">${w}</span>: translators wrote it in ${n} pairs of Raṣāʾif; the Arabic originals ${k ? `have “<span class="c">${c}</span>” only ${TIMES(k)}` : `never have “<span class="c">${c}</span>”`}, and set against it most often: <span class="x">${top}</span>. For example:`,
+        fw: (w, n, c, k, top) => `<span class="w">${w}</span>: translators wrote it in ${n} pairs of Raṣāʾif; the Arabic originals ${k ? `have “<span class="c">${c}</span>” only ${TIMES(k)}` : `never have “<span class="c">${c}</span>”`}, and set against it most often: <span class="x">${top}</span>.`,
+        fw_ex: 'An example from the Arabic originals:',
         to_stats: 'The full figures on the Analysis page',
         h_cn: 'From the book’s chapters', p_cn: 'Short summaries of its counsel on training and method; the book itself is the authority.',
         h_book: 'The book', open: 'Open the book in the Internet Archive' }
@@ -322,7 +326,9 @@ addEventListener('DOMContentLoaded', function () {
 
   function renderGl() {
     const q = norm($('q').value);
-    const L = B.entries.filter(e => (!kind || e.kind === kind) && (!q || norm([e.modern, e.foreign, (e.alt || []).join(' '), e.note].join(' ')).includes(q)));
+    // only what the corpus bears out: an entry stays when its English word was looked up in Raṣāʾif and found
+    const L = B.entries.filter(e => { const st = statFor(e); return st && st.rows > 0; })
+      .filter(e => (!kind || e.kind === kind) && (!q || norm([e.modern, e.foreign, (e.alt || []).join(' '), e.note].join(' ')).includes(q)));
     const list = q ? L : L.slice(0, shown);
     $('gl').innerHTML = list.map((e, n) => {
       const st = statFor(e);
@@ -330,7 +336,7 @@ addEventListener('DOMContentLoaded', function () {
         <div class="eh"><span class="cq" lang="ar">${esc(e.modern)}</span>${e.foreign ? `<span class="fg" lang="en">${esc(e.foreign)}</span>` : ''}<span class="pg">${esc(t('pg')(num(e.p)))}</span></div>
         ${e.alt && e.alt.length ? `<div class="al" lang="ar"><span class="k">${esc(t('arab'))}</span>${esc(e.alt.join('، '))}</div>` : ''}
         ${e.note ? `<p class="fn" lang="ar">${esc(e.note)}</p>` : ''}
-        ${st ? `<div class="rs">${esc(t('rs')(st.word, num(st.rows), st.calque, st.calque_rows, topOf(st)))}</div>` : ''}
+        ${st ? `<div class="rs">${esc(t('rs')(st.word, num(st.rows), st.calque, st.calque_rows, topOf(st)) + (st.xx_rows ? t('rsx')(num(st.xx_rows), st.calque, st.xx_calque) : ''))}</div>` : ''}
         ${st || enWord(e) ? `<div class="go">${enWord(e) ? `<a href="index.html?q=${encodeURIComponent(enWord(e))}">${esc(t('go_rs'))}</a>` : ''}${st && D && D[st.key] && D[st.key].length ? `<button data-drill="${st.key}">${esc(t('go_dr'))}</button>` : ''}</div>` : ''}
       </article>`;
     }).join('');
@@ -357,7 +363,7 @@ addEventListener('DOMContentLoaded', function () {
     $('fwMore').hidden = fwShown >= L.length;
     $('fw').innerHTML = L.slice(0, fwShown).map(i => { const ex = i.top.find(p => p.ex_ar);
       const hl = s => { try { return esc(s).replace(new RegExp(i.en_rx, 'gi'), m => `<mark>${m}</mark>`); } catch (e) { return esc(s); } };
-      return `<li>${t('fw')(esc(i.word), num(i.rows), esc(i.calque), i.calque_rows, esc(topOf(i)))}
+      return `<li>${t('fw')(esc(i.word), num(i.rows), esc(i.calque), i.calque_rows, esc(topOf(i)))}${i.xx_rows ? esc(t('rsx')(num(i.xx_rows), i.calque, i.xx_calque)) : ''} ${esc(t('fw_ex'))}
         <blockquote><span class="e" lang="en">${hl(ex.ex_en)}</span><span class="a" lang="ar">${esc(ex.ex_ar)}</span><span class="src">${esc(bookName(ex.ex_src))}</span></blockquote></li>`; }).join('');
   }
 

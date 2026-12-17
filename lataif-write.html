@@ -197,7 +197,7 @@ body { background: var(--paper); }
 
 
 <div class="write-wrap">
-  <h1 class="write-title">✦ كتابة لطيفة جديدة</h1>
+  <h1 class="write-title">كتابةُ لطيفةٍ جديدة</h1>
 
   <!-- Status -->
   <div class="status-msg" id="status-msg"></div>
@@ -225,7 +225,7 @@ body { background: var(--paper); }
     <label class="field-label">
       نص اللطيفة
       <span style="font-size:10px;color:var(--ink-faint);margin-right:8px">
-        لإدراج زوج من الرصائف: [[الإنجليزية || العربية || المصدر]]
+        ولتُدرج رصيفةً: [[الإنجليزية || العربية || المصدر]]
       </span>
     </label>
     <textarea class="field-textarea" id="f-body"
@@ -256,10 +256,10 @@ body { background: var(--paper); }
 
   <!-- Upload Word file -->
   <div class="upload-section" style="margin-top:2.5rem">
-    <div class="upload-title">رفع لطائف من ملف Word</div>
+    <div class="upload-title">رفعُ لطائفَ من ملفّ Word</div>
     <p style="font-family:var(--arabic);font-size:12px;color:var(--ink-faint);margin-bottom:10px;line-height:1.8">
-      ملف واحد = لطيفة واحدة: السطر الأول هو العنوان، والباقي هو النص.<br>
-      ملف بلطائف متعددة: افصل بينها بسطر فيه ثلاث نجوم فقط: <strong>***</strong>
+      ملفٌّ واحد للطيفةٍ واحدة: أوّلُ سطوره عنوانُها، وما بعده نصُّها.<br>
+      وإن جمعتَ في الملفّ لطائفَ، فافصل بين كلّ اثنتين بسطرٍ ليس فيه إلا ثلاثُ نجوم: <strong>***</strong>
     </p>
     <div class="upload-drop" id="upload-drop"
       ondragover="event.preventDefault();this.classList.add('drag')"
@@ -267,7 +267,7 @@ body { background: var(--paper); }
       ondrop="handleDrop(event)"
       onclick="document.getElementById('file-input').click()">
       <input type="file" id="file-input" accept=".docx,.doc" onchange="handleFile(this.files[0])">
-      اسحب ملف Word هنا أو انقر للاختيار
+      اسحب ملفَّ Word إلى هنا، أو انقر لتختاره
     </div>
     <div class="status-msg" id="upload-status"></div>
   </div>
@@ -278,7 +278,7 @@ body { background: var(--paper); }
       اللطائف المنشورة
     </div>
     <div id="admin-post-list">
-      <div style="color:var(--ink-faint);font-family:var(--arabic);font-size:13px">جارٍ التحميل…</div>
+      <div style="color:var(--ink-faint);font-family:var(--arabic);font-size:13px">ريثما يُجمَع…</div>
     </div>
   </div>
 </div>

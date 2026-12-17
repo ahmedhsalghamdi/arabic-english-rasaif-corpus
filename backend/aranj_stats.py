@@ -3,7 +3,8 @@ For each English word that modern Arabic tends to calque, count the rows of the 
 translator used it, how often the Arabic original holds the modern calque, and what the Arabic says instead
 (lemmas over-represented in those rows, by log-likelihood)."""
 import json, math, re, sqlite3, sys
-sys.path.insert(0, '/home/claude/build'); from aranj_pick import PICK
+from collections import defaultdict
+sys.path.insert(0, '/home/claude/build'); from aranj_pick import PICK, XXPICK
 from collections import Counter, defaultdict
 
 DB, OUT = sys.argv[1], sys.argv[2]
@@ -109,10 +110,23 @@ T = [
  #('teachings',   r'\bteachings\b',                      P('تعاليم'), 'تعاليم', 'السنّة، الهدي، الشرع', 93),
  ('humble',      r'\b(?:humble|modest)\b',              P('متواضع','متواضعه'), 'متواضع', 'يسير، زهيد، قليل، خامل', 94),
  ('simple',      r'\bsimple\b',                         P('بسيط','بسيطه'), 'بسيط', 'يسير، سهل، ساذج', 95),
+
+ # ── from the book's tables: calques that appear in passing in its back-translations
+ #('inlightof',   r'\bin (?:the )?light of\b',            re.compile(r'في ضوء'), 'في ضوء', 'بحسب، على قدر، لِما', 179),
+ ('inorderto',   r'\bin order to\b',                     re.compile(r'\b[و]?من اجل\b'), 'من أجل أن', 'لِـ، كي، ليفعل', 189),
+ ('sametime',    r'\bat the same time\b',                re.compile(r'في (?:نفس الوقت|الوقت نفسه|ان واحد)'), 'في نفس الوقت', 'معًا، مع ذلك، جميعًا', 181),
+ ('initiative',  r'\binitiative\b',                      P('مبادره'), 'مبادرة', 'من تلقاء نفسه، ابتداءً، بدأه', 162),
+ ('hostile',     r'\bhostil(?:e|ity|ities)\b',           P('عدايي','عداييه','عداء'), 'عدائيّ، عداء', 'عداوة، يعادونه، عدوّ', 162),
+ ('inthisregard',r'\bin this (?:connection|regard|respect)\b', re.compile(r'في هذا الصدد|بهذا الخصوص|في هذا الشان'), 'في هذا الصدد', 'في ذلك، فيه', 213),
+ #('sideof',      r'\bon the side of\b',                   re.compile(r'الي جانب'), 'إلى جانب', 'مع، مال إلى، في حزب', 179),
 ]
 
+AR_STOP = set('''و ف ب ل ك من في علي الي عن ان ما لا لم لن قد هذا ذلك هو هي هم هما كان قال ثم او ام بل حتي اذا اذ الذي التي الذين كل
+بعض عند مع بين غير يا اي انما لكن كي مما ممن منه فيه عليه اليه عنه به له لها لهم هن انا نحن انت انتم كم كيف متي اين ليس
+عسي سوف لو لولا الا اما اذن ذا ذو هذه تلك هولاء اولئك هنا هناك لما مثل نحو قبل بعد فوق تحت دون حين ايضا جدا كما كذلك
+عض ه x _ ال يكون صار اصبح ظل'''.split())
 STOPLEX = set('و ف ب ل ال _ x ك'.split())
-AR_DIR_TOK = Counter(); AR_TOTAL = 0; EN_TOTAL = 0
+AR_DIR_TOK = Counter(); AR_TOTAL = 0; EN_TOTAL = 0; XX_TOK = Counter(); XX_SURF = defaultdict(Counter)
 rows = []
 for src, ar, ar_norm, ar_lex, en, en_norm in c.execute('select source, ar, ar_norm, ar_lex, en, en_norm from pairs'):
     d = dirs.get(src, 'ar')
@@ -121,6 +135,8 @@ for src, ar, ar_norm, ar_lex, en, en_norm in c.execute('select source, ar, ar_no
         lx = [t for t in (ar_lex or '').split() if t not in STOPLEX]
         AR_DIR_TOK.update(lx); AR_TOTAL += len([t for t in (ar_norm or '').split() if t != '_'])
         EN_TOTAL += len([t for t in (en_norm or '').split() if t != '_'])
+    else:
+        XX_TOK.update(t for t in (ar_lex or '').split() if t not in STOPLEX)
 LEX_N = sum(AR_DIR_TOK.values())
 
 def has_calque(rx, ar_norm):
@@ -144,7 +160,7 @@ for key, en_rx, ar_rx, calque, alts, page in T:
     erx = re.compile(en_rx)
     sub, books_hit = [], Counter()
     calq_in = calq_corpus = 0; en_hits = 0; calq_books = Counter(); calq_tok = 0; calq_in_books = Counter()
-    xx_n = xx_c = 0; xx_hits = xx_ctok = 0; ar_ctok = 0
+    xx_n = xx_c = 0; xx_hits = xx_ctok = 0; ar_ctok = 0; xx_sub = []; xx_books = defaultdict(lambda: [0, 0, 0])
     for src, d, ar, an, al, en, en_n in rows:
         hit = erx.search(en_n)
         if d == 'ar':
@@ -159,7 +175,9 @@ for key, en_rx, ar_rx, calque, alts, page in T:
                 ar_ctok += ctok(ar_rx, an)
         elif hit:
             xx_n += 1; xx_c += has_calque(ar_rx, an)
-            xx_hits += len(erx.findall(en_n)); xx_ctok += ctok(ar_rx, an)
+            h, k = len(erx.findall(en_n)), ctok(ar_rx, an)
+            xx_hits += h; xx_ctok += k
+            xx_sub.append((src, ar, an, al, en)); xb = xx_books[src]; xb[0] += 1; xb[1] += h; xb[2] += k
     n = len(sub)
     picks = []
     for lem, shown in PICK.get(key, []):
@@ -169,10 +187,10 @@ for key, en_rx, ar_rx, calque, alts, page in T:
             has = lambda s_, l=lem: l in s_[3].split()
         hit_rows = [s_ for s_ in sub if has(s_)]
         p = {'lemma': lem, 'shown': shown, 'rows': len(hit_rows), 'share': round(len(hit_rows) / n, 4) if n else 0}
-        if len(picks) < 2 and hit_rows:
+        if hit_rows:
             good = [s_ for s_ in hit_rows if 6 <= len(s_[2].split()) <= 28] or hit_rows
             ex = min(good, key=lambda s_: len(s_[1]) + len(s_[4]) / 2)
-            p.update({'ex_ar': ex[1][:420], 'ex_en': ex[4][:520], 'ex_src': ex[0]})
+            p.update({'ex_ar': ex[1][:320], 'ex_en': ex[4][:380], 'ex_src': ex[0]})
         picks.append(p)
     if not PICK.get(key) and n:
         tok_sub = Counter(t for s_ in sub for t in s_[3].split() if t not in STOPLEX); n_tok = sum(tok_sub.values()) or 1
@@ -183,6 +201,28 @@ for key, en_rx, ar_rx, calque, alts, page in T:
             picks.append({'lemma': l, 'shown': l, 'rows': sc[l], 'share': round(sc[l] / n, 4), 'auto': True})
     picks.sort(key=lambda p: -p['rows'])
     top = picks
+    xx_top = []; xx_calque_ex = None
+    if xx_sub:
+        cands = [(l, sh) for l, sh in PICK.get(key, [])] + XXPICK.get(key, [])
+        seen = set()
+        for l, sh in cands:
+            if l in seen: continue
+            seen.add(l)
+            if l.startswith('~'):
+                rx2 = re.compile(l[1:]); hr = [s_ for s_ in xx_sub if rx2.search(s_[2])]
+            else:
+                hr = [s_ for s_ in xx_sub if l in s_[3].split()]
+            if not hr: continue
+            good = [s_ for s_ in hr if len(s_[2].split()) <= 40] or hr
+            ex = min(good, key=lambda s_: len(s_[1]) + len(s_[4]) / 2)
+            xx_top.append({'lemma': l, 'shown': sh, 'rows': len(hr), 'share': round(len(hr) / len(xx_sub), 4),
+                           'ex_ar': ex[1][:320], 'ex_en': ex[4][:380], 'ex_src': ex[0]})
+        xx_top.sort(key=lambda p: -p['rows'])
+        if xx_c:   # the calque itself, with one example, when the translators used it
+            hr = [s_ for s_ in xx_sub if has_calque(ar_rx, s_[2])]
+            ex = min(hr, key=lambda s_: len(s_[1]) + len(s_[4]) / 2)
+            xx_calque_ex = {'ex_ar': ex[1][:320], 'ex_en': ex[4][:380], 'ex_src': ex[0]}
+    else: xx_calque_ex = None
     # exercises: short pairs whose Arabic says it without the calque, and holds one of the chosen equivalents
     keep = [p for p in PICK.get(key, []) if not p[0].startswith('~')]
     drill, seen_books = [], Counter()
@@ -200,7 +240,7 @@ for key, en_rx, ar_rx, calque, alts, page in T:
                 'calque_rows': calq_in, 'calque_share': round(calq_in / n, 4) if n else None,
                 'calque_rows_corpus': calq_corpus, 'calque_pm': round(calq_tok / AR_TOTAL * 1e6, 1), 'calque_books': calq_books.most_common(4), 'calque_in_books': calq_in_books.most_common(4),
                 'xx_rows': xx_n, 'xx_calque': xx_c, 'xx_hits': xx_hits, 'xx_calque_tok': xx_ctok, 'calque_tok_in': ar_ctok,
-                'books': len(books_hit), 'top': top})
+                'books': len(books_hit), 'top': top, 'xx_top': xx_top, 'xx_calque_ex': xx_calque_ex, 'xx_books': {k: v for k, v in xx_books.items()}})
     if 0: print(key, 'corpus', calq_corpus, round(calq_tok / AR_TOTAL * 1e6, 1), calq_books.most_common(3))
     print(f"{key:12} per100 ar={(ar_ctok/en_hits*100 if en_hits else 0):5.1f} xx={(xx_ctok/xx_hits*100 if xx_hits else 0):5.1f} ({xx_hits}) n={n:6} calque_in={calq_in:4} ({(calq_in/n*100 if n else 0):5.1f}%)  xx={xx_c}/{xx_n}  top: " +
           ' '.join(f"{t['shown']}:{t['rows']}" for t in top))
