@@ -338,7 +338,8 @@ window.PAGE_T = {
         rs_head: (w, n, top) => `وفي الرصائف: كتب المترجمون ${w} في ${n} موضعًا، وأكثرُ ما قابلها في أصول العرب: ${top}. `,
         v_never: c => `ولم يرد «${c}» في أصولها قطّ.`,
         v_old: (c, f, x) => `وورد «${c}» في أصولها ${TIMES(f)}${x ? `، منها ${TIMES(x)} لفظٌ آخر يشبهه في الحروف` : ''}، ولم يوافق المعاصرين في معناه مرّةً واحدة، وإنما وافقهم في الظاهر. `,
-        v_mod: (c, m, o) => `وورد «${c}» في أصولها ${TIMES(m)} موافقًا لمعناه عند المعاصرين${o ? `، و${TIMES(o)} موافقًا له في الظاهر وهو بمعنًى قديم` : ''}؛ ولا يُسمّى ذلك عرنجيًّا، فكلامُ العرب سابقٌ للعرنجيّة. `,
+        v_late: (c, m, o) => `ولم يرد «${c}» في كلام المتقدّمين موافقًا لمعناه عند المعاصرين، وإنما ورد كذلك ${TIMES(m)} في كتب المتأخّرين الذين خالطوا العجم أو أدركوا زمن الترجمة، ولا حجّة في كلامهم${o ? `؛ وورد ${TIMES(o)} موافقًا له في الظاهر وهو بمعنًى قديم` : ''}. `,
+        v_mod: (c, m, o, l) => `وورد «${c}» في أصولها ${TIMES(m)} موافقًا لمعناه عند المعاصرين${l ? `، منها ${TIMES(l)} في كتب المتأخّرين الذين خالطوا العجم أو أدركوا زمن الترجمة، ولا حجّة في كلامهم` : ''}${o ? `، و${TIMES(o)} موافقًا له في الظاهر وهو بمعنًى قديم` : ''}؛ ولا يُسمّى ذلك عرنجيًّا، فكلامُ العرب سابقٌ للعرنجيّة. `,
         toc_an: 'ألفاظٌ قرأها المترجمون على غير زمانها', toc_co: 'كيف نقلوا ما صار اليوم يُنقل حرفًا بحرف',
         h_an: 'اللفظُ القديم يُحمَّل معناه المحدث',
         p_an: 'في بحث «تحميل اللفظ المتقدّم دلالة الاستعمال المتأخّر» أنّ طائفةً من ألفاظ العرب تبدّلت دلالاتها، فصار المتأخّرون يفسّرونها في كلام الأوائل على معانيها الحادثة، والترجمةُ أظهرُ لذلك من غيرها، لأنّ المترجم لا بدّ له أن يفسّر كلّ لفظ. وهذه شواهدُ من الرصائف: لفظٌ في الأصل العربيّ بمعناه القديم، قرأه المترجمُ الإنجليزيّ بمعناه المحدث.',
@@ -389,7 +390,8 @@ window.PAGE_T = {
         rs_head: (w, n, top) => `In Raṣāʾif: translators wrote ${w} in ${n} pairs; the Arabic originals most often set against it: ${top}. `,
         v_never: c => `“${c}” never occurs in the originals.`,
         v_old: (c, f, x) => `“${c}” occurs in the originals ${TIMES(f)}${x ? ` (${TIMES(x)} as another word spelt the same)` : ''}, agreeing with the modern usage in form only, never in sense. `,
-        v_mod: (c, m, o) => `“${c}” occurs in the originals agreeing in sense with the modern usage ${TIMES(m)}${o ? `, and in form only, in an older sense, ${TIMES(o)}` : ''}; this is not called a calque, for the Arabs’ usage came first. `,
+        v_late: (c, m, o) => `“${c}” never occurs in the early authors in its modern sense; it does so ${TIMES(m)} in late authors who mixed with non-Arabs or lived into the age of translation, who are no authority${o ? `; elsewhere it occurs ${TIMES(o)} in form only, in an older sense` : ''}. `,
+        v_mod: (c, m, o, l) => `“${c}” occurs in the originals agreeing in sense with the modern usage ${TIMES(m)}${l ? ` (${TIMES(l)} in late authors who mixed with non-Arabs or lived into the age of translation, who are no authority)` : ''}${o ? `, and in form only, in an older sense, ${TIMES(o)}` : ''}; this is not called a calque, for the Arabs’ usage came first. `,
         toc_an: 'Words the translators read out of their time', toc_co: 'How they rendered what is now rendered word for word',
         h_an: 'Old words read in their later sense',
         p_an: 'The paper on reading later meanings into earlier words shows that some Arabic words have changed their sense, and that later readers explain the early texts by the new meanings; translation shows this more plainly than anything, since a translator must commit himself on every word. Here are cases from Raṣāʾif: a word in the Arabic original in its old sense, read by the English translator in its later one.',
@@ -451,7 +453,8 @@ addEventListener('DOMContentLoaded', function () {
     const f = v.M + v.O + v.X;
     if (!f) return t('v_never')(i.calque);
     if (!v.M) return t('v_old')(i.calque, f, v.X) + ((ar() ? v.old_ar : v.old_en) || '') + ' ';
-    return t('v_mod')(i.calque, v.M, v.O) + ((ar() ? v.mod_ar : v.mod_en) || '') + (v.O ? ' ' + ((ar() ? v.old_ar : v.old_en) || '') : '') + ' ';
+    if (v.L && v.L === v.M) return t('v_late')(i.calque, v.M, v.O) + ((ar() ? v.mod_ar : v.mod_en) || '') + (v.O ? ' ' + ((ar() ? v.old_ar : v.old_en) || '') : '') + ' ';
+    return t('v_mod')(i.calque, v.M, v.O, v.L) + ((ar() ? v.mod_ar : v.mod_en) || '') + (v.O ? ' ' + ((ar() ? v.old_ar : v.old_en) || '') : '') + ' ';
   }
   const markHl = x => esc(x).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>');
   const PLACES = (n, gen) => ar() ? (n === 1 ? (gen ? 'موضعٍ واحد' : 'موضعٌ واحد') : n === 2 ? (gen ? 'موضعين' : 'موضعان') : n <= 10 ? `${num(n)} مواضع` : `${num(n)} موضعًا`) : (n === 1 ? 'one passage' : `${num(n)} passages`);

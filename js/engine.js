@@ -299,7 +299,7 @@ const RasaifEngine = (() => {
     author_ar: 'المؤلف مجهول',
     death_ah: 9999,
     death_label_en: 'Date unknown (post 8th c. AH)',
-    death_label_ar: 'تاريخه مجهول (بعد القرن الثامن)'
+    death_label_ar: 'تاريخه مجهول (بعد المئة الثامنة)'
   },
 
   /* ── New books ── */

@@ -3,6 +3,7 @@ For each English word that modern Arabic tends to calque, count the rows of the 
 translator used it, how often the Arabic original holds the modern calque, and what the Arabic says instead
 (lemmas over-represented in those rows, by log-likelihood)."""
 import json, math, re, sqlite3, sys
+LATE = {'Hazz al-Quhuf - al-Shirbini', 'Tashhidh al-Adhhan - al-Tunisi', 'Aqwam al-Masalik - Khayr al-Din al-Tunisi'}
 from collections import defaultdict
 sys.path.insert(0, '/home/claude/build'); from aranj_pick import PICK, XXPICK
 from collections import Counter, defaultdict
@@ -259,6 +260,8 @@ for key, en_rx, ar_rx, calque, alts, page in T:
     lab = [vb.get(h['id'], 'M') for h in hs]
     ver = {c_: lab.count(c_) for c_ in 'MOXE'}
     ver['tok_m'] = sum(h['k'] for h, l in zip(hs, lab) if l == 'M')
+    # late authors who mixed with non-Arabs or lived into the age of translation: counted apart, no authority
+    ver['L'] = sum(1 for h, l in zip(hs, lab) if l == 'M' and h['src'] in LATE)
     arx_c = None if ar_rx.pattern.startswith('^') else ar_rx
     def ex_of(h):
         toks = h['ar'].split()
@@ -270,7 +273,7 @@ for key, en_rx, ar_rx, calque, alts, page in T:
         return {'ex_ar': clip(h['ar'], [arx_h], 260), 'ex_en': clip(h['en'], [erx], 320), 'ex_src': h['src']}
     good = lambda h: len(h['ar']) < 600
     o_h = sorted([h for h, l in zip(hs, lab) if l == 'O'], key=lambda h: (not good(h), len(h['ar'])))
-    m_h = sorted([h for h, l in zip(hs, lab) if l == 'M'], key=lambda h: (not good(h), len(h['ar'])))
+    m_h = sorted([h for h, l in zip(hs, lab) if l == 'M'], key=lambda h: (h['src'] in LATE, not good(h), len(h['ar'])))
     pi = PREF_OLD.get(key)
     if pi is not None and pi < len(hs) and lab[pi] == 'O': o_h = [hs[pi]] + o_h
     ver['old_ex'] = ex_of(o_h[0]) if o_h else None

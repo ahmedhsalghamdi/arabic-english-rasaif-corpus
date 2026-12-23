@@ -545,6 +545,8 @@ body.en .reader .leafnav .ar-arrow{transform:scaleX(-1);display:inline-block}
 }
 .row .rl{position:static;display:block;margin:0 0 22px;font-family:var(--disp);font-weight:700;font-size:20px;color:var(--gold);line-height:1.6}
 body.en .row .rl{font-family:var(--en);font-style:italic;font-size:16px}
+.row .rn{margin:-14px 0 20px;font-size:15px;line-height:1.8;color:var(--ink-2);max-width:640px}
+body.en .row .rn{font-size:14px}
 body:not(.en) .row .rl{font-size:21px}
 .opts select,.opts input[type=text]{height:40px;line-height:1.2;box-sizing:border-box} .opts .seg button{min-height:40px;line-height:1.3}
 /* ── الرسوم: عناوين مرسومة بخطّ البازي، والحركات بالذهب ── */
@@ -626,9 +628,11 @@ const UI_NEW = {
 const UI_SITE = {
   en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–14th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
         genre: 'Genre', pairs: 'Pairs', unknown: 'Unknown', of: 'of', pairs_w: 'pairs', active: n => `${n} text(s) active`,
+        x_late: 'Late authors who mixed with non-Arabs or lived into the age of translation: where they agree with modern usage, they are no authority for the usage of the Arabs.',
         century: c => `${c}${['th','st','nd','rd'][(c%10>3||[11,12,13].includes(c%100))?0:c%10]} century AH` },
   ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'المئة ٢–١٤ للهجرة', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
         genre: 'الباب', pairs: 'الرصائف', unknown: 'مجهول', of: 'من', pairs_w: 'رَصيفة', active: n => `${n} ${n===1?'كتابٌ':'كتب'}`,
+        x_late: 'كتبُ المتأخّرين الذين خالطوا العجم أو أدركوا زمن الترجمة؛ فما وافق فيها كلامَ المعاصرين فلا حجّة فيه على كلام العرب.',
         century: c => `المئةُ ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة'][c]||c} للهجرة` }
 };
 
@@ -770,7 +774,7 @@ function renderLibrary(){
     let xi = 0;
     return `<h2 class="lh">${A('x_dir_'+d, t('x_dir_'+d)) || esc(ar ? KASH(t('x_dir_'+d), 2) : t('x_dir_'+d))}</h2>` + keys.map(k => {
       const list = rows.get(k); if (k === -1) list.sort((a,b)=>(a[0].m.year_ce||0)-(b[0].m.year_ce||0));
-      return `<div class="row">${k===-1?'':`<h3 class="rl">${A('c:'+k, k ? t('century')(k) : t('unknown')) || esc(k ? t('century')(k) : t('unknown'))}</h3>`}<div class="books">${list.map(([b,i]) => {
+      return `<div class="row">${k===-1?'':`<h3 class="rl">${A('c:'+k, k ? t('century')(k) : t('unknown')) || esc(k ? t('century')(k) : t('unknown'))}</h3>${k >= 11 ? `<p class="rn">${esc(t('x_late'))}</p>` : ''}`}<div class="books">${list.map(([b,i]) => {
         const m = b.m;
         const I = BOOK_INFO[b.name] || {}, back = d === 'xx'
           ? `<span class="bt" lang="${b.lang}">${esc(m.title_en)}</span><span class="ba">${esc(m.orig_author||'')}</span><span class="by">${esc(LANGNAME[b.lang]||'')}</span>`
