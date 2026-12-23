@@ -260,7 +260,7 @@ for key, en_rx, ar_rx, calque, alts, page in T:
     lab = [vb.get(h['id'], 'M') for h in hs]
     ver = {c_: lab.count(c_) for c_ in 'MOXE'}
     ver['tok_m'] = sum(h['k'] for h, l in zip(hs, lab) if l == 'M')
-    # late authors who mixed with non-Arabs or lived into the age of translation: counted apart, no authority
+    # late authors who mixed with Europeans or lived into the age of translation: counted apart, no authority
     ver['L'] = sum(1 for h, l in zip(hs, lab) if l == 'M' and h['src'] in LATE)
     arx_c = None if ar_rx.pattern.startswith('^') else ar_rx
     def ex_of(h):

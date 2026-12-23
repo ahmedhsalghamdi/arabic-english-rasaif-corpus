@@ -720,11 +720,11 @@ const UI_NEW = {
 const UI_SITE = {
   en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–14th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
         genre: 'Genre', pairs: 'Pairs', unknown: 'Unknown', of: 'of', pairs_w: 'pairs', active: n => `${n} text(s) active`,
-        x_late: 'Late authors who mixed with non-Arabs or lived into the age of translation: where they agree with modern usage, they are no authority for the usage of the Arabs.',
+        x_late: 'Late authors who mixed with Europeans or lived into the age of translation: where they agree with modern usage, they are no authority for the usage of the Arabs.',
         century: c => `${c}${['th','st','nd','rd'][(c%10>3||[11,12,13].includes(c%100))?0:c%10]} century AH` },
   ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'المئة ٢–١٤ للهجرة', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
         genre: 'الباب', pairs: 'الرصائف', unknown: 'مجهول', of: 'من', pairs_w: 'رَصيفة', active: n => `${n} ${n===1?'كتابٌ':'كتب'}`,
-        x_late: 'كتبُ المتأخّرين الذين خالطوا العجم أو أدركوا زمن الترجمة؛ فما وافق فيها كلامَ المعاصرين فلا حجّة فيه على كلام العرب.',
+        x_late: 'كتبُ المتأخّرين الذين خالطوا الإفرنج أو أدركوا زمن الترجمة؛ فما وافق فيها كلامَ المعاصرين فلا حجّة فيه على كلام العرب.',
         century: c => `المئةُ ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة'][c]||c} للهجرة` }
 };
 
