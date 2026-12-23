@@ -157,7 +157,7 @@ def g2(a, b, c_, d_):   # a: count in subset, b: count in rest; c_: subset size,
 out = []
 DRILLS = {}
 HITS = {}
-from aranj_senses import OLD, MOD, PREF_OLD
+from aranj_senses import OLD, MOD, PREF_OLD, RANK
 VER = json.load(open('/home/claude/build/aranj_verdicts.json'))
 VBYID = {k: dict(zip(v['ids'], v['labels'])) for k, v in VER.items()}
 ANACH = {k: set(v['ids'][i] for i in v['anach']) for k, v in VER.items()}
@@ -282,7 +282,7 @@ for key, en_rx, ar_rx, calque, alts, page in T:
     calq_in_true = ver['M']
     out.append({'key': key, 'en_rx': en_rx, 'calque': calque, 'alts': alts, 'page': page,
                 'rows': n, 'en_hits': en_hits, 'en_pm': round(en_hits / EN_TOTAL * 1e6, 1),
-                'calque_rows': calq_in_true, 'calque_share': round(calq_in_true / n, 4) if n else None, 'calque_rows_form': calq_in, 'ver': ver,
+                'rank': RANK.index(key) + 1 if key in RANK else 999, 'calque_rows': calq_in_true, 'calque_share': round(calq_in_true / n, 4) if n else None, 'calque_rows_form': calq_in, 'ver': ver,
                 'calque_rows_corpus': calq_corpus, 'calque_pm': round(calq_tok / AR_TOTAL * 1e6, 1), 'calque_books': calq_books.most_common(4), 'calque_in_books': calq_in_books.most_common(4),
                 'xx_rows': xx_n, 'xx_calque': xx_c, 'xx_hits': xx_hits, 'xx_calque_tok': xx_ctok, 'calque_tok_in': ver['tok_m'] if key in VBYID else ar_ctok, 'calque_tok_form': ar_ctok,
                 'books': len(books_hit), 'top': top, 'xx_top': xx_top, 'xx_calque_ex': xx_calque_ex, 'xx_books': {k: v for k, v in xx_books.items()}})

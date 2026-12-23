@@ -624,12 +624,12 @@ const UI_NEW = {
 };
 /* ألفاظ مأخوذة من index.html وanalysis.html في الموقع */
 const UI_SITE = {
-  en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–13th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
+  en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–14th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
         genre: 'Genre', pairs: 'Pairs', unknown: 'Unknown', of: 'of', pairs_w: 'pairs', active: n => `${n} text(s) active`,
         century: c => `${c}${['th','st','nd','rd'][(c%10>3||[11,12,13].includes(c%100))?0:c%10]} century AH` },
-  ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'المئة ٢–١٣ للهجرة', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
+  ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'المئة ٢–١٤ للهجرة', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
         genre: 'الباب', pairs: 'الرصائف', unknown: 'مجهول', of: 'من', pairs_w: 'رَصيفة', active: n => `${n} ${n===1?'كتابٌ':'كتب'}`,
-        century: c => `المئةُ ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة'][c]||c} للهجرة` }
+        century: c => `المئةُ ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة'][c]||c} للهجرة` }
 };
 
 /*__META__*/

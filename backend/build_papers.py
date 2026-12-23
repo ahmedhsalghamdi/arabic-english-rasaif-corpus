@@ -87,6 +87,9 @@ ANACH = [
  dict(word='تفرّج', en='delighted in looking', src=('ID', [77739]), ar_rx='تفرج', en_rx=r'delighted in looking', paper=False, n=(1, 1), found=True,
       old=('انفرج وانكشف', 'parted; was relieved'), late=('نظر إلى ما يُلهيه', 'watched a spectacle for amusement')),
 ]
+import json as _j
+_V = _j.load(open('/home/claude/build/aranj_verdicts.json'))
+VER_A = {(k, v['ids'][i]): True for k, v in _V.items() for i in v['anach']}
 COUNTS = {'ghada': 'lunch', 'himar': 'zebra', 'fail': 'fail', 'conviction': 'conviction'}
 anach = []
 for a in ANACH:
@@ -96,7 +99,7 @@ for a in ANACH:
     else: pool = H[k] if s == 'H' else A[k]
     exs = [ex(pool[i], a['ar_rx'], a['en_rx']) for i in idx]
     # counted only where every such row was read: غداء (one row is غدًا, tomorrow), حمار الوحش, الفشل, القناعة
-    keep = {'ghada': [i for i in range(len(pool)) if i != 6], 'himar': list(range(len(pool))), 'fail': list(range(len(pool))), 'conviction': list(range(len(pool)))}.get(k) if s != 'ID' else None
+    keep = {'ghada': [i for i in range(len(pool)) if i != 6], 'himar': list(range(len(pool))), 'fail': [i for i in range(len(pool)) if VER_A.get(('fail', pool[i].get('id'))) ], 'conviction': list(range(len(pool)))}.get(k) if s != 'ID' else None
     books = sorted(set(pool[i]['src'] for i in keep)) if keep else []
     n = len(keep) if keep else None
     nb = len(books) if n else None

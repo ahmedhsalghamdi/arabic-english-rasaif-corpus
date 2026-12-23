@@ -716,12 +716,12 @@ const UI_NEW = {
 };
 /* ألفاظ مأخوذة من index.html وanalysis.html في الموقع */
 const UI_SITE = {
-  en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–13th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
+  en: { x_timespan: 'Authors’ centuries', x_timespan_v: '2nd–14th c. AH', x_results: 'Results', author: 'Author', death: 'Death',
         genre: 'Genre', pairs: 'Pairs', unknown: 'Unknown', of: 'of', pairs_w: 'pairs', active: n => `${n} text(s) active`,
         century: c => `${c}${['th','st','nd','rd'][(c%10>3||[11,12,13].includes(c%100))?0:c%10]} century AH` },
-  ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'المئة ٢–١٣ للهجرة', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
+  ar: { x_timespan: 'أزمانُ مؤلّفيها', x_timespan_v: 'المئة ٢–١٤ للهجرة', x_results: 'الحاصل', author: 'المؤلف', death: 'الوفاة',
         genre: 'الباب', pairs: 'الرصائف', unknown: 'مجهول', of: 'من', pairs_w: 'رَصيفة', active: n => `${n} ${n===1?'كتابٌ':'كتب'}`,
-        century: c => `المئةُ ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة'][c]||c} للهجرة` }
+        century: c => `المئةُ ${['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة'][c]||c} للهجرة` }
 };
 
 const BOOK_META = {
@@ -1037,6 +1037,12 @@ const BOOK_META = {
   'Al-Ibana - Al-Ashari': { title_en: 'The Elucidation of Islām’s Foundation', title_ar: 'الإبانة عن أصول الديانة', author_en: 'Al-Ashʿarī', author_ar: 'أبو الحسن الأشعري', death_ah: 324, death_label_en: 'd. 324 AH / 936 CE', death_label_ar: 'ت. 324 هـ' },
   'Ikhtiyar al-Ula - Ibn Rajab': { title_en: 'The Heavenly Dispute', title_ar: 'اختيار الأولى في شرح حديث اختصام الملأ الأعلى', author_en: 'Ibn Rajab al-Ḥanbalī', author_ar: 'ابن رجب الحنبلي', death_ah: 795, death_label_en: 'd. 795 AH / 1393 CE', death_label_ar: 'ت. 795 هـ' },
   'Miftah al-Tibb - Ibn Hindu': { title_en: 'The Key to Medicine and a Guide for Students', title_ar: 'مفتاح الطب ومنهاج الطلاب', author_en: 'Ibn Hindū', author_ar: 'ابن هندو', death_ah: 420, death_label_en: 'd. 420 AH / 1029 CE', death_label_ar: 'ت. 420 هـ' },
+  "Aja'ib al-Maqdur - Ibn Arabshah": { title_en: 'The Wonders of Destiny in the History of Timur', title_ar: 'عجائب المقدور في أخبار تيمور', author_en: 'Ibn ʿArabshāh', author_ar: 'ابن عربشاه', death_ah: 854, death_label_en: 'd. 854 AH / 1450 CE', death_label_ar: 'ت. 854 هـ' },
+  'Rihla - Ibn Jubayr': { title_en: 'The Travels of Ibn Jubayr', title_ar: 'رحلة ابن جبير', author_en: 'Ibn Jubayr', author_ar: 'ابن جبير', death_ah: 614, death_label_en: 'd. 614 AH / 1217 CE', death_label_ar: 'ت. 614 هـ' },
+  'Aqwam al-Masalik - Khayr al-Din al-Tunisi': { title_en: 'The Surest Path to Knowledge of the Conditions of Countries', title_ar: 'أقوم المسالك في معرفة أحوال الممالك', author_en: 'Khayr al-Dīn al-Tūnisī', author_ar: 'خير الدين التونسي', death_ah: 1307, death_label_en: 'd. 1307 AH / 1890 CE', death_label_ar: 'ت. 1307 هـ' },
+  'Rusum Dar al-Khilafa - Hilal al-Sabi': { title_en: 'The Rules and Regulations of the ʿAbbāsid Court', title_ar: 'رسوم دار الخلافة', author_en: 'Hilāl al-Ṣābiʾ', author_ar: 'هلال بن المحسّن الصابئ', death_ah: 448, death_label_en: 'd. 448 AH / 1056 CE', death_label_ar: 'ت. 448 هـ' },
+  'Al-Risala al-Qushayriyya - Al-Qushayri': { title_en: 'The Epistle on Sufism', title_ar: 'الرسالة القشيرية', author_en: 'Al-Qushayrī', author_ar: 'القشيري', death_ah: 465, death_label_en: 'd. 465 AH / 1072 CE', death_label_ar: 'ت. 465 هـ' },
+  'Hazz al-Quhuf - al-Shirbini': { title_en: 'Brains Confounded by the Ode of Abū Shādūf Expounded', title_ar: 'هزّ القحوف بشرح قصيد أبي شادوف', author_en: 'Yūsuf al-Shirbīnī', author_ar: 'يوسف الشربيني', death_ah: 1099, death_label_en: 'fl. 1098 AH / 1687 CE', death_label_ar: 'كان حيًّا سنة 1098 هـ' },
 };
 Object.assign(BOOK_META, {"Sharh Taba'i al-Hayawan - al-Shidyaq": {"title_ar": "شرح طبايع الحيوان (الجزء الأول)", "title_en": "Elements of Natural History, in the Animal Kingdom", "author_ar": "أحمد فارس الشدياق", "author_en": "Aḥmad Fāris al-Shidyāq", "orig_author": "William Mavor", "year_ce": 1841, "death_ah": 9999, "death_label_ar": "مالطة، 1841م", "death_label_en": "Malta, 1841"}, "al-Tuhfa al-Bustaniyya - al-Bustani": {"title_ar": "التحفة البستانية في الأسفار الكروزية (الجزء الأول)", "title_en": "The Life and Strange Surprising Adventures of Robinson Crusoe (Part 1)", "author_ar": "بطرس البستاني", "author_en": "Buṭrus al-Bustānī", "orig_author": "Daniel Defoe", "year_ce": 1861, "death_ah": 9999, "death_label_ar": "بيروت، 1861م", "death_label_en": "Beirut, 1861"}, "Education - Spencer": {"title_ar": "التربية", "title_en": "Education: Intellectual, Moral, and Physical", "author_ar": "محمد السباعي", "author_en": "Muḥammad al-Sibāʿī", "orig_author": "Herbert Spencer", "year_ce": 1908, "death_ah": 9999, "death_label_ar": "القاهرة، 1908م", "death_label_en": "Cairo, 1908"}, "History of Hannibal - Abbott": {"title_ar": "تاريخ هنيبال", "title_en": "History of Hannibal the Carthaginian", "author_ar": "نعوم مكرزل", "author_en": "Naʿūm Mukarzil", "orig_author": "Jacob Abbott", "year_ce": 1923, "death_ah": 9999, "death_label_ar": "1923م", "death_label_en": "1923"}, "The Arab Conquest of Egypt - Butler": {"title_ar": "فتح العرب لمصر", "title_en": "The Arab Conquest of Egypt and the Last Thirty Years of the Roman Dominion", "author_ar": "محمد فريد أبو حديد", "author_en": "Muḥammad Farīd Abū Ḥadīd", "orig_author": "Alfred J. Butler", "year_ce": 1933, "death_ah": 9999, "death_label_ar": "القاهرة، 1933م", "death_label_en": "Cairo, 1933"}, "Report upon the Basin of the Upper Nile - Garstin": {"title_ar": "الدليل في موارد أعالي النيل", "title_en": "Report upon the Basin of the Upper Nile", "author_ar": "إبراهيم مصوّر", "author_en": "Ibrāhīm Muṣawwar", "orig_author": "Sir William Garstin", "year_ce": 1905, "death_ah": 9999, "death_label_ar": "القاهرة، 1905م", "death_label_en": "Cairo, 1905"}});
 
@@ -1147,7 +1153,7 @@ const GENRES = {
 },
 "Tashhidh al-Adhhan - al-Tunisi": {
 "en": "Travel",
-"ar": "رحلات"
+"ar": "رحلة"
 },
 "Fadl al-Kilab - Ibn al-Marzuban": {
 "en": "Adab",
@@ -1184,7 +1190,32 @@ const GENRES = {
 "Miftah al-Tibb - Ibn Hindu": {
 "en": "Medicine",
 "ar": "طب"
+},
+"Aja'ib al-Maqdur - Ibn Arabshah": {
+"en": "History",
+"ar": "تاريخ"
+},
+"Rihla - Ibn Jubayr": {
+"en": "Travel",
+"ar": "رحلة"
+},
+"Aqwam al-Masalik - Khayr al-Din al-Tunisi": {
+"en": "Statecraft",
+"ar": "السياسة وتدبير الممالك"
+},
+"Rusum Dar al-Khilafa - Hilal al-Sabi": {
+"en": "Court ceremonial",
+"ar": "رسوم الملك"
+},
+"Al-Risala al-Qushayriyya - Al-Qushayri": {
+"en": "Sufism",
+"ar": "تصوف"
+},
+"Hazz al-Quhuf - al-Shirbini": {
+"en": "Satire",
+"ar": "أدب الهزل"
 }
+
 };
 
 /* ── خبر الكتب: المترجم وسنة الترجمة، وخبر كل كتاب بالعربية والإنجليزية ── */
@@ -1351,6 +1382,24 @@ const BOOK_INFO = {
 'Miftah al-Tibb - Ibn Hindu': { tr_en:'Aida S. Tibi', tr_ar:'عايدة الطيبي', year:'2010', title_tr:'The Key to Medicine and a Guide for Students',
   ar:'مقالةٌ لأبي الفرج علي بن الحسين بن هندو في مدخل صناعة الطب: الحثّ على تعلّمها، وحدّها وشرفها وأقسامها، وما ينبغي لطالبها؛ في عشرة أبواب. وهذه ترجمةُ عايدة الطيبي.',
   en:'Abū l-Faraj ʿAlī ibn al-Ḥusayn ibn Hindū’s introduction to the art of medicine in ten chapters: why it should be learned, its definition, its nobility and branches, and what its student needs. Translated by Aida S. Tibi.' },
+"Aja'ib al-Maqdur - Ibn Arabshah": { tr_en:'J. H. Sanders', tr_ar:'ج. هـ. ساندرز', year:'1936', title_tr:'Tamerlane, or Timur the Great Amir',
+  ar:'سيرةُ تيمور وحروبه، كتبها أحمد بن محمد بن عربشاه الدمشقيّ، وكان قد حُمل صبيًّا إلى سمرقند فيمن حُمل من أهل دمشق حين دخلها تيمور. كتبها نثرًا مسجوعًا كثيرَ الصنعة، يذمّ فيه تيمور ويصف ما نزل بالبلاد من نوائبه.',
+  en:'The life and wars of Timur, by Aḥmad ibn Muḥammad ibn ʿArabshāh of Damascus, who as a boy was among those carried off to Samarqand when Timur took Damascus. Written in elaborate rhymed prose, it censures Timur and recounts the calamities he brought upon the lands.' },
+'Rihla - Ibn Jubayr': { tr_en:'R. J. C. Broadhurst', tr_ar:'برودهرست', year:'1952', title_tr:'The Travels of Ibn Jubayr',
+  ar:'رحلةُ أبي الحسين محمد بن أحمد بن جبير الكنانيّ الأندلسيّ إلى الحجّ، خرج من غرناطة سنة ثمانٍ وسبعين وخمس مئة، فوصف مصر والحجاز والعراق والشام وصقلّية، وما رأى في طريقه من البلاد والمشاهد وأحوال أهلها، يومًا بيوم.',
+  en:'The pilgrimage journey of Abū l-Ḥusayn Muḥammad ibn Aḥmad ibn Jubayr al-Kinānī of al-Andalus, who set out from Granada in 578 AH (1183 CE) and described Egypt, the Hejaz, Iraq, Syria and Sicily, with the towns, shrines and people he saw on his way, day by day.' },
+'Aqwam al-Masalik - Khayr al-Din al-Tunisi': { tr_en:'Leon Carl Brown', tr_ar:'ليون كارل براون', year:'1967', title_tr:'The Surest Path',
+  ar:'مقدّمةُ كتاب خير الدين التونسيّ، وزير تونس، دعا فيها المسلمين إلى أن يأخذوا من نظم الإفرنج في السياسة والعمران ما لا يخالف شريعتهم، وبيّن أنّ العدل والشورى أصلُ قوّة الممالك.',
+  en:'The introduction to the book of Khayr al-Dīn al-Tūnisī, chief minister of Tunisia, urging Muslims to adopt from European institutions of government and prosperity whatever does not conflict with their law, and arguing that justice and consultation are the foundation of a state’s strength.' },
+'Rusum Dar al-Khilafa - Hilal al-Sabi': { tr_en:'Elie A. Salem', tr_ar:'إيلي سالم', year:'1977', title_tr:'Rusūm Dār al-Khilāfah: The Rules and Regulations of the ʿAbbāsid Court',
+  ar:'كتابُ هلال بن المحسّن الصابئ في رسوم دار الخلافة ببغداد: صفةُ الدار وحجّابها، وآدابُ الدخول على الخليفة ومخاطبته ومكاتبته، والخِلَعُ والألقاب، وما جرى عليه ذلك في أيّام بني العبّاس.',
+  en:'Hilāl ibn al-Muḥassin al-Ṣābiʾ’s account of the ceremonial of the caliph’s palace in Baghdad: the palace and its chamberlains, the etiquette of entering the caliph’s presence, of addressing him and writing to him, robes of honour and titles, as practised under the ʿAbbāsids.' },
+'Al-Risala al-Qushayriyya - Al-Qushayri': { tr_en:'Alexander D. Knysh', tr_ar:'ألكسندر كنيش', year:'2007', title_tr:'Al-Qushayri’s Epistle on Sufism',
+  ar:'رسالةُ أبي القاسم عبد الكريم بن هوازن القشيريّ إلى الصوفيّة في بلاد الإسلام، كتبها سنة سبعٍ وثلاثين وأربع مئة، فذكر فيها تراجمَ شيوخ القوم، ثم شرح ألفاظهم ومقاماتهم وأحوالهم، وبناها على أصول أهل السنّة. وهي من أمّهات كتب التصوّف.',
+  en:'The epistle of Abū l-Qāsim ʿAbd al-Karīm ibn Hawāzin al-Qushayrī to the Sufis throughout the lands of Islam, written in 437 AH (1045 CE): lives of the masters, then an explanation of their terms, stations and states, grounded in Sunni doctrine. One of the foundational books of Sufism.' },
+'Hazz al-Quhuf - al-Shirbini': { tr_en:'Humphrey Davies', tr_ar:'همفري ديفيز', year:'2016', title_tr:'Brains Confounded by the Ode of Abū Shādūf Expounded',
+  ar:'كتابٌ في الهزل والسخرية ليوسف بن محمد الشربينيّ، من أهل المئة الحادية عشرة، سخر فيه من أهل الريف بمصر ومن طريقة الشرّاح، فوضع قصيدةً على لسان فلّاحٍ يُدعى أبا شادوف، ثم شرحها شرحًا يحاكي به شروح المتون. وفيه كثيرٌ من كلام عامّة مصر في زمانه. وهذه ترجمةُ همفري ديفيز فيما نشرته مكتبةُ الأدب العربيّ، في جزأين.',
+  en:'A satire by Yūsuf ibn Muḥammad al-Shirbīnī, of the eleventh century AH, mocking the Egyptian countryside and the commentators alike: he sets a poem in the mouth of a peasant called Abū Shādūf, then expounds it in a parody of scholarly commentary. It preserves much of the Egyptian vernacular of his day. Translated by Humphrey Davies for the Library of Arabic Literature, in two volumes.' },
 };
 
 
